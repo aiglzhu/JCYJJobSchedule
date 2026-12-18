@@ -1,0 +1,79 @@
+{
+  "algorithm": "Priority-STKG-QMIX-task-agents (search-teacher upper-bound)",
+  "scenario": "qmix_greedy_aligned_tasks_per_aircraft__10",
+  "agent_semantics": "one aviation support task per agent",
+  "agent_count": 10,
+  "action_semantics": "WAIT or one of 24 support stations",
+  "joint_action_semantics": "all tasks of the current aircraft batch choose stations together",
+  "episode_semantics": "one full scenario; one step per aircraft batch",
+  "batch_count": 40,
+  "operation_count": 400,
+  "incidents": [
+    "E1",
+    "E2",
+    "E3"
+  ],
+  "slot_seconds": 1,
+  "event_driven_exact_seconds": true,
+  "episodes": 1000,
+  "best_checkpoint_episode": 547,
+  "best_checkpoint_return": 23859.295,
+  "best_sampled_exploration": {
+    "episode": 547,
+    "episode_return": 23859.295,
+    "takeoff_relative_cmax_s": 6065,
+    "distillation_attempted": true
+  },
+  "expert_initialization": {
+    "source": "D:\\runningCode\\HMJobSchedule\\output\\llm_stkg_qmix\\agents_10\\priority_search\\priority_expert_schedule.json",
+    "behavior_cloning_epochs": 500,
+    "final_behavior_cloning_loss": 0.008189826272428036,
+    "expert_episode_return": 23859.235,
+    "expert_takeoff_relative_cmax_s": 6065,
+    "expert_average_wait_s": 75.765
+  },
+  "evaluation_success": true,
+  "evaluation_failed_batches": [],
+  "validation_passed": true,
+  "validation_violations": [],
+  "evaluation_episode_return": 23859.295,
+  "reward_mapping": "R=C-J_takeoff-waiting_weight*W_bar; J_takeoff=C-R-waiting_weight*W_bar; all values use seconds",
+  "reward_constant_seconds": 30000.0,
+  "td_reward_scale": 1000.0,
+  "mapped_takeoff_relative_cmax_s": 6065.000000000002,
+  "evaluation_takeoff_relative_cmax_s": 6065,
+  "reward_mapping_error_s": 1.8189894035458565e-12,
+  "evaluation_support_relative_cmax_s": 6038,
+  "evaluation_average_wait_s": 75.705,
+  "evaluation_total_travel_s": 13996,
+  "evaluation_steps": 40,
+  "final_td_loss": 0.8188715577125549,
+  "training_time_s": 1241.6825769999998,
+  "greedy_reference": {
+    "relative_cmax_s": 6379,
+    "average_wait_s": 70.3525
+  },
+  "priority_module": {
+    "model": "Qwen2.5-3B-Instruct-LoRA (target); search-teacher labels used for upper-bound experiment",
+    "orders": "artifacts/priority_experts/agents_10/priority_orders.json",
+    "feature_fusion": "normalized task rank replaces the reserved local-observation scalar",
+    "execution_rule": "highest-priority dependency-ready task is considered first; all hard masks remain active"
+  },
+  "state_encoder": {
+    "spatial": "relation-aware multi-head GATv2",
+    "temporal": "Transformer encoder over decision snapshots",
+    "window": 4,
+    "hidden_dim": 32,
+    "attention_heads": 4,
+    "transformer_layers": 1,
+    "relations": [
+      "task_dependency",
+      "task_ownership",
+      "task_station_compatibility",
+      "aircraft_location",
+      "station_transfer",
+      "wave_membership"
+    ],
+    "fusion": "task-node embedding into local observation; pooled graph embedding into local and global state"
+  }
+}

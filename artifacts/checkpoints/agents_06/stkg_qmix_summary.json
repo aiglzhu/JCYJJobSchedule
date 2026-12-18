@@ -1,0 +1,73 @@
+{
+  "algorithm": "Priority-STKG-QMIX-task-agents (search-teacher upper-bound)",
+  "scenario": "qmix_greedy_aligned_tasks_per_aircraft__06",
+  "agent_semantics": "one aviation support task per agent",
+  "agent_count": 6,
+  "action_semantics": "WAIT or one of 24 support stations",
+  "joint_action_semantics": "all tasks of the current aircraft batch choose stations together",
+  "episode_semantics": "one full scenario; one step per aircraft batch",
+  "batch_count": 40,
+  "operation_count": 240,
+  "incidents": [
+    "E1",
+    "E2",
+    "E3"
+  ],
+  "slot_seconds": 1,
+  "event_driven_exact_seconds": true,
+  "episodes": 1000,
+  "best_checkpoint_episode": 0,
+  "best_checkpoint_return": 21484.866666666665,
+  "expert_initialization": {
+    "source": "D:\\runningCode\\HMJobSchedule\\output\\llm_stkg_qmix\\agents_06\\priority_search\\priority_expert_schedule.json",
+    "behavior_cloning_epochs": 500,
+    "final_behavior_cloning_loss": 0.005290255881845951,
+    "expert_episode_return": 21484.866666666665,
+    "expert_takeoff_relative_cmax_s": 8038,
+    "expert_average_wait_s": 477.1333333333333
+  },
+  "evaluation_success": true,
+  "evaluation_failed_batches": [],
+  "validation_passed": true,
+  "validation_violations": [],
+  "evaluation_episode_return": 21484.866666666665,
+  "reward_mapping": "R=C-J_takeoff-waiting_weight*W_bar; J_takeoff=C-R-waiting_weight*W_bar; all values use seconds",
+  "reward_constant_seconds": 30000.0,
+  "td_reward_scale": 1000.0,
+  "mapped_takeoff_relative_cmax_s": 8038.000000000002,
+  "evaluation_takeoff_relative_cmax_s": 8038,
+  "reward_mapping_error_s": 1.8189894035458565e-12,
+  "evaluation_support_relative_cmax_s": 7962,
+  "evaluation_average_wait_s": 477.1333333333333,
+  "evaluation_total_travel_s": 11148,
+  "evaluation_steps": 40,
+  "final_td_loss": 0.3166873827576637,
+  "training_time_s": 1081.7415359,
+  "greedy_reference": {
+    "relative_cmax_s": 8717,
+    "average_wait_s": 510.4291666666667
+  },
+  "priority_module": {
+    "model": "Qwen2.5-3B-Instruct-LoRA (target); current orders are search-teacher labels pending QLoRA inference verification",
+    "orders": "artifacts/priority_experts/agents_06/priority_orders.json",
+    "feature_fusion": "normalized task rank replaces the reserved local-observation scalar",
+    "execution_rule": "highest-priority dependency-ready task is considered first; all hard masks remain active"
+  },
+  "state_encoder": {
+    "spatial": "relation-aware multi-head GATv2",
+    "temporal": "Transformer encoder over decision snapshots",
+    "window": 4,
+    "hidden_dim": 32,
+    "attention_heads": 4,
+    "transformer_layers": 1,
+    "relations": [
+      "task_dependency",
+      "task_ownership",
+      "task_station_compatibility",
+      "aircraft_location",
+      "station_transfer",
+      "wave_membership"
+    ],
+    "fusion": "task-node embedding into local observation; pooled graph embedding into local and global state"
+  }
+}

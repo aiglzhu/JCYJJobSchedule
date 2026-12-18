@@ -1,0 +1,177 @@
+{
+  "schema_version": "1.0.0",
+  "name": "qmix_greedy_aligned_tasks_per_aircraft__06",
+  "description": "Shared Greedy/QMIX scenario with 6 task agents, 900-second wave spacing, overlapping 12000-second support windows, and E1/E2/E3 incidents.",
+  "wave_data": "experiments/qmix_aligned/tasks_per_aircraft__06/boci.data",
+  "parameters": {
+    "wave_count": 8,
+    "tasks_per_aircraft": 6,
+    "aircraft_count": 20,
+    "station_count": 24
+  },
+  "sorties_per_wave": 5,
+  "task_type_order": [
+    "r1",
+    "r2",
+    "r4",
+    "r6",
+    "r3",
+    "r5"
+  ],
+  "enabled_stations": [
+    "S01",
+    "S03",
+    "S07",
+    "S09",
+    "S11",
+    "S15",
+    "S17",
+    "S22",
+    "S04",
+    "S08",
+    "S16",
+    "S18",
+    "S05",
+    "S06",
+    "S10",
+    "S19",
+    "S02",
+    "S12",
+    "S13",
+    "S20",
+    "S14",
+    "S21",
+    "S23",
+    "S24"
+  ],
+  "disabled_stations": [],
+  "station_capacity_overrides": {
+    "S01": {
+      "max_concurrent_aircraft": 1
+    },
+    "S03": {
+      "max_concurrent_aircraft": 1
+    },
+    "S07": {
+      "max_concurrent_aircraft": 1
+    },
+    "S09": {
+      "max_concurrent_aircraft": 1
+    },
+    "S11": {
+      "max_concurrent_aircraft": 1
+    },
+    "S15": {
+      "max_concurrent_aircraft": 1
+    },
+    "S17": {
+      "max_concurrent_aircraft": 1
+    },
+    "S22": {
+      "max_concurrent_aircraft": 1
+    },
+    "S04": {
+      "max_concurrent_aircraft": 1
+    },
+    "S08": {
+      "max_concurrent_aircraft": 1
+    },
+    "S16": {
+      "max_concurrent_aircraft": 1
+    },
+    "S18": {
+      "max_concurrent_aircraft": 1
+    },
+    "S05": {
+      "max_concurrent_aircraft": 1
+    },
+    "S06": {
+      "max_concurrent_aircraft": 1
+    },
+    "S10": {
+      "max_concurrent_aircraft": 1
+    },
+    "S19": {
+      "max_concurrent_aircraft": 1
+    },
+    "S02": {
+      "max_concurrent_aircraft": 1
+    },
+    "S12": {
+      "max_concurrent_aircraft": 1
+    },
+    "S13": {
+      "max_concurrent_aircraft": 1
+    },
+    "S20": {
+      "max_concurrent_aircraft": 1
+    },
+    "S14": {
+      "max_concurrent_aircraft": 1
+    },
+    "S21": {
+      "max_concurrent_aircraft": 1
+    },
+    "S23": {
+      "max_concurrent_aircraft": 1
+    },
+    "S24": {
+      "max_concurrent_aircraft": 1
+    }
+  },
+  "incidents": [
+    {
+      "incident_id": "E1-ALIGN-001",
+      "event_type": "E1",
+      "start_s": 1200,
+      "end_s": 2400,
+      "affected_stations": [
+        "S07"
+      ],
+      "affected_task_types": [
+        "r4"
+      ],
+      "description": "S07 fueling station temporarily unavailable."
+    },
+    {
+      "incident_id": "E2-ALIGN-001",
+      "event_type": "E2",
+      "start_s": 3600,
+      "end_s": 4800,
+      "affected_stations": [
+        "S08",
+        "S09",
+        "S10",
+        "S11",
+        "S12"
+      ],
+      "affected_task_types": [
+        "r4",
+        "r5",
+        "r6"
+      ],
+      "description": "Fuel, lubricant, and hydraulic operations paused."
+    },
+    {
+      "incident_id": "E3-ALIGN-001",
+      "event_type": "E3",
+      "start_s": 6300,
+      "end_s": 7500,
+      "affected_stations": [
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S06"
+      ],
+      "affected_task_types": [
+        "r1",
+        "r2",
+        "r3"
+      ],
+      "description": "Fire exclusion zone temporarily blocks the area."
+    }
+  ],
+  "objective": "lexicographic_relative_makespan_then_total_waiting",
+  "support_window_seconds": 12000
+}

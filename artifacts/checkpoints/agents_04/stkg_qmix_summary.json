@@ -1,0 +1,73 @@
+{
+  "algorithm": "Priority-STKG-QMIX-task-agents (search-teacher upper-bound)",
+  "scenario": "qmix_greedy_aligned_tasks_per_aircraft__04",
+  "agent_semantics": "one aviation support task per agent",
+  "agent_count": 4,
+  "action_semantics": "WAIT or one of 24 support stations",
+  "joint_action_semantics": "all tasks of the current aircraft batch choose stations together",
+  "episode_semantics": "one full scenario; one step per aircraft batch",
+  "batch_count": 40,
+  "operation_count": 160,
+  "incidents": [
+    "E1",
+    "E2",
+    "E3"
+  ],
+  "slot_seconds": 1,
+  "event_driven_exact_seconds": true,
+  "episodes": 1000,
+  "best_checkpoint_episode": 0,
+  "best_checkpoint_return": 24259.81875000001,
+  "expert_initialization": {
+    "source": "D:\\runningCode\\HMJobSchedule\\output\\llm_stkg_qmix\\agents_04\\priority_search\\priority_expert_schedule.json",
+    "behavior_cloning_epochs": 500,
+    "final_behavior_cloning_loss": 0.0051681892946362495,
+    "expert_episode_return": 24259.81875000001,
+    "expert_takeoff_relative_cmax_s": 5314,
+    "expert_average_wait_s": 426.18125
+  },
+  "evaluation_success": true,
+  "evaluation_failed_batches": [],
+  "validation_passed": true,
+  "validation_violations": [],
+  "evaluation_episode_return": 24259.81875000001,
+  "reward_mapping": "R=C-J_takeoff-waiting_weight*W_bar; J_takeoff=C-R-waiting_weight*W_bar; all values use seconds",
+  "reward_constant_seconds": 30000.0,
+  "td_reward_scale": 1000.0,
+  "mapped_takeoff_relative_cmax_s": 5313.999999999991,
+  "evaluation_takeoff_relative_cmax_s": 5314,
+  "reward_mapping_error_s": -9.094947017729282e-12,
+  "evaluation_support_relative_cmax_s": 5252,
+  "evaluation_average_wait_s": 426.18125,
+  "evaluation_total_travel_s": 9872,
+  "evaluation_steps": 40,
+  "final_td_loss": 0.2151108756661415,
+  "training_time_s": 853.3946597,
+  "greedy_reference": {
+    "relative_cmax_s": 5596,
+    "average_wait_s": 466.53125
+  },
+  "priority_module": {
+    "model": "Qwen2.5-3B-Instruct-LoRA (target); search-teacher labels used for upper-bound experiment",
+    "orders": "artifacts/priority_experts/agents_04/priority_orders.json",
+    "feature_fusion": "normalized task rank replaces the reserved local-observation scalar",
+    "execution_rule": "highest-priority dependency-ready task is considered first; all hard masks remain active"
+  },
+  "state_encoder": {
+    "spatial": "relation-aware multi-head GATv2",
+    "temporal": "Transformer encoder over decision snapshots",
+    "window": 4,
+    "hidden_dim": 32,
+    "attention_heads": 4,
+    "transformer_layers": 1,
+    "relations": [
+      "task_dependency",
+      "task_ownership",
+      "task_station_compatibility",
+      "aircraft_location",
+      "station_transfer",
+      "wave_membership"
+    ],
+    "fusion": "task-node embedding into local observation; pooled graph embedding into local and global state"
+  }
+}

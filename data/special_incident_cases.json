@@ -1,0 +1,4626 @@
+{
+  "schema_version": "1.0",
+  "dataset_name": "aviation_support_special_incident_cases",
+  "language": "zh-CN",
+  "created_date": "2026-12-04",
+  "intended_use": "三类航保特情的RAG案例检索与仿真扰动策略生成",
+  "scope_note": "案例事实来自公开来源。simulation_mapping是面向E1、E2、E3仿真的抽象，不等同于原事故调查结论或真实处置程序。未公开的持续时间、影响半径和损失数据均不推测。",
+  "event_taxonomy": [
+    {
+      "event_type": "E1",
+      "name": "阵位失效",
+      "simulation_effect": "指定保障阵位暂时不可用"
+    },
+    {
+      "event_type": "E2",
+      "name": "油气泄漏",
+      "simulation_effect": "指定油料、液压或气源区域的相关作业暂停"
+    },
+    {
+      "event_type": "E3",
+      "name": "突发火灾",
+      "simulation_effect": "指定区域阵位和作业暂停，区域暂时封锁"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "CASE-SRC-001",
+      "publisher": "Naval History and Heritage Command",
+      "title": "USS Forrestal (CVA-59)",
+      "url": "https://www.history.navy.mil/content/history/nhhc/browse-by-topic/ships/aircraft-carriers/forrestal.html",
+      "accessed_date": "2026-11-25"
+    },
+    {
+      "source_id": "CASE-SRC-002",
+      "publisher": "Naval History and Heritage Command",
+      "title": "Enterprise VIII (CVAN-65), 1966-1970",
+      "url": "https://www.history.navy.mil/research/histories/ship-histories/danfs/e/enterprise-cvan-65-viii-1966-1970.html",
+      "accessed_date": "2026-11-25"
+    },
+    {
+      "source_id": "CASE-SRC-003",
+      "publisher": "Naval History and Heritage Command",
+      "title": "A Navy in Flames: Carrier Fires in Vietnam",
+      "url": "https://www.history.navy.mil/content/history/museums/hrnm/explore/VietnamExhibitPage/AirPowerReloadV1/CarrierFiresinVietnamReloadV1.html",
+      "accessed_date": "2026-11-25"
+    },
+    {
+      "source_id": "CASE-SRC-004",
+      "publisher": "United States Navy",
+      "title": "Two Sailors Injured from Aircraft Fire On Board USS Harry S. Truman",
+      "url": "https://www.navy.mil/Press-Office/Press-Releases/display-pressreleases/Article/2262902/two-sailors-injured-from-aircraft-fire-on-board-uss-harry-s-truman/",
+      "accessed_date": "2026-11-25"
+    },
+    {
+      "source_id": "CASE-SRC-005",
+      "publisher": "Federal Aviation Administration",
+      "title": "Part 139 CertAlert 17-01 Fueling Vehicle Fire Safety Notice",
+      "url": "https://www.faa.gov/sites/faa.gov/files/airports/airport_safety/certalerts/part-139-cert-alert-17-01-fueling-vehicle-fire-safety.pdf",
+      "accessed_date": "2026-11-25"
+    },
+    {
+      "source_id": "CASE-SRC-006",
+      "publisher": "Occupational Safety and Health Administration",
+      "title": "Aircraft Services International Group inspection 303679203",
+      "url": "https://www.osha.gov/ords/imis/establishment.violation_detail?citation_id=01001&id=303679203",
+      "accessed_date": "2026-11-25"
+    },
+    {
+      "source_id": "CASE-SRC-007",
+      "publisher": "Occupational Safety and Health Administration",
+      "title": "Accident 140755.015: Employee burned in flash fire while refilling aircraft oxygen",
+      "url": "https://www.osha.gov/ords/imis/accidentsearch.accident_detail?id=140755.015",
+      "accessed_date": "2026-11-25"
+    },
+    {
+      "source_id": "CASE-SRC-008",
+      "publisher": "National Transportation Safety Board",
+      "title": "Inspector Statement: aircraft fuel leak after landing",
+      "url": "https://data.ntsb.gov/Docket/Document/docBLOB?FileExtension=pdf&FileName=Inspector+Statement+Airworthiness_Redacted-Rel.pdf&ID=17340335",
+      "accessed_date": "2026-11-25"
+    },
+    {
+      "source_id": "CASE-SRC-009",
+      "publisher": "Naval Safety Command",
+      "title": "Approach, Volume 65 No. 2: Under Pressure",
+      "url": "https://navalsafetycommand.navy.mil/Portals/100/Documents/Approach_VOL65-NO2_LR.pdf",
+      "accessed_date": "2026-11-25"
+    },
+    {
+      "source_id": "CASE-SRC-010",
+      "publisher": "Department of the Navy FOIA Reading Room",
+      "title": "Command Investigation into the Loss of an F/A-18F following an incident on USS Harry S. Truman on or about 6 May 2025",
+      "url": "https://www.secnav.navy.mil/foia/readingroom/HotTopics/HST%20Investigation/Draft-HST%204%20Wire%20Failure%206%20May%2025%20w_Redacted.pdf",
+      "accessed_date": "2026-11-25"
+    },
+    {
+      "source_id": "CASE-SRC-011",
+      "publisher": "Naval History and Heritage Command",
+      "title": "H-075-2 Short History of U.S. Navy Accidents and Non-Combat Losses",
+      "url": "https://www.history.navy.mil/content/history/nhhc/about-us/leadership/director/directors-corner/h-grams/h-gram-075/h-075-2.html",
+      "accessed_date": "2026-11-25"
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "CASE-E1-001",
+      "event_type": "E1",
+      "event_date": "2025-05-06",
+      "platform": "USS Harry S. Truman (CVN-75)",
+      "environment": "舰基",
+      "title": "起降设备检查发现多项结构与状态指示缺陷",
+      "public_facts": [
+        "公开调查材料记录了拦阻装置关键螺栓缺失或松脱。",
+        "材料还记录了弹射器轨道螺栓缺失、状态指示异常和空气泄漏等问题。",
+        "材料强调相关缺陷应报告并按维护检查要求处理。"
+      ],
+      "hazards": [
+        "launch_recovery_equipment_unavailable",
+        "state_indication_error",
+        "air_leak"
+      ],
+      "simulation_mapping": {
+        "affected_object": "指定起飞或着舰阵位",
+        "state_change": "available=false",
+        "task_effect": "禁止新任务分配；执行中的相关任务中断并转入重规划",
+        "recovery_condition": "维修检查完成并由仿真事件解除"
+      },
+      "priority_guidance": [
+        "提高其他可用起飞或着舰阵位关联任务的优先级。",
+        "降低必须使用失效阵位任务的即时优先级。"
+      ],
+      "source_ids": [
+        "CASE-SRC-010"
+      ],
+      "evidence_strength": "direct_official_investigation",
+      "case_origin": "public_incident",
+      "is_real_incident": true,
+      "source_case_ids": []
+    },
+    {
+      "case_id": "CASE-E1-002",
+      "event_type": "E1",
+      "event_date": "1953-10-15",
+      "platform": "USS Leyte (CV-32)",
+      "environment": "舰基",
+      "title": "弹射器液压火灾",
+      "public_facts": [
+        "美国海军事故史记录USS Leyte发生弹射器液压火灾。",
+        "公开摘要记录人员伤亡，说明弹射与液压设备故障可能造成局部设施长期不可用。"
+      ],
+      "hazards": [
+        "catapult_failure",
+        "hydraulic_fire"
+      ],
+      "simulation_mapping": {
+        "affected_object": "指定起飞阵位",
+        "state_change": "available=false",
+        "task_effect": "暂停该阵位上的起飞准备并转移至其他可用起飞阵位",
+        "recovery_condition": "事件解除"
+      },
+      "priority_guidance": [
+        "优先处理已接近波次截止且存在替代起飞阵位的舰载机。"
+      ],
+      "source_ids": [
+        "CASE-SRC-011"
+      ],
+      "evidence_strength": "official_historical_summary",
+      "case_origin": "public_incident",
+      "is_real_incident": true,
+      "source_case_ids": []
+    },
+    {
+      "case_id": "CASE-E2-001",
+      "event_type": "E2",
+      "event_date": null,
+      "platform": "美国海军航空母舰，文章未公开舰名",
+      "environment": "舰基",
+      "title": "舰载机顶部燃油溢漏",
+      "public_facts": [
+        "Naval Safety Command公开文章描述舰面出现来自航空器顶部的燃油溢漏。",
+        "机组将航空器滑出危险区域并关闭发动机，未进一步扩大事故。"
+      ],
+      "hazards": [
+        "fuel_spill",
+        "flight_deck_hazard"
+      ],
+      "simulation_mapping": {
+        "affected_object": "燃油保障区域及其邻近路径",
+        "state_change": "resource_zone_suspended=true",
+        "task_effect": "暂停区域内燃油作业；允许不依赖该资源且路径不穿越区域的任务继续",
+        "recovery_condition": "泄漏控制、清理和区域复核完成"
+      },
+      "priority_guidance": [
+        "优先执行不依赖燃油资源的检查、通电和航电任务。",
+        "对已开始加油且受影响的任务记录剩余工时。"
+      ],
+      "source_ids": [
+        "CASE-SRC-009"
+      ],
+      "evidence_strength": "official_safety_publication",
+      "case_origin": "public_incident",
+      "is_real_incident": true,
+      "source_case_ids": []
+    },
+    {
+      "case_id": "CASE-E2-002",
+      "event_type": "E2",
+      "event_date": null,
+      "platform": "固定翼航空器，NTSB调查材料",
+      "environment": "陆基",
+      "title": "航空器着陆后机翼持续漏油",
+      "public_facts": [
+        "检查材料记录航空器着陆后左翼存在燃油泄漏。",
+        "现场在航空器周围布设吸附材料并观察到地面燃油痕迹。"
+      ],
+      "hazards": [
+        "fuel_leak",
+        "contaminated_parking_area"
+      ],
+      "simulation_mapping": {
+        "affected_object": "指定停机位或燃油保障区域",
+        "state_change": "zone_blocked=true",
+        "task_effect": "暂停区域内油料相关作业并限制航空器转入",
+        "recovery_condition": "泄漏停止且地面清理完成"
+      },
+      "priority_guidance": [
+        "将泄漏航空器移出普通保障队列并进入特情处置状态。",
+        "提高其他航空器使用替代阵位的优先级。"
+      ],
+      "source_ids": [
+        "CASE-SRC-008"
+      ],
+      "evidence_strength": "official_investigation_document",
+      "case_origin": "public_incident",
+      "is_real_incident": true,
+      "source_case_ids": []
+    },
+    {
+      "case_id": "CASE-E2-003",
+      "event_type": "E2",
+      "event_date": "2001-09-05",
+      "platform": "Boeing 777，Denver",
+      "environment": "陆基",
+      "title": "加油接头脱开导致Jet A泄漏并起火",
+      "public_facts": [
+        "OSHA记录加油喷嘴与航空器燃油接头脱开。",
+        "Jet A燃油流到加油车，随后发生火灾和爆炸并造成烧伤。"
+      ],
+      "hazards": [
+        "fuel_connector_failure",
+        "fuel_spill",
+        "ignition"
+      ],
+      "simulation_mapping": {
+        "affected_object": "指定燃油保障阵位与燃油资源区",
+        "state_change": "resource_zone_suspended=true",
+        "task_effect": "先按E2暂停；检测到火情后升级为E3区域封锁",
+        "recovery_condition": "泄漏控制、灭火和设备复核完成"
+      },
+      "priority_guidance": [
+        "泄漏未点燃时暂停油料作业。",
+        "一旦点燃，立即升级E3并冻结区域内全部作业。"
+      ],
+      "source_ids": [
+        "CASE-SRC-006"
+      ],
+      "evidence_strength": "official_regulatory_record",
+      "case_origin": "public_incident",
+      "is_real_incident": true,
+      "source_case_ids": []
+    },
+    {
+      "case_id": "CASE-E3-001",
+      "event_type": "E3",
+      "event_date": "1967-07-29",
+      "platform": "USS Forrestal (CVA-59)",
+      "environment": "舰基",
+      "title": "飞行甲板燃油与航空武器连锁火灾",
+      "public_facts": [
+        "一枚意外发射的Zuni火箭击中A-4外部油箱，引发甲板火灾。",
+        "燃油与航空武器爆炸扩大事故。",
+        "公开资料记录21架航空器被毁，另有40架受损。"
+      ],
+      "hazards": [
+        "deck_fire",
+        "fuel_fire",
+        "ordnance_cookoff",
+        "multi_station_blockage"
+      ],
+      "simulation_mapping": {
+        "affected_object": "指定火区内全部阵位、航空器、作业和转运路径",
+        "state_change": "zone_blocked=true",
+        "task_effect": "区域内全部作业暂停；禁止新任务与航空器进入；外围未受影响任务保持",
+        "recovery_condition": "火情解除且区域复核完成"
+      },
+      "priority_guidance": [
+        "优先冻结燃油和挂弹作业。",
+        "优先把未受影响任务分配至远离火区的阵位。",
+        "防止大模型仅因波次紧迫而选择火区内任务。"
+      ],
+      "source_ids": [
+        "CASE-SRC-001"
+      ],
+      "evidence_strength": "official_historical_investigation_summary",
+      "case_origin": "public_incident",
+      "is_real_incident": true,
+      "source_case_ids": []
+    },
+    {
+      "case_id": "CASE-E3-002",
+      "event_type": "E3",
+      "event_date": "1969-01-14",
+      "platform": "USS Enterprise (CVAN-65)",
+      "environment": "舰基",
+      "title": "舰艉飞行甲板火灾与燃油向下层扩散",
+      "public_facts": [
+        "航空器与航空武器在飞行甲板发生火灾和爆炸。",
+        "燃烧燃油通过甲板破口进入下层舱室。",
+        "调查认为损管组织、训练和执行限制了火势进一步扩散。"
+      ],
+      "hazards": [
+        "deck_fire",
+        "fuel_spread",
+        "ordnance_explosion"
+      ],
+      "simulation_mapping": {
+        "affected_object": "舰艉指定火区",
+        "state_change": "zone_blocked=true",
+        "task_effect": "封锁火区；暂停区内作业；区外任务仅在路径不穿越火区时继续",
+        "recovery_condition": "火灾受控且路径重新开放"
+      },
+      "priority_guidance": [
+        "区域封锁优先于任务时限。",
+        "优先调度与火区空间隔离的保障任务。"
+      ],
+      "source_ids": [
+        "CASE-SRC-002"
+      ],
+      "evidence_strength": "official_ship_history",
+      "case_origin": "public_incident",
+      "is_real_incident": true,
+      "source_case_ids": []
+    },
+    {
+      "case_id": "CASE-E3-003",
+      "event_type": "E3",
+      "event_date": "1966-10-26",
+      "platform": "USS Oriskany (CVA-34)",
+      "environment": "舰基",
+      "title": "照明弹误操作引发前部区域火灾",
+      "public_facts": [
+        "美国海军历史资料记录误操作照明弹引发航空武器爆炸。",
+        "火灾迅速波及航母前部区域。"
+      ],
+      "hazards": [
+        "localized_fire",
+        "ordnance_explosion",
+        "forward_zone_blockage"
+      ],
+      "simulation_mapping": {
+        "affected_object": "前部指定区域阵位和作业",
+        "state_change": "zone_blocked=true",
+        "task_effect": "区域暂时封锁并对未开始任务滚动重排",
+        "recovery_condition": "事件解除"
+      },
+      "priority_guidance": [
+        "优先使用舰艉或其他未受影响区域阵位。"
+      ],
+      "source_ids": [
+        "CASE-SRC-003"
+      ],
+      "evidence_strength": "official_museum_history",
+      "case_origin": "public_incident",
+      "is_real_incident": true,
+      "source_case_ids": []
+    },
+    {
+      "case_id": "CASE-E3-004",
+      "event_type": "E3",
+      "event_date": "2015-08-11",
+      "platform": "USS Harry S. Truman (CVN-75)",
+      "environment": "舰基",
+      "title": "F/A-18C在舰面加油期间起火",
+      "public_facts": [
+        "美国海军通报一架F/A-18C在岛台前方停放并加油时起火。",
+        "舰面消防队立即将火扑灭。",
+        "事故造成两人非致命伤。"
+      ],
+      "hazards": [
+        "aircraft_fire",
+        "refueling_fire",
+        "forward_deck_blockage"
+      ],
+      "simulation_mapping": {
+        "affected_object": "起火航空器周围指定区域",
+        "state_change": "zone_blocked=true",
+        "task_effect": "暂停区域内燃油与其他保障作业；禁止转运穿越火区",
+        "recovery_condition": "灭火和区域安全确认完成"
+      },
+      "priority_guidance": [
+        "将邻近燃油作业从普通队列中移除。",
+        "优先调度远离火区且不依赖受影响资源的任务。"
+      ],
+      "source_ids": [
+        "CASE-SRC-004"
+      ],
+      "evidence_strength": "official_press_release",
+      "case_origin": "public_incident",
+      "is_real_incident": true,
+      "source_case_ids": []
+    },
+    {
+      "case_id": "CASE-E3-005",
+      "event_type": "E3",
+      "event_date": "2016-09-29",
+      "platform": "Boston Logan International Airport，A310加油现场",
+      "environment": "陆基",
+      "title": "7000加仑加油车在机翼下方起火",
+      "public_facts": [
+        "FAA通报一辆7000加仑加油车在A310加油作业中起火。",
+        "加油软管当时仍连接航空器。",
+        "手提灭火器未能控制火势，机场消防车辆使用水和泡沫灭火。"
+      ],
+      "hazards": [
+        "fuel_vehicle_fire",
+        "connected_fuel_hose",
+        "aircraft_exposure"
+      ],
+      "simulation_mapping": {
+        "affected_object": "燃油保障阵位及相邻区域",
+        "state_change": "zone_blocked=true",
+        "task_effect": "冻结区域内全部作业；油料资源不可用；邻近航空器任务重排",
+        "recovery_condition": "灭火、断开连接、泄漏控制和设备复核完成"
+      },
+      "priority_guidance": [
+        "E3状态覆盖普通E2暂停逻辑。",
+        "火区内任务不得因高优先级继续执行。"
+      ],
+      "source_ids": [
+        "CASE-SRC-005"
+      ],
+      "evidence_strength": "official_safety_alert",
+      "case_origin": "public_incident",
+      "is_real_incident": true,
+      "source_case_ids": []
+    },
+    {
+      "case_id": "CASE-E3-006",
+      "event_type": "E3",
+      "event_date": "2021-05-25",
+      "platform": "Montgomery Field Municipal Airport航空器氧气勤务现场",
+      "environment": "陆基",
+      "title": "氧气勤务增压泵附近发生闪火",
+      "public_facts": [
+        "OSHA记录维修人员使用气动增压泵为航空器氧气瓶充装。",
+        "人员听到异常声音后接近设备，压力表附近发生闪火。",
+        "现场存在油类和其他可燃物，人员被烧伤并住院。"
+      ],
+      "hazards": [
+        "oxygen_service_fire",
+        "equipment_anomaly",
+        "combustible_contamination"
+      ],
+      "simulation_mapping": {
+        "affected_object": "氧气保障阵位和气源区域",
+        "state_change": "zone_blocked=true",
+        "task_effect": "暂停氧气和邻近气源作业；火情存在时按E3封锁区域",
+        "recovery_condition": "灭火、设备隔离和区域复核完成"
+      },
+      "priority_guidance": [
+        "暂停所有依赖受影响气源的任务。",
+        "优先执行检查、通电、航电等独立任务。"
+      ],
+      "source_ids": [
+        "CASE-SRC-007"
+      ],
+      "evidence_strength": "official_accident_record",
+      "case_origin": "public_incident",
+      "is_real_incident": true,
+      "source_case_ids": []
+    },
+    {
+      "case_id": "SIM-E1-001",
+      "event_type": "E1",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：S01保障阵位失效",
+      "public_facts": [],
+      "hazards": [
+        "station_unavailable"
+      ],
+      "synthetic_parameters": {
+        "affected_stations": [
+          "S01"
+        ],
+        "event_duration_s": 60,
+        "remaining_sortie_time_s": 120,
+        "interrupted_task": true,
+        "waiting_task_count": 1,
+        "state_change": "available=false",
+        "supported_tasks": [
+          "external_inspection",
+          "preflight_inspection"
+        ]
+      },
+      "simulation_mapping": {
+        "affected_object": "S01",
+        "state_change": "available=false",
+        "task_effect": "禁止新任务进入；若存在执行中任务则暂停并保存进度；其他阵位保持可用。",
+        "recovery_condition": "故障持续时间结束并完成状态复核。"
+      },
+      "priority_guidance": [
+        "优先选择支持相同作业的替代阵位。",
+        "对无替代阵位且波次裕量较小的任务标记延误风险。"
+      ],
+      "source_ids": [
+        "CASE-SRC-010"
+      ],
+      "source_case_ids": [
+        "CASE-E1-001"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E1-002",
+      "event_type": "E1",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：S02保障阵位失效",
+      "public_facts": [],
+      "hazards": [
+        "station_unavailable"
+      ],
+      "synthetic_parameters": {
+        "affected_stations": [
+          "S02"
+        ],
+        "event_duration_s": 120,
+        "remaining_sortie_time_s": 240,
+        "interrupted_task": false,
+        "waiting_task_count": 2,
+        "state_change": "available=false",
+        "supported_tasks": [
+          "external_inspection",
+          "power_on_check"
+        ]
+      },
+      "simulation_mapping": {
+        "affected_object": "S02",
+        "state_change": "available=false",
+        "task_effect": "禁止新任务进入；若存在执行中任务则暂停并保存进度；其他阵位保持可用。",
+        "recovery_condition": "故障持续时间结束并完成状态复核。"
+      },
+      "priority_guidance": [
+        "优先选择支持相同作业的替代阵位。",
+        "对无替代阵位且波次裕量较小的任务标记延误风险。"
+      ],
+      "source_ids": [
+        "CASE-SRC-011"
+      ],
+      "source_case_ids": [
+        "CASE-E1-002"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E1-003",
+      "event_type": "E1",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：S03保障阵位失效",
+      "public_facts": [],
+      "hazards": [
+        "station_unavailable"
+      ],
+      "synthetic_parameters": {
+        "affected_stations": [
+          "S03"
+        ],
+        "event_duration_s": 180,
+        "remaining_sortie_time_s": 360,
+        "interrupted_task": false,
+        "waiting_task_count": 3,
+        "state_change": "available=false",
+        "supported_tasks": [
+          "power_on_check",
+          "avionics_data_load"
+        ]
+      },
+      "simulation_mapping": {
+        "affected_object": "S03",
+        "state_change": "available=false",
+        "task_effect": "禁止新任务进入；若存在执行中任务则暂停并保存进度；其他阵位保持可用。",
+        "recovery_condition": "故障持续时间结束并完成状态复核。"
+      },
+      "priority_guidance": [
+        "优先选择支持相同作业的替代阵位。",
+        "对无替代阵位且波次裕量较小的任务标记延误风险。"
+      ],
+      "source_ids": [
+        "CASE-SRC-010"
+      ],
+      "source_case_ids": [
+        "CASE-E1-001"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E1-004",
+      "event_type": "E1",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：S04保障阵位失效",
+      "public_facts": [],
+      "hazards": [
+        "station_unavailable"
+      ],
+      "synthetic_parameters": {
+        "affected_stations": [
+          "S04"
+        ],
+        "event_duration_s": 300,
+        "remaining_sortie_time_s": 480,
+        "interrupted_task": true,
+        "waiting_task_count": 4,
+        "state_change": "available=false",
+        "supported_tasks": [
+          "external_inspection",
+          "power_on_check",
+          "avionics_data_load"
+        ]
+      },
+      "simulation_mapping": {
+        "affected_object": "S04",
+        "state_change": "available=false",
+        "task_effect": "禁止新任务进入；若存在执行中任务则暂停并保存进度；其他阵位保持可用。",
+        "recovery_condition": "故障持续时间结束并完成状态复核。"
+      },
+      "priority_guidance": [
+        "优先选择支持相同作业的替代阵位。",
+        "对无替代阵位且波次裕量较小的任务标记延误风险。"
+      ],
+      "source_ids": [
+        "CASE-SRC-011"
+      ],
+      "source_case_ids": [
+        "CASE-E1-002"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E1-005",
+      "event_type": "E1",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：S05保障阵位失效",
+      "public_facts": [],
+      "hazards": [
+        "station_unavailable"
+      ],
+      "synthetic_parameters": {
+        "affected_stations": [
+          "S05"
+        ],
+        "event_duration_s": 480,
+        "remaining_sortie_time_s": 600,
+        "interrupted_task": false,
+        "waiting_task_count": 5,
+        "state_change": "available=false",
+        "supported_tasks": [
+          "external_inspection",
+          "preflight_inspection"
+        ]
+      },
+      "simulation_mapping": {
+        "affected_object": "S05",
+        "state_change": "available=false",
+        "task_effect": "禁止新任务进入；若存在执行中任务则暂停并保存进度；其他阵位保持可用。",
+        "recovery_condition": "故障持续时间结束并完成状态复核。"
+      },
+      "priority_guidance": [
+        "优先选择支持相同作业的替代阵位。",
+        "对无替代阵位且波次裕量较小的任务标记延误风险。"
+      ],
+      "source_ids": [
+        "CASE-SRC-010"
+      ],
+      "source_case_ids": [
+        "CASE-E1-001"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E1-006",
+      "event_type": "E1",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：S06保障阵位失效",
+      "public_facts": [],
+      "hazards": [
+        "station_unavailable"
+      ],
+      "synthetic_parameters": {
+        "affected_stations": [
+          "S06"
+        ],
+        "event_duration_s": 60,
+        "remaining_sortie_time_s": 120,
+        "interrupted_task": false,
+        "waiting_task_count": 1,
+        "state_change": "available=false",
+        "supported_tasks": [
+          "power_on_check",
+          "avionics_data_load"
+        ]
+      },
+      "simulation_mapping": {
+        "affected_object": "S06",
+        "state_change": "available=false",
+        "task_effect": "禁止新任务进入；若存在执行中任务则暂停并保存进度；其他阵位保持可用。",
+        "recovery_condition": "故障持续时间结束并完成状态复核。"
+      },
+      "priority_guidance": [
+        "优先选择支持相同作业的替代阵位。",
+        "对无替代阵位且波次裕量较小的任务标记延误风险。"
+      ],
+      "source_ids": [
+        "CASE-SRC-011"
+      ],
+      "source_case_ids": [
+        "CASE-E1-002"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E1-007",
+      "event_type": "E1",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：S07保障阵位失效",
+      "public_facts": [],
+      "hazards": [
+        "station_unavailable"
+      ],
+      "synthetic_parameters": {
+        "affected_stations": [
+          "S07"
+        ],
+        "event_duration_s": 120,
+        "remaining_sortie_time_s": 240,
+        "interrupted_task": true,
+        "waiting_task_count": 2,
+        "state_change": "available=false",
+        "supported_tasks": [
+          "fueling"
+        ]
+      },
+      "simulation_mapping": {
+        "affected_object": "S07",
+        "state_change": "available=false",
+        "task_effect": "禁止新任务进入；若存在执行中任务则暂停并保存进度；其他阵位保持可用。",
+        "recovery_condition": "故障持续时间结束并完成状态复核。"
+      },
+      "priority_guidance": [
+        "优先选择支持相同作业的替代阵位。",
+        "对无替代阵位且波次裕量较小的任务标记延误风险。"
+      ],
+      "source_ids": [
+        "CASE-SRC-010"
+      ],
+      "source_case_ids": [
+        "CASE-E1-001"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E1-008",
+      "event_type": "E1",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：S08保障阵位失效",
+      "public_facts": [],
+      "hazards": [
+        "station_unavailable"
+      ],
+      "synthetic_parameters": {
+        "affected_stations": [
+          "S08"
+        ],
+        "event_duration_s": 180,
+        "remaining_sortie_time_s": 360,
+        "interrupted_task": false,
+        "waiting_task_count": 3,
+        "state_change": "available=false",
+        "supported_tasks": [
+          "fueling",
+          "lubricant_service"
+        ]
+      },
+      "simulation_mapping": {
+        "affected_object": "S08",
+        "state_change": "available=false",
+        "task_effect": "禁止新任务进入；若存在执行中任务则暂停并保存进度；其他阵位保持可用。",
+        "recovery_condition": "故障持续时间结束并完成状态复核。"
+      },
+      "priority_guidance": [
+        "优先选择支持相同作业的替代阵位。",
+        "对无替代阵位且波次裕量较小的任务标记延误风险。"
+      ],
+      "source_ids": [
+        "CASE-SRC-011"
+      ],
+      "source_case_ids": [
+        "CASE-E1-002"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E1-009",
+      "event_type": "E1",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：S09保障阵位失效",
+      "public_facts": [],
+      "hazards": [
+        "station_unavailable"
+      ],
+      "synthetic_parameters": {
+        "affected_stations": [
+          "S09"
+        ],
+        "event_duration_s": 300,
+        "remaining_sortie_time_s": 480,
+        "interrupted_task": false,
+        "waiting_task_count": 4,
+        "state_change": "available=false",
+        "supported_tasks": [
+          "lubricant_service",
+          "hydraulic_service"
+        ]
+      },
+      "simulation_mapping": {
+        "affected_object": "S09",
+        "state_change": "available=false",
+        "task_effect": "禁止新任务进入；若存在执行中任务则暂停并保存进度；其他阵位保持可用。",
+        "recovery_condition": "故障持续时间结束并完成状态复核。"
+      },
+      "priority_guidance": [
+        "优先选择支持相同作业的替代阵位。",
+        "对无替代阵位且波次裕量较小的任务标记延误风险。"
+      ],
+      "source_ids": [
+        "CASE-SRC-010"
+      ],
+      "source_case_ids": [
+        "CASE-E1-001"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E1-010",
+      "event_type": "E1",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：S10保障阵位失效",
+      "public_facts": [],
+      "hazards": [
+        "station_unavailable"
+      ],
+      "synthetic_parameters": {
+        "affected_stations": [
+          "S10"
+        ],
+        "event_duration_s": 480,
+        "remaining_sortie_time_s": 600,
+        "interrupted_task": true,
+        "waiting_task_count": 5,
+        "state_change": "available=false",
+        "supported_tasks": [
+          "fueling",
+          "hydraulic_service"
+        ]
+      },
+      "simulation_mapping": {
+        "affected_object": "S10",
+        "state_change": "available=false",
+        "task_effect": "禁止新任务进入；若存在执行中任务则暂停并保存进度；其他阵位保持可用。",
+        "recovery_condition": "故障持续时间结束并完成状态复核。"
+      },
+      "priority_guidance": [
+        "优先选择支持相同作业的替代阵位。",
+        "对无替代阵位且波次裕量较小的任务标记延误风险。"
+      ],
+      "source_ids": [
+        "CASE-SRC-011"
+      ],
+      "source_case_ids": [
+        "CASE-E1-002"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E1-011",
+      "event_type": "E1",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：S11保障阵位失效",
+      "public_facts": [],
+      "hazards": [
+        "station_unavailable"
+      ],
+      "synthetic_parameters": {
+        "affected_stations": [
+          "S11"
+        ],
+        "event_duration_s": 60,
+        "remaining_sortie_time_s": 120,
+        "interrupted_task": false,
+        "waiting_task_count": 1,
+        "state_change": "available=false",
+        "supported_tasks": [
+          "fueling",
+          "lubricant_service",
+          "hydraulic_service"
+        ]
+      },
+      "simulation_mapping": {
+        "affected_object": "S11",
+        "state_change": "available=false",
+        "task_effect": "禁止新任务进入；若存在执行中任务则暂停并保存进度；其他阵位保持可用。",
+        "recovery_condition": "故障持续时间结束并完成状态复核。"
+      },
+      "priority_guidance": [
+        "优先选择支持相同作业的替代阵位。",
+        "对无替代阵位且波次裕量较小的任务标记延误风险。"
+      ],
+      "source_ids": [
+        "CASE-SRC-010"
+      ],
+      "source_case_ids": [
+        "CASE-E1-001"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E1-012",
+      "event_type": "E1",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：S12保障阵位失效",
+      "public_facts": [],
+      "hazards": [
+        "station_unavailable"
+      ],
+      "synthetic_parameters": {
+        "affected_stations": [
+          "S12"
+        ],
+        "event_duration_s": 120,
+        "remaining_sortie_time_s": 240,
+        "interrupted_task": false,
+        "waiting_task_count": 2,
+        "state_change": "available=false",
+        "supported_tasks": [
+          "fueling"
+        ]
+      },
+      "simulation_mapping": {
+        "affected_object": "S12",
+        "state_change": "available=false",
+        "task_effect": "禁止新任务进入；若存在执行中任务则暂停并保存进度；其他阵位保持可用。",
+        "recovery_condition": "故障持续时间结束并完成状态复核。"
+      },
+      "priority_guidance": [
+        "优先选择支持相同作业的替代阵位。",
+        "对无替代阵位且波次裕量较小的任务标记延误风险。"
+      ],
+      "source_ids": [
+        "CASE-SRC-011"
+      ],
+      "source_case_ids": [
+        "CASE-E1-002"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E1-013",
+      "event_type": "E1",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：S13保障阵位失效",
+      "public_facts": [],
+      "hazards": [
+        "station_unavailable"
+      ],
+      "synthetic_parameters": {
+        "affected_stations": [
+          "S13"
+        ],
+        "event_duration_s": 180,
+        "remaining_sortie_time_s": 360,
+        "interrupted_task": true,
+        "waiting_task_count": 3,
+        "state_change": "available=false",
+        "supported_tasks": [
+          "oxygen_service"
+        ]
+      },
+      "simulation_mapping": {
+        "affected_object": "S13",
+        "state_change": "available=false",
+        "task_effect": "禁止新任务进入；若存在执行中任务则暂停并保存进度；其他阵位保持可用。",
+        "recovery_condition": "故障持续时间结束并完成状态复核。"
+      },
+      "priority_guidance": [
+        "优先选择支持相同作业的替代阵位。",
+        "对无替代阵位且波次裕量较小的任务标记延误风险。"
+      ],
+      "source_ids": [
+        "CASE-SRC-010"
+      ],
+      "source_case_ids": [
+        "CASE-E1-001"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E1-014",
+      "event_type": "E1",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：S14保障阵位失效",
+      "public_facts": [],
+      "hazards": [
+        "station_unavailable"
+      ],
+      "synthetic_parameters": {
+        "affected_stations": [
+          "S14"
+        ],
+        "event_duration_s": 300,
+        "remaining_sortie_time_s": 480,
+        "interrupted_task": false,
+        "waiting_task_count": 4,
+        "state_change": "available=false",
+        "supported_tasks": [
+          "nitrogen_service"
+        ]
+      },
+      "simulation_mapping": {
+        "affected_object": "S14",
+        "state_change": "available=false",
+        "task_effect": "禁止新任务进入；若存在执行中任务则暂停并保存进度；其他阵位保持可用。",
+        "recovery_condition": "故障持续时间结束并完成状态复核。"
+      },
+      "priority_guidance": [
+        "优先选择支持相同作业的替代阵位。",
+        "对无替代阵位且波次裕量较小的任务标记延误风险。"
+      ],
+      "source_ids": [
+        "CASE-SRC-011"
+      ],
+      "source_case_ids": [
+        "CASE-E1-002"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E1-015",
+      "event_type": "E1",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：S15保障阵位失效",
+      "public_facts": [],
+      "hazards": [
+        "station_unavailable"
+      ],
+      "synthetic_parameters": {
+        "affected_stations": [
+          "S15"
+        ],
+        "event_duration_s": 480,
+        "remaining_sortie_time_s": 600,
+        "interrupted_task": false,
+        "waiting_task_count": 5,
+        "state_change": "available=false",
+        "supported_tasks": [
+          "oxygen_service",
+          "nitrogen_service"
+        ]
+      },
+      "simulation_mapping": {
+        "affected_object": "S15",
+        "state_change": "available=false",
+        "task_effect": "禁止新任务进入；若存在执行中任务则暂停并保存进度；其他阵位保持可用。",
+        "recovery_condition": "故障持续时间结束并完成状态复核。"
+      },
+      "priority_guidance": [
+        "优先选择支持相同作业的替代阵位。",
+        "对无替代阵位且波次裕量较小的任务标记延误风险。"
+      ],
+      "source_ids": [
+        "CASE-SRC-010"
+      ],
+      "source_case_ids": [
+        "CASE-E1-001"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E1-016",
+      "event_type": "E1",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：S16保障阵位失效",
+      "public_facts": [],
+      "hazards": [
+        "station_unavailable"
+      ],
+      "synthetic_parameters": {
+        "affected_stations": [
+          "S16"
+        ],
+        "event_duration_s": 60,
+        "remaining_sortie_time_s": 120,
+        "interrupted_task": true,
+        "waiting_task_count": 1,
+        "state_change": "available=false",
+        "supported_tasks": [
+          "oxygen_service",
+          "nitrogen_service"
+        ]
+      },
+      "simulation_mapping": {
+        "affected_object": "S16",
+        "state_change": "available=false",
+        "task_effect": "禁止新任务进入；若存在执行中任务则暂停并保存进度；其他阵位保持可用。",
+        "recovery_condition": "故障持续时间结束并完成状态复核。"
+      },
+      "priority_guidance": [
+        "优先选择支持相同作业的替代阵位。",
+        "对无替代阵位且波次裕量较小的任务标记延误风险。"
+      ],
+      "source_ids": [
+        "CASE-SRC-011"
+      ],
+      "source_case_ids": [
+        "CASE-E1-002"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E1-017",
+      "event_type": "E1",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：S17保障阵位失效",
+      "public_facts": [],
+      "hazards": [
+        "station_unavailable"
+      ],
+      "synthetic_parameters": {
+        "affected_stations": [
+          "S17"
+        ],
+        "event_duration_s": 120,
+        "remaining_sortie_time_s": 240,
+        "interrupted_task": false,
+        "waiting_task_count": 2,
+        "state_change": "available=false",
+        "supported_tasks": [
+          "weapon_loading"
+        ]
+      },
+      "simulation_mapping": {
+        "affected_object": "S17",
+        "state_change": "available=false",
+        "task_effect": "禁止新任务进入；若存在执行中任务则暂停并保存进度；其他阵位保持可用。",
+        "recovery_condition": "故障持续时间结束并完成状态复核。"
+      },
+      "priority_guidance": [
+        "优先选择支持相同作业的替代阵位。",
+        "对无替代阵位且波次裕量较小的任务标记延误风险。"
+      ],
+      "source_ids": [
+        "CASE-SRC-010"
+      ],
+      "source_case_ids": [
+        "CASE-E1-001"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E1-018",
+      "event_type": "E1",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：S18保障阵位失效",
+      "public_facts": [],
+      "hazards": [
+        "station_unavailable"
+      ],
+      "synthetic_parameters": {
+        "affected_stations": [
+          "S18"
+        ],
+        "event_duration_s": 180,
+        "remaining_sortie_time_s": 360,
+        "interrupted_task": false,
+        "waiting_task_count": 3,
+        "state_change": "available=false",
+        "supported_tasks": [
+          "weapon_loading"
+        ]
+      },
+      "simulation_mapping": {
+        "affected_object": "S18",
+        "state_change": "available=false",
+        "task_effect": "禁止新任务进入；若存在执行中任务则暂停并保存进度；其他阵位保持可用。",
+        "recovery_condition": "故障持续时间结束并完成状态复核。"
+      },
+      "priority_guidance": [
+        "优先选择支持相同作业的替代阵位。",
+        "对无替代阵位且波次裕量较小的任务标记延误风险。"
+      ],
+      "source_ids": [
+        "CASE-SRC-011"
+      ],
+      "source_case_ids": [
+        "CASE-E1-002"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E1-019",
+      "event_type": "E1",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：S19保障阵位失效",
+      "public_facts": [],
+      "hazards": [
+        "station_unavailable"
+      ],
+      "synthetic_parameters": {
+        "affected_stations": [
+          "S19"
+        ],
+        "event_duration_s": 300,
+        "remaining_sortie_time_s": 480,
+        "interrupted_task": true,
+        "waiting_task_count": 4,
+        "state_change": "available=false",
+        "supported_tasks": [
+          "weapon_loading"
+        ]
+      },
+      "simulation_mapping": {
+        "affected_object": "S19",
+        "state_change": "available=false",
+        "task_effect": "禁止新任务进入；若存在执行中任务则暂停并保存进度；其他阵位保持可用。",
+        "recovery_condition": "故障持续时间结束并完成状态复核。"
+      },
+      "priority_guidance": [
+        "优先选择支持相同作业的替代阵位。",
+        "对无替代阵位且波次裕量较小的任务标记延误风险。"
+      ],
+      "source_ids": [
+        "CASE-SRC-010"
+      ],
+      "source_case_ids": [
+        "CASE-E1-001"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E1-020",
+      "event_type": "E1",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：S20保障阵位失效",
+      "public_facts": [],
+      "hazards": [
+        "station_unavailable"
+      ],
+      "synthetic_parameters": {
+        "affected_stations": [
+          "S20"
+        ],
+        "event_duration_s": 480,
+        "remaining_sortie_time_s": 600,
+        "interrupted_task": false,
+        "waiting_task_count": 5,
+        "state_change": "available=false",
+        "supported_tasks": [
+          "weapon_loading"
+        ]
+      },
+      "simulation_mapping": {
+        "affected_object": "S20",
+        "state_change": "available=false",
+        "task_effect": "禁止新任务进入；若存在执行中任务则暂停并保存进度；其他阵位保持可用。",
+        "recovery_condition": "故障持续时间结束并完成状态复核。"
+      },
+      "priority_guidance": [
+        "优先选择支持相同作业的替代阵位。",
+        "对无替代阵位且波次裕量较小的任务标记延误风险。"
+      ],
+      "source_ids": [
+        "CASE-SRC-011"
+      ],
+      "source_case_ids": [
+        "CASE-E1-002"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E1-021",
+      "event_type": "E1",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：S21保障阵位失效",
+      "public_facts": [],
+      "hazards": [
+        "station_unavailable"
+      ],
+      "synthetic_parameters": {
+        "affected_stations": [
+          "S21"
+        ],
+        "event_duration_s": 60,
+        "remaining_sortie_time_s": 120,
+        "interrupted_task": false,
+        "waiting_task_count": 1,
+        "state_change": "available=false",
+        "supported_tasks": [
+          "weapon_loading"
+        ]
+      },
+      "simulation_mapping": {
+        "affected_object": "S21",
+        "state_change": "available=false",
+        "task_effect": "禁止新任务进入；若存在执行中任务则暂停并保存进度；其他阵位保持可用。",
+        "recovery_condition": "故障持续时间结束并完成状态复核。"
+      },
+      "priority_guidance": [
+        "优先选择支持相同作业的替代阵位。",
+        "对无替代阵位且波次裕量较小的任务标记延误风险。"
+      ],
+      "source_ids": [
+        "CASE-SRC-010"
+      ],
+      "source_case_ids": [
+        "CASE-E1-001"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E1-022",
+      "event_type": "E1",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：S22保障阵位失效",
+      "public_facts": [],
+      "hazards": [
+        "station_unavailable"
+      ],
+      "synthetic_parameters": {
+        "affected_stations": [
+          "S22"
+        ],
+        "event_duration_s": 120,
+        "remaining_sortie_time_s": 240,
+        "interrupted_task": true,
+        "waiting_task_count": 2,
+        "state_change": "available=false",
+        "supported_tasks": [
+          "external_inspection",
+          "power_on_check",
+          "avionics_data_load",
+          "preflight_inspection"
+        ]
+      },
+      "simulation_mapping": {
+        "affected_object": "S22",
+        "state_change": "available=false",
+        "task_effect": "禁止新任务进入；若存在执行中任务则暂停并保存进度；其他阵位保持可用。",
+        "recovery_condition": "故障持续时间结束并完成状态复核。"
+      },
+      "priority_guidance": [
+        "优先选择支持相同作业的替代阵位。",
+        "对无替代阵位且波次裕量较小的任务标记延误风险。"
+      ],
+      "source_ids": [
+        "CASE-SRC-011"
+      ],
+      "source_case_ids": [
+        "CASE-E1-002"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E1-023",
+      "event_type": "E1",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：S23保障阵位失效",
+      "public_facts": [],
+      "hazards": [
+        "station_unavailable"
+      ],
+      "synthetic_parameters": {
+        "affected_stations": [
+          "S23"
+        ],
+        "event_duration_s": 180,
+        "remaining_sortie_time_s": 360,
+        "interrupted_task": false,
+        "waiting_task_count": 3,
+        "state_change": "available=false",
+        "supported_tasks": [
+          "external_inspection",
+          "power_on_check",
+          "avionics_data_load",
+          "preflight_inspection"
+        ]
+      },
+      "simulation_mapping": {
+        "affected_object": "S23",
+        "state_change": "available=false",
+        "task_effect": "禁止新任务进入；若存在执行中任务则暂停并保存进度；其他阵位保持可用。",
+        "recovery_condition": "故障持续时间结束并完成状态复核。"
+      },
+      "priority_guidance": [
+        "优先选择支持相同作业的替代阵位。",
+        "对无替代阵位且波次裕量较小的任务标记延误风险。"
+      ],
+      "source_ids": [
+        "CASE-SRC-010"
+      ],
+      "source_case_ids": [
+        "CASE-E1-001"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E1-024",
+      "event_type": "E1",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：S24保障阵位失效",
+      "public_facts": [],
+      "hazards": [
+        "station_unavailable"
+      ],
+      "synthetic_parameters": {
+        "affected_stations": [
+          "S24"
+        ],
+        "event_duration_s": 300,
+        "remaining_sortie_time_s": 480,
+        "interrupted_task": false,
+        "waiting_task_count": 4,
+        "state_change": "available=false",
+        "supported_tasks": [
+          "external_inspection",
+          "power_on_check",
+          "avionics_data_load",
+          "preflight_inspection"
+        ]
+      },
+      "simulation_mapping": {
+        "affected_object": "S24",
+        "state_change": "available=false",
+        "task_effect": "禁止新任务进入；若存在执行中任务则暂停并保存进度；其他阵位保持可用。",
+        "recovery_condition": "故障持续时间结束并完成状态复核。"
+      },
+      "priority_guidance": [
+        "优先选择支持相同作业的替代阵位。",
+        "对无替代阵位且波次裕量较小的任务标记延误风险。"
+      ],
+      "source_ids": [
+        "CASE-SRC-011"
+      ],
+      "source_case_ids": [
+        "CASE-E1-002"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E1-025",
+      "event_type": "E1",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：S01保障阵位失效",
+      "public_facts": [],
+      "hazards": [
+        "station_unavailable"
+      ],
+      "synthetic_parameters": {
+        "affected_stations": [
+          "S01"
+        ],
+        "event_duration_s": 480,
+        "remaining_sortie_time_s": 600,
+        "interrupted_task": true,
+        "waiting_task_count": 5,
+        "state_change": "available=false",
+        "supported_tasks": [
+          "external_inspection",
+          "preflight_inspection"
+        ]
+      },
+      "simulation_mapping": {
+        "affected_object": "S01",
+        "state_change": "available=false",
+        "task_effect": "禁止新任务进入；若存在执行中任务则暂停并保存进度；其他阵位保持可用。",
+        "recovery_condition": "故障持续时间结束并完成状态复核。"
+      },
+      "priority_guidance": [
+        "优先选择支持相同作业的替代阵位。",
+        "对无替代阵位且波次裕量较小的任务标记延误风险。"
+      ],
+      "source_ids": [
+        "CASE-SRC-010"
+      ],
+      "source_case_ids": [
+        "CASE-E1-001"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E1-026",
+      "event_type": "E1",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：S02保障阵位失效",
+      "public_facts": [],
+      "hazards": [
+        "station_unavailable"
+      ],
+      "synthetic_parameters": {
+        "affected_stations": [
+          "S02"
+        ],
+        "event_duration_s": 60,
+        "remaining_sortie_time_s": 120,
+        "interrupted_task": false,
+        "waiting_task_count": 1,
+        "state_change": "available=false",
+        "supported_tasks": [
+          "external_inspection",
+          "power_on_check"
+        ]
+      },
+      "simulation_mapping": {
+        "affected_object": "S02",
+        "state_change": "available=false",
+        "task_effect": "禁止新任务进入；若存在执行中任务则暂停并保存进度；其他阵位保持可用。",
+        "recovery_condition": "故障持续时间结束并完成状态复核。"
+      },
+      "priority_guidance": [
+        "优先选择支持相同作业的替代阵位。",
+        "对无替代阵位且波次裕量较小的任务标记延误风险。"
+      ],
+      "source_ids": [
+        "CASE-SRC-011"
+      ],
+      "source_case_ids": [
+        "CASE-E1-002"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E1-027",
+      "event_type": "E1",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：S03保障阵位失效",
+      "public_facts": [],
+      "hazards": [
+        "station_unavailable"
+      ],
+      "synthetic_parameters": {
+        "affected_stations": [
+          "S03"
+        ],
+        "event_duration_s": 120,
+        "remaining_sortie_time_s": 240,
+        "interrupted_task": false,
+        "waiting_task_count": 2,
+        "state_change": "available=false",
+        "supported_tasks": [
+          "power_on_check",
+          "avionics_data_load"
+        ]
+      },
+      "simulation_mapping": {
+        "affected_object": "S03",
+        "state_change": "available=false",
+        "task_effect": "禁止新任务进入；若存在执行中任务则暂停并保存进度；其他阵位保持可用。",
+        "recovery_condition": "故障持续时间结束并完成状态复核。"
+      },
+      "priority_guidance": [
+        "优先选择支持相同作业的替代阵位。",
+        "对无替代阵位且波次裕量较小的任务标记延误风险。"
+      ],
+      "source_ids": [
+        "CASE-SRC-010"
+      ],
+      "source_case_ids": [
+        "CASE-E1-001"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E1-028",
+      "event_type": "E1",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：S04保障阵位失效",
+      "public_facts": [],
+      "hazards": [
+        "station_unavailable"
+      ],
+      "synthetic_parameters": {
+        "affected_stations": [
+          "S04"
+        ],
+        "event_duration_s": 180,
+        "remaining_sortie_time_s": 360,
+        "interrupted_task": true,
+        "waiting_task_count": 3,
+        "state_change": "available=false",
+        "supported_tasks": [
+          "external_inspection",
+          "power_on_check",
+          "avionics_data_load"
+        ]
+      },
+      "simulation_mapping": {
+        "affected_object": "S04",
+        "state_change": "available=false",
+        "task_effect": "禁止新任务进入；若存在执行中任务则暂停并保存进度；其他阵位保持可用。",
+        "recovery_condition": "故障持续时间结束并完成状态复核。"
+      },
+      "priority_guidance": [
+        "优先选择支持相同作业的替代阵位。",
+        "对无替代阵位且波次裕量较小的任务标记延误风险。"
+      ],
+      "source_ids": [
+        "CASE-SRC-011"
+      ],
+      "source_case_ids": [
+        "CASE-E1-002"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E1-029",
+      "event_type": "E1",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：S05保障阵位失效",
+      "public_facts": [],
+      "hazards": [
+        "station_unavailable"
+      ],
+      "synthetic_parameters": {
+        "affected_stations": [
+          "S05"
+        ],
+        "event_duration_s": 300,
+        "remaining_sortie_time_s": 480,
+        "interrupted_task": false,
+        "waiting_task_count": 4,
+        "state_change": "available=false",
+        "supported_tasks": [
+          "external_inspection",
+          "preflight_inspection"
+        ]
+      },
+      "simulation_mapping": {
+        "affected_object": "S05",
+        "state_change": "available=false",
+        "task_effect": "禁止新任务进入；若存在执行中任务则暂停并保存进度；其他阵位保持可用。",
+        "recovery_condition": "故障持续时间结束并完成状态复核。"
+      },
+      "priority_guidance": [
+        "优先选择支持相同作业的替代阵位。",
+        "对无替代阵位且波次裕量较小的任务标记延误风险。"
+      ],
+      "source_ids": [
+        "CASE-SRC-010"
+      ],
+      "source_case_ids": [
+        "CASE-E1-001"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E1-030",
+      "event_type": "E1",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：S06保障阵位失效",
+      "public_facts": [],
+      "hazards": [
+        "station_unavailable"
+      ],
+      "synthetic_parameters": {
+        "affected_stations": [
+          "S06"
+        ],
+        "event_duration_s": 480,
+        "remaining_sortie_time_s": 600,
+        "interrupted_task": false,
+        "waiting_task_count": 5,
+        "state_change": "available=false",
+        "supported_tasks": [
+          "power_on_check",
+          "avionics_data_load"
+        ]
+      },
+      "simulation_mapping": {
+        "affected_object": "S06",
+        "state_change": "available=false",
+        "task_effect": "禁止新任务进入；若存在执行中任务则暂停并保存进度；其他阵位保持可用。",
+        "recovery_condition": "故障持续时间结束并完成状态复核。"
+      },
+      "priority_guidance": [
+        "优先选择支持相同作业的替代阵位。",
+        "对无替代阵位且波次裕量较小的任务标记延误风险。"
+      ],
+      "source_ids": [
+        "CASE-SRC-011"
+      ],
+      "source_case_ids": [
+        "CASE-E1-002"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E2-001",
+      "event_type": "E2",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：fuel资源区泄漏",
+      "public_facts": [],
+      "hazards": [
+        "fuel_leak",
+        "resource_zone_suspension"
+      ],
+      "synthetic_parameters": {
+        "affected_resource": "fuel",
+        "affected_stations": [
+          "S07"
+        ],
+        "event_duration_s": 90,
+        "remaining_sortie_time_s": 180,
+        "interrupted_task_count": 0,
+        "waiting_task_count": 2,
+        "state_change": "resource_zone_suspended=true"
+      },
+      "simulation_mapping": {
+        "affected_object": "S07",
+        "state_change": "resource_zone_suspended=true",
+        "task_effect": "暂停fueling及受影响阵位；其他资源区任务保持；未开始任务滚动重排。",
+        "recovery_condition": "泄漏停止、污染清理和区域复核完成。"
+      },
+      "priority_guidance": [
+        "优先执行不依赖受影响资源的任务。",
+        "存在替代资源区时，提高可转移任务的优先级。"
+      ],
+      "source_ids": [
+        "CASE-SRC-009",
+        "CASE-SRC-008",
+        "CASE-SRC-006"
+      ],
+      "source_case_ids": [
+        "CASE-E2-001",
+        "CASE-E2-002",
+        "CASE-E2-003"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E2-002",
+      "event_type": "E2",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：lubricant资源区泄漏",
+      "public_facts": [],
+      "hazards": [
+        "lubricant_leak",
+        "resource_zone_suspension"
+      ],
+      "synthetic_parameters": {
+        "affected_resource": "lubricant",
+        "affected_stations": [
+          "S08",
+          "S09"
+        ],
+        "event_duration_s": 180,
+        "remaining_sortie_time_s": 300,
+        "interrupted_task_count": 1,
+        "waiting_task_count": 3,
+        "state_change": "resource_zone_suspended=true"
+      },
+      "simulation_mapping": {
+        "affected_object": "S08、S09",
+        "state_change": "resource_zone_suspended=true",
+        "task_effect": "暂停lubricant_service及受影响阵位；其他资源区任务保持；未开始任务滚动重排。",
+        "recovery_condition": "泄漏停止、污染清理和区域复核完成。"
+      },
+      "priority_guidance": [
+        "优先执行不依赖受影响资源的任务。",
+        "存在替代资源区时，提高可转移任务的优先级。"
+      ],
+      "source_ids": [
+        "CASE-SRC-009",
+        "CASE-SRC-008",
+        "CASE-SRC-006"
+      ],
+      "source_case_ids": [
+        "CASE-E2-001",
+        "CASE-E2-002",
+        "CASE-E2-003"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E2-003",
+      "event_type": "E2",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：hydraulic资源区泄漏",
+      "public_facts": [],
+      "hazards": [
+        "hydraulic_leak",
+        "resource_zone_suspension"
+      ],
+      "synthetic_parameters": {
+        "affected_resource": "hydraulic",
+        "affected_stations": [
+          "S09"
+        ],
+        "event_duration_s": 300,
+        "remaining_sortie_time_s": 480,
+        "interrupted_task_count": 2,
+        "waiting_task_count": 4,
+        "state_change": "resource_zone_suspended=true"
+      },
+      "simulation_mapping": {
+        "affected_object": "S09",
+        "state_change": "resource_zone_suspended=true",
+        "task_effect": "暂停hydraulic_service及受影响阵位；其他资源区任务保持；未开始任务滚动重排。",
+        "recovery_condition": "泄漏停止、污染清理和区域复核完成。"
+      },
+      "priority_guidance": [
+        "优先执行不依赖受影响资源的任务。",
+        "存在替代资源区时，提高可转移任务的优先级。"
+      ],
+      "source_ids": [
+        "CASE-SRC-009",
+        "CASE-SRC-008",
+        "CASE-SRC-006"
+      ],
+      "source_case_ids": [
+        "CASE-E2-001",
+        "CASE-E2-002",
+        "CASE-E2-003"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E2-004",
+      "event_type": "E2",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：oxygen资源区泄漏",
+      "public_facts": [],
+      "hazards": [
+        "oxygen_leak",
+        "resource_zone_suspension"
+      ],
+      "synthetic_parameters": {
+        "affected_resource": "oxygen",
+        "affected_stations": [
+          "S13",
+          "S15"
+        ],
+        "event_duration_s": 480,
+        "remaining_sortie_time_s": 720,
+        "interrupted_task_count": 3,
+        "waiting_task_count": 5,
+        "state_change": "resource_zone_suspended=true"
+      },
+      "simulation_mapping": {
+        "affected_object": "S13、S15",
+        "state_change": "resource_zone_suspended=true",
+        "task_effect": "暂停oxygen_service及受影响阵位；其他资源区任务保持；未开始任务滚动重排。",
+        "recovery_condition": "泄漏停止、污染清理和区域复核完成。"
+      },
+      "priority_guidance": [
+        "优先执行不依赖受影响资源的任务。",
+        "存在替代资源区时，提高可转移任务的优先级。"
+      ],
+      "source_ids": [
+        "CASE-SRC-009",
+        "CASE-SRC-008",
+        "CASE-SRC-006"
+      ],
+      "source_case_ids": [
+        "CASE-E2-001",
+        "CASE-E2-002",
+        "CASE-E2-003"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E2-005",
+      "event_type": "E2",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：nitrogen资源区泄漏",
+      "public_facts": [],
+      "hazards": [
+        "nitrogen_leak",
+        "resource_zone_suspension"
+      ],
+      "synthetic_parameters": {
+        "affected_resource": "nitrogen",
+        "affected_stations": [
+          "S14"
+        ],
+        "event_duration_s": 600,
+        "remaining_sortie_time_s": 180,
+        "interrupted_task_count": 0,
+        "waiting_task_count": 6,
+        "state_change": "resource_zone_suspended=true"
+      },
+      "simulation_mapping": {
+        "affected_object": "S14",
+        "state_change": "resource_zone_suspended=true",
+        "task_effect": "暂停nitrogen_service及受影响阵位；其他资源区任务保持；未开始任务滚动重排。",
+        "recovery_condition": "泄漏停止、污染清理和区域复核完成。"
+      },
+      "priority_guidance": [
+        "优先执行不依赖受影响资源的任务。",
+        "存在替代资源区时，提高可转移任务的优先级。"
+      ],
+      "source_ids": [
+        "CASE-SRC-009",
+        "CASE-SRC-008",
+        "CASE-SRC-006"
+      ],
+      "source_case_ids": [
+        "CASE-E2-001",
+        "CASE-E2-002",
+        "CASE-E2-003"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E2-006",
+      "event_type": "E2",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：fuel资源区泄漏",
+      "public_facts": [],
+      "hazards": [
+        "fuel_leak",
+        "resource_zone_suspension"
+      ],
+      "synthetic_parameters": {
+        "affected_resource": "fuel",
+        "affected_stations": [
+          "S08",
+          "S10"
+        ],
+        "event_duration_s": 900,
+        "remaining_sortie_time_s": 300,
+        "interrupted_task_count": 1,
+        "waiting_task_count": 7,
+        "state_change": "resource_zone_suspended=true"
+      },
+      "simulation_mapping": {
+        "affected_object": "S08、S10",
+        "state_change": "resource_zone_suspended=true",
+        "task_effect": "暂停fueling及受影响阵位；其他资源区任务保持；未开始任务滚动重排。",
+        "recovery_condition": "泄漏停止、污染清理和区域复核完成。"
+      },
+      "priority_guidance": [
+        "优先执行不依赖受影响资源的任务。",
+        "存在替代资源区时，提高可转移任务的优先级。"
+      ],
+      "source_ids": [
+        "CASE-SRC-009",
+        "CASE-SRC-008",
+        "CASE-SRC-006"
+      ],
+      "source_case_ids": [
+        "CASE-E2-001",
+        "CASE-E2-002",
+        "CASE-E2-003"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E2-007",
+      "event_type": "E2",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：lubricant资源区泄漏",
+      "public_facts": [],
+      "hazards": [
+        "lubricant_leak",
+        "resource_zone_suspension"
+      ],
+      "synthetic_parameters": {
+        "affected_resource": "lubricant",
+        "affected_stations": [
+          "S09"
+        ],
+        "event_duration_s": 90,
+        "remaining_sortie_time_s": 480,
+        "interrupted_task_count": 2,
+        "waiting_task_count": 8,
+        "state_change": "resource_zone_suspended=true"
+      },
+      "simulation_mapping": {
+        "affected_object": "S09",
+        "state_change": "resource_zone_suspended=true",
+        "task_effect": "暂停lubricant_service及受影响阵位；其他资源区任务保持；未开始任务滚动重排。",
+        "recovery_condition": "泄漏停止、污染清理和区域复核完成。"
+      },
+      "priority_guidance": [
+        "优先执行不依赖受影响资源的任务。",
+        "存在替代资源区时，提高可转移任务的优先级。"
+      ],
+      "source_ids": [
+        "CASE-SRC-009",
+        "CASE-SRC-008",
+        "CASE-SRC-006"
+      ],
+      "source_case_ids": [
+        "CASE-E2-001",
+        "CASE-E2-002",
+        "CASE-E2-003"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E2-008",
+      "event_type": "E2",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：hydraulic资源区泄漏",
+      "public_facts": [],
+      "hazards": [
+        "hydraulic_leak",
+        "resource_zone_suspension"
+      ],
+      "synthetic_parameters": {
+        "affected_resource": "hydraulic",
+        "affected_stations": [
+          "S10",
+          "S11"
+        ],
+        "event_duration_s": 180,
+        "remaining_sortie_time_s": 720,
+        "interrupted_task_count": 3,
+        "waiting_task_count": 2,
+        "state_change": "resource_zone_suspended=true"
+      },
+      "simulation_mapping": {
+        "affected_object": "S10、S11",
+        "state_change": "resource_zone_suspended=true",
+        "task_effect": "暂停hydraulic_service及受影响阵位；其他资源区任务保持；未开始任务滚动重排。",
+        "recovery_condition": "泄漏停止、污染清理和区域复核完成。"
+      },
+      "priority_guidance": [
+        "优先执行不依赖受影响资源的任务。",
+        "存在替代资源区时，提高可转移任务的优先级。"
+      ],
+      "source_ids": [
+        "CASE-SRC-009",
+        "CASE-SRC-008",
+        "CASE-SRC-006"
+      ],
+      "source_case_ids": [
+        "CASE-E2-001",
+        "CASE-E2-002",
+        "CASE-E2-003"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E2-009",
+      "event_type": "E2",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：oxygen资源区泄漏",
+      "public_facts": [],
+      "hazards": [
+        "oxygen_leak",
+        "resource_zone_suspension"
+      ],
+      "synthetic_parameters": {
+        "affected_resource": "oxygen",
+        "affected_stations": [
+          "S15"
+        ],
+        "event_duration_s": 300,
+        "remaining_sortie_time_s": 180,
+        "interrupted_task_count": 0,
+        "waiting_task_count": 3,
+        "state_change": "resource_zone_suspended=true"
+      },
+      "simulation_mapping": {
+        "affected_object": "S15",
+        "state_change": "resource_zone_suspended=true",
+        "task_effect": "暂停oxygen_service及受影响阵位；其他资源区任务保持；未开始任务滚动重排。",
+        "recovery_condition": "泄漏停止、污染清理和区域复核完成。"
+      },
+      "priority_guidance": [
+        "优先执行不依赖受影响资源的任务。",
+        "存在替代资源区时，提高可转移任务的优先级。"
+      ],
+      "source_ids": [
+        "CASE-SRC-009",
+        "CASE-SRC-008",
+        "CASE-SRC-006"
+      ],
+      "source_case_ids": [
+        "CASE-E2-001",
+        "CASE-E2-002",
+        "CASE-E2-003"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E2-010",
+      "event_type": "E2",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：nitrogen资源区泄漏",
+      "public_facts": [],
+      "hazards": [
+        "nitrogen_leak",
+        "resource_zone_suspension"
+      ],
+      "synthetic_parameters": {
+        "affected_resource": "nitrogen",
+        "affected_stations": [
+          "S15",
+          "S16"
+        ],
+        "event_duration_s": 480,
+        "remaining_sortie_time_s": 300,
+        "interrupted_task_count": 1,
+        "waiting_task_count": 4,
+        "state_change": "resource_zone_suspended=true"
+      },
+      "simulation_mapping": {
+        "affected_object": "S15、S16",
+        "state_change": "resource_zone_suspended=true",
+        "task_effect": "暂停nitrogen_service及受影响阵位；其他资源区任务保持；未开始任务滚动重排。",
+        "recovery_condition": "泄漏停止、污染清理和区域复核完成。"
+      },
+      "priority_guidance": [
+        "优先执行不依赖受影响资源的任务。",
+        "存在替代资源区时，提高可转移任务的优先级。"
+      ],
+      "source_ids": [
+        "CASE-SRC-009",
+        "CASE-SRC-008",
+        "CASE-SRC-006"
+      ],
+      "source_case_ids": [
+        "CASE-E2-001",
+        "CASE-E2-002",
+        "CASE-E2-003"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E2-011",
+      "event_type": "E2",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：fuel资源区泄漏",
+      "public_facts": [],
+      "hazards": [
+        "fuel_leak",
+        "resource_zone_suspension"
+      ],
+      "synthetic_parameters": {
+        "affected_resource": "fuel",
+        "affected_stations": [
+          "S10"
+        ],
+        "event_duration_s": 600,
+        "remaining_sortie_time_s": 480,
+        "interrupted_task_count": 2,
+        "waiting_task_count": 5,
+        "state_change": "resource_zone_suspended=true"
+      },
+      "simulation_mapping": {
+        "affected_object": "S10",
+        "state_change": "resource_zone_suspended=true",
+        "task_effect": "暂停fueling及受影响阵位；其他资源区任务保持；未开始任务滚动重排。",
+        "recovery_condition": "泄漏停止、污染清理和区域复核完成。"
+      },
+      "priority_guidance": [
+        "优先执行不依赖受影响资源的任务。",
+        "存在替代资源区时，提高可转移任务的优先级。"
+      ],
+      "source_ids": [
+        "CASE-SRC-009",
+        "CASE-SRC-008",
+        "CASE-SRC-006"
+      ],
+      "source_case_ids": [
+        "CASE-E2-001",
+        "CASE-E2-002",
+        "CASE-E2-003"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E2-012",
+      "event_type": "E2",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：lubricant资源区泄漏",
+      "public_facts": [],
+      "hazards": [
+        "lubricant_leak",
+        "resource_zone_suspension"
+      ],
+      "synthetic_parameters": {
+        "affected_resource": "lubricant",
+        "affected_stations": [
+          "S11",
+          "S08"
+        ],
+        "event_duration_s": 900,
+        "remaining_sortie_time_s": 720,
+        "interrupted_task_count": 3,
+        "waiting_task_count": 6,
+        "state_change": "resource_zone_suspended=true"
+      },
+      "simulation_mapping": {
+        "affected_object": "S11、S08",
+        "state_change": "resource_zone_suspended=true",
+        "task_effect": "暂停lubricant_service及受影响阵位；其他资源区任务保持；未开始任务滚动重排。",
+        "recovery_condition": "泄漏停止、污染清理和区域复核完成。"
+      },
+      "priority_guidance": [
+        "优先执行不依赖受影响资源的任务。",
+        "存在替代资源区时，提高可转移任务的优先级。"
+      ],
+      "source_ids": [
+        "CASE-SRC-009",
+        "CASE-SRC-008",
+        "CASE-SRC-006"
+      ],
+      "source_case_ids": [
+        "CASE-E2-001",
+        "CASE-E2-002",
+        "CASE-E2-003"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E2-013",
+      "event_type": "E2",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：hydraulic资源区泄漏",
+      "public_facts": [],
+      "hazards": [
+        "hydraulic_leak",
+        "resource_zone_suspension"
+      ],
+      "synthetic_parameters": {
+        "affected_resource": "hydraulic",
+        "affected_stations": [
+          "S11"
+        ],
+        "event_duration_s": 90,
+        "remaining_sortie_time_s": 180,
+        "interrupted_task_count": 0,
+        "waiting_task_count": 7,
+        "state_change": "resource_zone_suspended=true"
+      },
+      "simulation_mapping": {
+        "affected_object": "S11",
+        "state_change": "resource_zone_suspended=true",
+        "task_effect": "暂停hydraulic_service及受影响阵位；其他资源区任务保持；未开始任务滚动重排。",
+        "recovery_condition": "泄漏停止、污染清理和区域复核完成。"
+      },
+      "priority_guidance": [
+        "优先执行不依赖受影响资源的任务。",
+        "存在替代资源区时，提高可转移任务的优先级。"
+      ],
+      "source_ids": [
+        "CASE-SRC-009",
+        "CASE-SRC-008",
+        "CASE-SRC-006"
+      ],
+      "source_case_ids": [
+        "CASE-E2-001",
+        "CASE-E2-002",
+        "CASE-E2-003"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E2-014",
+      "event_type": "E2",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：oxygen资源区泄漏",
+      "public_facts": [],
+      "hazards": [
+        "oxygen_leak",
+        "resource_zone_suspension"
+      ],
+      "synthetic_parameters": {
+        "affected_resource": "oxygen",
+        "affected_stations": [
+          "S16",
+          "S13"
+        ],
+        "event_duration_s": 180,
+        "remaining_sortie_time_s": 300,
+        "interrupted_task_count": 1,
+        "waiting_task_count": 8,
+        "state_change": "resource_zone_suspended=true"
+      },
+      "simulation_mapping": {
+        "affected_object": "S16、S13",
+        "state_change": "resource_zone_suspended=true",
+        "task_effect": "暂停oxygen_service及受影响阵位；其他资源区任务保持；未开始任务滚动重排。",
+        "recovery_condition": "泄漏停止、污染清理和区域复核完成。"
+      },
+      "priority_guidance": [
+        "优先执行不依赖受影响资源的任务。",
+        "存在替代资源区时，提高可转移任务的优先级。"
+      ],
+      "source_ids": [
+        "CASE-SRC-009",
+        "CASE-SRC-008",
+        "CASE-SRC-006"
+      ],
+      "source_case_ids": [
+        "CASE-E2-001",
+        "CASE-E2-002",
+        "CASE-E2-003"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E2-015",
+      "event_type": "E2",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：nitrogen资源区泄漏",
+      "public_facts": [],
+      "hazards": [
+        "nitrogen_leak",
+        "resource_zone_suspension"
+      ],
+      "synthetic_parameters": {
+        "affected_resource": "nitrogen",
+        "affected_stations": [
+          "S16"
+        ],
+        "event_duration_s": 300,
+        "remaining_sortie_time_s": 480,
+        "interrupted_task_count": 2,
+        "waiting_task_count": 2,
+        "state_change": "resource_zone_suspended=true"
+      },
+      "simulation_mapping": {
+        "affected_object": "S16",
+        "state_change": "resource_zone_suspended=true",
+        "task_effect": "暂停nitrogen_service及受影响阵位；其他资源区任务保持；未开始任务滚动重排。",
+        "recovery_condition": "泄漏停止、污染清理和区域复核完成。"
+      },
+      "priority_guidance": [
+        "优先执行不依赖受影响资源的任务。",
+        "存在替代资源区时，提高可转移任务的优先级。"
+      ],
+      "source_ids": [
+        "CASE-SRC-009",
+        "CASE-SRC-008",
+        "CASE-SRC-006"
+      ],
+      "source_case_ids": [
+        "CASE-E2-001",
+        "CASE-E2-002",
+        "CASE-E2-003"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E2-016",
+      "event_type": "E2",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：fuel资源区泄漏",
+      "public_facts": [],
+      "hazards": [
+        "fuel_leak",
+        "resource_zone_suspension"
+      ],
+      "synthetic_parameters": {
+        "affected_resource": "fuel",
+        "affected_stations": [
+          "S11",
+          "S12"
+        ],
+        "event_duration_s": 480,
+        "remaining_sortie_time_s": 720,
+        "interrupted_task_count": 3,
+        "waiting_task_count": 3,
+        "state_change": "resource_zone_suspended=true"
+      },
+      "simulation_mapping": {
+        "affected_object": "S11、S12",
+        "state_change": "resource_zone_suspended=true",
+        "task_effect": "暂停fueling及受影响阵位；其他资源区任务保持；未开始任务滚动重排。",
+        "recovery_condition": "泄漏停止、污染清理和区域复核完成。"
+      },
+      "priority_guidance": [
+        "优先执行不依赖受影响资源的任务。",
+        "存在替代资源区时，提高可转移任务的优先级。"
+      ],
+      "source_ids": [
+        "CASE-SRC-009",
+        "CASE-SRC-008",
+        "CASE-SRC-006"
+      ],
+      "source_case_ids": [
+        "CASE-E2-001",
+        "CASE-E2-002",
+        "CASE-E2-003"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E2-017",
+      "event_type": "E2",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：lubricant资源区泄漏",
+      "public_facts": [],
+      "hazards": [
+        "lubricant_leak",
+        "resource_zone_suspension"
+      ],
+      "synthetic_parameters": {
+        "affected_resource": "lubricant",
+        "affected_stations": [
+          "S08"
+        ],
+        "event_duration_s": 600,
+        "remaining_sortie_time_s": 180,
+        "interrupted_task_count": 0,
+        "waiting_task_count": 4,
+        "state_change": "resource_zone_suspended=true"
+      },
+      "simulation_mapping": {
+        "affected_object": "S08",
+        "state_change": "resource_zone_suspended=true",
+        "task_effect": "暂停lubricant_service及受影响阵位；其他资源区任务保持；未开始任务滚动重排。",
+        "recovery_condition": "泄漏停止、污染清理和区域复核完成。"
+      },
+      "priority_guidance": [
+        "优先执行不依赖受影响资源的任务。",
+        "存在替代资源区时，提高可转移任务的优先级。"
+      ],
+      "source_ids": [
+        "CASE-SRC-009",
+        "CASE-SRC-008",
+        "CASE-SRC-006"
+      ],
+      "source_case_ids": [
+        "CASE-E2-001",
+        "CASE-E2-002",
+        "CASE-E2-003"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E2-018",
+      "event_type": "E2",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：hydraulic资源区泄漏",
+      "public_facts": [],
+      "hazards": [
+        "hydraulic_leak",
+        "resource_zone_suspension"
+      ],
+      "synthetic_parameters": {
+        "affected_resource": "hydraulic",
+        "affected_stations": [
+          "S09",
+          "S10"
+        ],
+        "event_duration_s": 900,
+        "remaining_sortie_time_s": 300,
+        "interrupted_task_count": 1,
+        "waiting_task_count": 5,
+        "state_change": "resource_zone_suspended=true"
+      },
+      "simulation_mapping": {
+        "affected_object": "S09、S10",
+        "state_change": "resource_zone_suspended=true",
+        "task_effect": "暂停hydraulic_service及受影响阵位；其他资源区任务保持；未开始任务滚动重排。",
+        "recovery_condition": "泄漏停止、污染清理和区域复核完成。"
+      },
+      "priority_guidance": [
+        "优先执行不依赖受影响资源的任务。",
+        "存在替代资源区时，提高可转移任务的优先级。"
+      ],
+      "source_ids": [
+        "CASE-SRC-009",
+        "CASE-SRC-008",
+        "CASE-SRC-006"
+      ],
+      "source_case_ids": [
+        "CASE-E2-001",
+        "CASE-E2-002",
+        "CASE-E2-003"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E2-019",
+      "event_type": "E2",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：oxygen资源区泄漏",
+      "public_facts": [],
+      "hazards": [
+        "oxygen_leak",
+        "resource_zone_suspension"
+      ],
+      "synthetic_parameters": {
+        "affected_resource": "oxygen",
+        "affected_stations": [
+          "S13"
+        ],
+        "event_duration_s": 90,
+        "remaining_sortie_time_s": 480,
+        "interrupted_task_count": 2,
+        "waiting_task_count": 6,
+        "state_change": "resource_zone_suspended=true"
+      },
+      "simulation_mapping": {
+        "affected_object": "S13",
+        "state_change": "resource_zone_suspended=true",
+        "task_effect": "暂停oxygen_service及受影响阵位；其他资源区任务保持；未开始任务滚动重排。",
+        "recovery_condition": "泄漏停止、污染清理和区域复核完成。"
+      },
+      "priority_guidance": [
+        "优先执行不依赖受影响资源的任务。",
+        "存在替代资源区时，提高可转移任务的优先级。"
+      ],
+      "source_ids": [
+        "CASE-SRC-009",
+        "CASE-SRC-008",
+        "CASE-SRC-006"
+      ],
+      "source_case_ids": [
+        "CASE-E2-001",
+        "CASE-E2-002",
+        "CASE-E2-003"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E2-020",
+      "event_type": "E2",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：nitrogen资源区泄漏",
+      "public_facts": [],
+      "hazards": [
+        "nitrogen_leak",
+        "resource_zone_suspension"
+      ],
+      "synthetic_parameters": {
+        "affected_resource": "nitrogen",
+        "affected_stations": [
+          "S14",
+          "S15"
+        ],
+        "event_duration_s": 180,
+        "remaining_sortie_time_s": 720,
+        "interrupted_task_count": 3,
+        "waiting_task_count": 7,
+        "state_change": "resource_zone_suspended=true"
+      },
+      "simulation_mapping": {
+        "affected_object": "S14、S15",
+        "state_change": "resource_zone_suspended=true",
+        "task_effect": "暂停nitrogen_service及受影响阵位；其他资源区任务保持；未开始任务滚动重排。",
+        "recovery_condition": "泄漏停止、污染清理和区域复核完成。"
+      },
+      "priority_guidance": [
+        "优先执行不依赖受影响资源的任务。",
+        "存在替代资源区时，提高可转移任务的优先级。"
+      ],
+      "source_ids": [
+        "CASE-SRC-009",
+        "CASE-SRC-008",
+        "CASE-SRC-006"
+      ],
+      "source_case_ids": [
+        "CASE-E2-001",
+        "CASE-E2-002",
+        "CASE-E2-003"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E2-021",
+      "event_type": "E2",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：fuel资源区泄漏",
+      "public_facts": [],
+      "hazards": [
+        "fuel_leak",
+        "resource_zone_suspension"
+      ],
+      "synthetic_parameters": {
+        "affected_resource": "fuel",
+        "affected_stations": [
+          "S12"
+        ],
+        "event_duration_s": 300,
+        "remaining_sortie_time_s": 180,
+        "interrupted_task_count": 0,
+        "waiting_task_count": 8,
+        "state_change": "resource_zone_suspended=true"
+      },
+      "simulation_mapping": {
+        "affected_object": "S12",
+        "state_change": "resource_zone_suspended=true",
+        "task_effect": "暂停fueling及受影响阵位；其他资源区任务保持；未开始任务滚动重排。",
+        "recovery_condition": "泄漏停止、污染清理和区域复核完成。"
+      },
+      "priority_guidance": [
+        "优先执行不依赖受影响资源的任务。",
+        "存在替代资源区时，提高可转移任务的优先级。"
+      ],
+      "source_ids": [
+        "CASE-SRC-009",
+        "CASE-SRC-008",
+        "CASE-SRC-006"
+      ],
+      "source_case_ids": [
+        "CASE-E2-001",
+        "CASE-E2-002",
+        "CASE-E2-003"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E2-022",
+      "event_type": "E2",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：lubricant资源区泄漏",
+      "public_facts": [],
+      "hazards": [
+        "lubricant_leak",
+        "resource_zone_suspension"
+      ],
+      "synthetic_parameters": {
+        "affected_resource": "lubricant",
+        "affected_stations": [
+          "S09",
+          "S11"
+        ],
+        "event_duration_s": 480,
+        "remaining_sortie_time_s": 300,
+        "interrupted_task_count": 1,
+        "waiting_task_count": 2,
+        "state_change": "resource_zone_suspended=true"
+      },
+      "simulation_mapping": {
+        "affected_object": "S09、S11",
+        "state_change": "resource_zone_suspended=true",
+        "task_effect": "暂停lubricant_service及受影响阵位；其他资源区任务保持；未开始任务滚动重排。",
+        "recovery_condition": "泄漏停止、污染清理和区域复核完成。"
+      },
+      "priority_guidance": [
+        "优先执行不依赖受影响资源的任务。",
+        "存在替代资源区时，提高可转移任务的优先级。"
+      ],
+      "source_ids": [
+        "CASE-SRC-009",
+        "CASE-SRC-008",
+        "CASE-SRC-006"
+      ],
+      "source_case_ids": [
+        "CASE-E2-001",
+        "CASE-E2-002",
+        "CASE-E2-003"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E2-023",
+      "event_type": "E2",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：hydraulic资源区泄漏",
+      "public_facts": [],
+      "hazards": [
+        "hydraulic_leak",
+        "resource_zone_suspension"
+      ],
+      "synthetic_parameters": {
+        "affected_resource": "hydraulic",
+        "affected_stations": [
+          "S10"
+        ],
+        "event_duration_s": 600,
+        "remaining_sortie_time_s": 480,
+        "interrupted_task_count": 2,
+        "waiting_task_count": 3,
+        "state_change": "resource_zone_suspended=true"
+      },
+      "simulation_mapping": {
+        "affected_object": "S10",
+        "state_change": "resource_zone_suspended=true",
+        "task_effect": "暂停hydraulic_service及受影响阵位；其他资源区任务保持；未开始任务滚动重排。",
+        "recovery_condition": "泄漏停止、污染清理和区域复核完成。"
+      },
+      "priority_guidance": [
+        "优先执行不依赖受影响资源的任务。",
+        "存在替代资源区时，提高可转移任务的优先级。"
+      ],
+      "source_ids": [
+        "CASE-SRC-009",
+        "CASE-SRC-008",
+        "CASE-SRC-006"
+      ],
+      "source_case_ids": [
+        "CASE-E2-001",
+        "CASE-E2-002",
+        "CASE-E2-003"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E2-024",
+      "event_type": "E2",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：oxygen资源区泄漏",
+      "public_facts": [],
+      "hazards": [
+        "oxygen_leak",
+        "resource_zone_suspension"
+      ],
+      "synthetic_parameters": {
+        "affected_resource": "oxygen",
+        "affected_stations": [
+          "S15",
+          "S16"
+        ],
+        "event_duration_s": 900,
+        "remaining_sortie_time_s": 720,
+        "interrupted_task_count": 3,
+        "waiting_task_count": 4,
+        "state_change": "resource_zone_suspended=true"
+      },
+      "simulation_mapping": {
+        "affected_object": "S15、S16",
+        "state_change": "resource_zone_suspended=true",
+        "task_effect": "暂停oxygen_service及受影响阵位；其他资源区任务保持；未开始任务滚动重排。",
+        "recovery_condition": "泄漏停止、污染清理和区域复核完成。"
+      },
+      "priority_guidance": [
+        "优先执行不依赖受影响资源的任务。",
+        "存在替代资源区时，提高可转移任务的优先级。"
+      ],
+      "source_ids": [
+        "CASE-SRC-009",
+        "CASE-SRC-008",
+        "CASE-SRC-006"
+      ],
+      "source_case_ids": [
+        "CASE-E2-001",
+        "CASE-E2-002",
+        "CASE-E2-003"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E2-025",
+      "event_type": "E2",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：nitrogen资源区泄漏",
+      "public_facts": [],
+      "hazards": [
+        "nitrogen_leak",
+        "resource_zone_suspension"
+      ],
+      "synthetic_parameters": {
+        "affected_resource": "nitrogen",
+        "affected_stations": [
+          "S15"
+        ],
+        "event_duration_s": 90,
+        "remaining_sortie_time_s": 180,
+        "interrupted_task_count": 0,
+        "waiting_task_count": 5,
+        "state_change": "resource_zone_suspended=true"
+      },
+      "simulation_mapping": {
+        "affected_object": "S15",
+        "state_change": "resource_zone_suspended=true",
+        "task_effect": "暂停nitrogen_service及受影响阵位；其他资源区任务保持；未开始任务滚动重排。",
+        "recovery_condition": "泄漏停止、污染清理和区域复核完成。"
+      },
+      "priority_guidance": [
+        "优先执行不依赖受影响资源的任务。",
+        "存在替代资源区时，提高可转移任务的优先级。"
+      ],
+      "source_ids": [
+        "CASE-SRC-009",
+        "CASE-SRC-008",
+        "CASE-SRC-006"
+      ],
+      "source_case_ids": [
+        "CASE-E2-001",
+        "CASE-E2-002",
+        "CASE-E2-003"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E2-026",
+      "event_type": "E2",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：fuel资源区泄漏",
+      "public_facts": [],
+      "hazards": [
+        "fuel_leak",
+        "resource_zone_suspension"
+      ],
+      "synthetic_parameters": {
+        "affected_resource": "fuel",
+        "affected_stations": [
+          "S07",
+          "S08"
+        ],
+        "event_duration_s": 180,
+        "remaining_sortie_time_s": 300,
+        "interrupted_task_count": 1,
+        "waiting_task_count": 6,
+        "state_change": "resource_zone_suspended=true"
+      },
+      "simulation_mapping": {
+        "affected_object": "S07、S08",
+        "state_change": "resource_zone_suspended=true",
+        "task_effect": "暂停fueling及受影响阵位；其他资源区任务保持；未开始任务滚动重排。",
+        "recovery_condition": "泄漏停止、污染清理和区域复核完成。"
+      },
+      "priority_guidance": [
+        "优先执行不依赖受影响资源的任务。",
+        "存在替代资源区时，提高可转移任务的优先级。"
+      ],
+      "source_ids": [
+        "CASE-SRC-009",
+        "CASE-SRC-008",
+        "CASE-SRC-006"
+      ],
+      "source_case_ids": [
+        "CASE-E2-001",
+        "CASE-E2-002",
+        "CASE-E2-003"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E2-027",
+      "event_type": "E2",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：lubricant资源区泄漏",
+      "public_facts": [],
+      "hazards": [
+        "lubricant_leak",
+        "resource_zone_suspension"
+      ],
+      "synthetic_parameters": {
+        "affected_resource": "lubricant",
+        "affected_stations": [
+          "S11"
+        ],
+        "event_duration_s": 300,
+        "remaining_sortie_time_s": 480,
+        "interrupted_task_count": 2,
+        "waiting_task_count": 7,
+        "state_change": "resource_zone_suspended=true"
+      },
+      "simulation_mapping": {
+        "affected_object": "S11",
+        "state_change": "resource_zone_suspended=true",
+        "task_effect": "暂停lubricant_service及受影响阵位；其他资源区任务保持；未开始任务滚动重排。",
+        "recovery_condition": "泄漏停止、污染清理和区域复核完成。"
+      },
+      "priority_guidance": [
+        "优先执行不依赖受影响资源的任务。",
+        "存在替代资源区时，提高可转移任务的优先级。"
+      ],
+      "source_ids": [
+        "CASE-SRC-009",
+        "CASE-SRC-008",
+        "CASE-SRC-006"
+      ],
+      "source_case_ids": [
+        "CASE-E2-001",
+        "CASE-E2-002",
+        "CASE-E2-003"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E2-028",
+      "event_type": "E2",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：hydraulic资源区泄漏",
+      "public_facts": [],
+      "hazards": [
+        "hydraulic_leak",
+        "resource_zone_suspension"
+      ],
+      "synthetic_parameters": {
+        "affected_resource": "hydraulic",
+        "affected_stations": [
+          "S11",
+          "S09"
+        ],
+        "event_duration_s": 480,
+        "remaining_sortie_time_s": 720,
+        "interrupted_task_count": 3,
+        "waiting_task_count": 8,
+        "state_change": "resource_zone_suspended=true"
+      },
+      "simulation_mapping": {
+        "affected_object": "S11、S09",
+        "state_change": "resource_zone_suspended=true",
+        "task_effect": "暂停hydraulic_service及受影响阵位；其他资源区任务保持；未开始任务滚动重排。",
+        "recovery_condition": "泄漏停止、污染清理和区域复核完成。"
+      },
+      "priority_guidance": [
+        "优先执行不依赖受影响资源的任务。",
+        "存在替代资源区时，提高可转移任务的优先级。"
+      ],
+      "source_ids": [
+        "CASE-SRC-009",
+        "CASE-SRC-008",
+        "CASE-SRC-006"
+      ],
+      "source_case_ids": [
+        "CASE-E2-001",
+        "CASE-E2-002",
+        "CASE-E2-003"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E2-029",
+      "event_type": "E2",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：oxygen资源区泄漏",
+      "public_facts": [],
+      "hazards": [
+        "oxygen_leak",
+        "resource_zone_suspension"
+      ],
+      "synthetic_parameters": {
+        "affected_resource": "oxygen",
+        "affected_stations": [
+          "S16"
+        ],
+        "event_duration_s": 600,
+        "remaining_sortie_time_s": 180,
+        "interrupted_task_count": 0,
+        "waiting_task_count": 2,
+        "state_change": "resource_zone_suspended=true"
+      },
+      "simulation_mapping": {
+        "affected_object": "S16",
+        "state_change": "resource_zone_suspended=true",
+        "task_effect": "暂停oxygen_service及受影响阵位；其他资源区任务保持；未开始任务滚动重排。",
+        "recovery_condition": "泄漏停止、污染清理和区域复核完成。"
+      },
+      "priority_guidance": [
+        "优先执行不依赖受影响资源的任务。",
+        "存在替代资源区时，提高可转移任务的优先级。"
+      ],
+      "source_ids": [
+        "CASE-SRC-009",
+        "CASE-SRC-008",
+        "CASE-SRC-006"
+      ],
+      "source_case_ids": [
+        "CASE-E2-001",
+        "CASE-E2-002",
+        "CASE-E2-003"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E2-030",
+      "event_type": "E2",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：nitrogen资源区泄漏",
+      "public_facts": [],
+      "hazards": [
+        "nitrogen_leak",
+        "resource_zone_suspension"
+      ],
+      "synthetic_parameters": {
+        "affected_resource": "nitrogen",
+        "affected_stations": [
+          "S16",
+          "S14"
+        ],
+        "event_duration_s": 900,
+        "remaining_sortie_time_s": 300,
+        "interrupted_task_count": 1,
+        "waiting_task_count": 3,
+        "state_change": "resource_zone_suspended=true"
+      },
+      "simulation_mapping": {
+        "affected_object": "S16、S14",
+        "state_change": "resource_zone_suspended=true",
+        "task_effect": "暂停nitrogen_service及受影响阵位；其他资源区任务保持；未开始任务滚动重排。",
+        "recovery_condition": "泄漏停止、污染清理和区域复核完成。"
+      },
+      "priority_guidance": [
+        "优先执行不依赖受影响资源的任务。",
+        "存在替代资源区时，提高可转移任务的优先级。"
+      ],
+      "source_ids": [
+        "CASE-SRC-009",
+        "CASE-SRC-008",
+        "CASE-SRC-006"
+      ],
+      "source_case_ids": [
+        "CASE-E2-001",
+        "CASE-E2-002",
+        "CASE-E2-003"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E3-001",
+      "event_type": "E3",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：aft_parking区域突发火灾",
+      "public_facts": [],
+      "hazards": [
+        "localized_fire",
+        "zone_blockage",
+        "route_blockage"
+      ],
+      "synthetic_parameters": {
+        "zone_name": "aft_parking",
+        "affected_nodes": [
+          "P01",
+          "P02"
+        ],
+        "event_duration_s": 120,
+        "remaining_sortie_time_s": 180,
+        "interrupted_task_count": 1,
+        "blocked_route_count": 1,
+        "state_change": "zone_blocked=true"
+      },
+      "simulation_mapping": {
+        "affected_object": "P01、P02",
+        "state_change": "zone_blocked=true",
+        "task_effect": "暂停区域内全部作业；禁止新任务和转运进入；区域外安全任务保持。",
+        "recovery_condition": "灭火、冷却、残留危险排除和区域复核完成。"
+      },
+      "priority_guidance": [
+        "硬封锁优先于所有任务分数。",
+        "优先调度空间隔离且路径不穿越火区的任务。"
+      ],
+      "source_ids": [
+        "CASE-SRC-001"
+      ],
+      "source_case_ids": [
+        "CASE-E3-001"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E3-002",
+      "event_type": "E3",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：mid_parking区域突发火灾",
+      "public_facts": [],
+      "hazards": [
+        "localized_fire",
+        "zone_blockage",
+        "route_blockage"
+      ],
+      "synthetic_parameters": {
+        "zone_name": "mid_parking",
+        "affected_nodes": [
+          "P15",
+          "P16",
+          "P17"
+        ],
+        "event_duration_s": 300,
+        "remaining_sortie_time_s": 360,
+        "interrupted_task_count": 2,
+        "blocked_route_count": 2,
+        "state_change": "zone_blocked=true"
+      },
+      "simulation_mapping": {
+        "affected_object": "P15、P16、P17",
+        "state_change": "zone_blocked=true",
+        "task_effect": "暂停区域内全部作业；禁止新任务和转运进入；区域外安全任务保持。",
+        "recovery_condition": "灭火、冷却、残留危险排除和区域复核完成。"
+      },
+      "priority_guidance": [
+        "硬封锁优先于所有任务分数。",
+        "优先调度空间隔离且路径不穿越火区的任务。"
+      ],
+      "source_ids": [
+        "CASE-SRC-002"
+      ],
+      "source_case_ids": [
+        "CASE-E3-002"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E3-003",
+      "event_type": "E3",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：support_low区域突发火灾",
+      "public_facts": [],
+      "hazards": [
+        "localized_fire",
+        "zone_blockage",
+        "route_blockage"
+      ],
+      "synthetic_parameters": {
+        "zone_name": "support_low",
+        "affected_nodes": [
+          "S01",
+          "S02",
+          "S03",
+          "S04"
+        ],
+        "event_duration_s": 600,
+        "remaining_sortie_time_s": 540,
+        "interrupted_task_count": 3,
+        "blocked_route_count": 3,
+        "state_change": "zone_blocked=true"
+      },
+      "simulation_mapping": {
+        "affected_object": "S01、S02、S03、S04",
+        "state_change": "zone_blocked=true",
+        "task_effect": "暂停区域内全部作业；禁止新任务和转运进入；区域外安全任务保持。",
+        "recovery_condition": "灭火、冷却、残留危险排除和区域复核完成。"
+      },
+      "priority_guidance": [
+        "硬封锁优先于所有任务分数。",
+        "优先调度空间隔离且路径不穿越火区的任务。"
+      ],
+      "source_ids": [
+        "CASE-SRC-003"
+      ],
+      "source_case_ids": [
+        "CASE-E3-003"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E3-004",
+      "event_type": "E3",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：support_high区域突发火灾",
+      "public_facts": [],
+      "hazards": [
+        "localized_fire",
+        "zone_blockage",
+        "route_blockage"
+      ],
+      "synthetic_parameters": {
+        "zone_name": "support_high",
+        "affected_nodes": [
+          "S13",
+          "S14",
+          "S15",
+          "S16",
+          "S17"
+        ],
+        "event_duration_s": 900,
+        "remaining_sortie_time_s": 720,
+        "interrupted_task_count": 4,
+        "blocked_route_count": 4,
+        "state_change": "zone_blocked=true"
+      },
+      "simulation_mapping": {
+        "affected_object": "S13、S14、S15、S16、S17",
+        "state_change": "zone_blocked=true",
+        "task_effect": "暂停区域内全部作业；禁止新任务和转运进入；区域外安全任务保持。",
+        "recovery_condition": "灭火、冷却、残留危险排除和区域复核完成。"
+      },
+      "priority_guidance": [
+        "硬封锁优先于所有任务分数。",
+        "优先调度空间隔离且路径不穿越火区的任务。"
+      ],
+      "source_ids": [
+        "CASE-SRC-004"
+      ],
+      "source_case_ids": [
+        "CASE-E3-004"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E3-005",
+      "event_type": "E3",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：launch区域突发火灾",
+      "public_facts": [],
+      "hazards": [
+        "localized_fire",
+        "zone_blockage",
+        "route_blockage"
+      ],
+      "synthetic_parameters": {
+        "zone_name": "launch",
+        "affected_nodes": [
+          "T01",
+          "T02",
+          "S05",
+          "S06"
+        ],
+        "event_duration_s": 1200,
+        "remaining_sortie_time_s": 180,
+        "interrupted_task_count": 5,
+        "blocked_route_count": 1,
+        "state_change": "zone_blocked=true"
+      },
+      "simulation_mapping": {
+        "affected_object": "T01、T02、S05、S06",
+        "state_change": "zone_blocked=true",
+        "task_effect": "暂停区域内全部作业；禁止新任务和转运进入；区域外安全任务保持。",
+        "recovery_condition": "灭火、冷却、残留危险排除和区域复核完成。"
+      },
+      "priority_guidance": [
+        "硬封锁优先于所有任务分数。",
+        "优先调度空间隔离且路径不穿越火区的任务。"
+      ],
+      "source_ids": [
+        "CASE-SRC-005"
+      ],
+      "source_case_ids": [
+        "CASE-E3-005"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E3-006",
+      "event_type": "E3",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：landing区域突发火灾",
+      "public_facts": [],
+      "hazards": [
+        "localized_fire",
+        "zone_blockage",
+        "route_blockage"
+      ],
+      "synthetic_parameters": {
+        "zone_name": "landing",
+        "affected_nodes": [
+          "L01",
+          "L02"
+        ],
+        "event_duration_s": 120,
+        "remaining_sortie_time_s": 360,
+        "interrupted_task_count": 6,
+        "blocked_route_count": 2,
+        "state_change": "zone_blocked=true"
+      },
+      "simulation_mapping": {
+        "affected_object": "L01、L02",
+        "state_change": "zone_blocked=true",
+        "task_effect": "暂停区域内全部作业；禁止新任务和转运进入；区域外安全任务保持。",
+        "recovery_condition": "灭火、冷却、残留危险排除和区域复核完成。"
+      },
+      "priority_guidance": [
+        "硬封锁优先于所有任务分数。",
+        "优先调度空间隔离且路径不穿越火区的任务。"
+      ],
+      "source_ids": [
+        "CASE-SRC-007"
+      ],
+      "source_case_ids": [
+        "CASE-E3-006"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E3-007",
+      "event_type": "E3",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：aft_parking区域突发火灾",
+      "public_facts": [],
+      "hazards": [
+        "localized_fire",
+        "zone_blockage",
+        "route_blockage"
+      ],
+      "synthetic_parameters": {
+        "zone_name": "aft_parking",
+        "affected_nodes": [
+          "P01",
+          "P02",
+          "P03"
+        ],
+        "event_duration_s": 300,
+        "remaining_sortie_time_s": 540,
+        "interrupted_task_count": 1,
+        "blocked_route_count": 3,
+        "state_change": "zone_blocked=true"
+      },
+      "simulation_mapping": {
+        "affected_object": "P01、P02、P03",
+        "state_change": "zone_blocked=true",
+        "task_effect": "暂停区域内全部作业；禁止新任务和转运进入；区域外安全任务保持。",
+        "recovery_condition": "灭火、冷却、残留危险排除和区域复核完成。"
+      },
+      "priority_guidance": [
+        "硬封锁优先于所有任务分数。",
+        "优先调度空间隔离且路径不穿越火区的任务。"
+      ],
+      "source_ids": [
+        "CASE-SRC-001"
+      ],
+      "source_case_ids": [
+        "CASE-E3-001"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E3-008",
+      "event_type": "E3",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：mid_parking区域突发火灾",
+      "public_facts": [],
+      "hazards": [
+        "localized_fire",
+        "zone_blockage",
+        "route_blockage"
+      ],
+      "synthetic_parameters": {
+        "zone_name": "mid_parking",
+        "affected_nodes": [
+          "P15",
+          "P16",
+          "P17",
+          "P18"
+        ],
+        "event_duration_s": 600,
+        "remaining_sortie_time_s": 720,
+        "interrupted_task_count": 2,
+        "blocked_route_count": 4,
+        "state_change": "zone_blocked=true"
+      },
+      "simulation_mapping": {
+        "affected_object": "P15、P16、P17、P18",
+        "state_change": "zone_blocked=true",
+        "task_effect": "暂停区域内全部作业；禁止新任务和转运进入；区域外安全任务保持。",
+        "recovery_condition": "灭火、冷却、残留危险排除和区域复核完成。"
+      },
+      "priority_guidance": [
+        "硬封锁优先于所有任务分数。",
+        "优先调度空间隔离且路径不穿越火区的任务。"
+      ],
+      "source_ids": [
+        "CASE-SRC-002"
+      ],
+      "source_case_ids": [
+        "CASE-E3-002"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E3-009",
+      "event_type": "E3",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：support_low区域突发火灾",
+      "public_facts": [],
+      "hazards": [
+        "localized_fire",
+        "zone_blockage",
+        "route_blockage"
+      ],
+      "synthetic_parameters": {
+        "zone_name": "support_low",
+        "affected_nodes": [
+          "S01",
+          "S02",
+          "S03",
+          "S04",
+          "S05"
+        ],
+        "event_duration_s": 900,
+        "remaining_sortie_time_s": 180,
+        "interrupted_task_count": 3,
+        "blocked_route_count": 1,
+        "state_change": "zone_blocked=true"
+      },
+      "simulation_mapping": {
+        "affected_object": "S01、S02、S03、S04、S05",
+        "state_change": "zone_blocked=true",
+        "task_effect": "暂停区域内全部作业；禁止新任务和转运进入；区域外安全任务保持。",
+        "recovery_condition": "灭火、冷却、残留危险排除和区域复核完成。"
+      },
+      "priority_guidance": [
+        "硬封锁优先于所有任务分数。",
+        "优先调度空间隔离且路径不穿越火区的任务。"
+      ],
+      "source_ids": [
+        "CASE-SRC-003"
+      ],
+      "source_case_ids": [
+        "CASE-E3-003"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E3-010",
+      "event_type": "E3",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：support_high区域突发火灾",
+      "public_facts": [],
+      "hazards": [
+        "localized_fire",
+        "zone_blockage",
+        "route_blockage"
+      ],
+      "synthetic_parameters": {
+        "zone_name": "support_high",
+        "affected_nodes": [
+          "S13",
+          "S14",
+          "S15",
+          "S16",
+          "S17",
+          "S18"
+        ],
+        "event_duration_s": 1200,
+        "remaining_sortie_time_s": 360,
+        "interrupted_task_count": 4,
+        "blocked_route_count": 2,
+        "state_change": "zone_blocked=true"
+      },
+      "simulation_mapping": {
+        "affected_object": "S13、S14、S15、S16、S17、S18",
+        "state_change": "zone_blocked=true",
+        "task_effect": "暂停区域内全部作业；禁止新任务和转运进入；区域外安全任务保持。",
+        "recovery_condition": "灭火、冷却、残留危险排除和区域复核完成。"
+      },
+      "priority_guidance": [
+        "硬封锁优先于所有任务分数。",
+        "优先调度空间隔离且路径不穿越火区的任务。"
+      ],
+      "source_ids": [
+        "CASE-SRC-004"
+      ],
+      "source_case_ids": [
+        "CASE-E3-004"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E3-011",
+      "event_type": "E3",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：launch区域突发火灾",
+      "public_facts": [],
+      "hazards": [
+        "localized_fire",
+        "zone_blockage",
+        "route_blockage"
+      ],
+      "synthetic_parameters": {
+        "zone_name": "launch",
+        "affected_nodes": [
+          "T01",
+          "T02"
+        ],
+        "event_duration_s": 120,
+        "remaining_sortie_time_s": 540,
+        "interrupted_task_count": 5,
+        "blocked_route_count": 3,
+        "state_change": "zone_blocked=true"
+      },
+      "simulation_mapping": {
+        "affected_object": "T01、T02",
+        "state_change": "zone_blocked=true",
+        "task_effect": "暂停区域内全部作业；禁止新任务和转运进入；区域外安全任务保持。",
+        "recovery_condition": "灭火、冷却、残留危险排除和区域复核完成。"
+      },
+      "priority_guidance": [
+        "硬封锁优先于所有任务分数。",
+        "优先调度空间隔离且路径不穿越火区的任务。"
+      ],
+      "source_ids": [
+        "CASE-SRC-005"
+      ],
+      "source_case_ids": [
+        "CASE-E3-005"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E3-012",
+      "event_type": "E3",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：landing区域突发火灾",
+      "public_facts": [],
+      "hazards": [
+        "localized_fire",
+        "zone_blockage",
+        "route_blockage"
+      ],
+      "synthetic_parameters": {
+        "zone_name": "landing",
+        "affected_nodes": [
+          "L01",
+          "L02",
+          "P22"
+        ],
+        "event_duration_s": 300,
+        "remaining_sortie_time_s": 720,
+        "interrupted_task_count": 6,
+        "blocked_route_count": 4,
+        "state_change": "zone_blocked=true"
+      },
+      "simulation_mapping": {
+        "affected_object": "L01、L02、P22",
+        "state_change": "zone_blocked=true",
+        "task_effect": "暂停区域内全部作业；禁止新任务和转运进入；区域外安全任务保持。",
+        "recovery_condition": "灭火、冷却、残留危险排除和区域复核完成。"
+      },
+      "priority_guidance": [
+        "硬封锁优先于所有任务分数。",
+        "优先调度空间隔离且路径不穿越火区的任务。"
+      ],
+      "source_ids": [
+        "CASE-SRC-007"
+      ],
+      "source_case_ids": [
+        "CASE-E3-006"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E3-013",
+      "event_type": "E3",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：aft_parking区域突发火灾",
+      "public_facts": [],
+      "hazards": [
+        "localized_fire",
+        "zone_blockage",
+        "route_blockage"
+      ],
+      "synthetic_parameters": {
+        "zone_name": "aft_parking",
+        "affected_nodes": [
+          "P01",
+          "P02",
+          "P03",
+          "P04"
+        ],
+        "event_duration_s": 600,
+        "remaining_sortie_time_s": 180,
+        "interrupted_task_count": 1,
+        "blocked_route_count": 1,
+        "state_change": "zone_blocked=true"
+      },
+      "simulation_mapping": {
+        "affected_object": "P01、P02、P03、P04",
+        "state_change": "zone_blocked=true",
+        "task_effect": "暂停区域内全部作业；禁止新任务和转运进入；区域外安全任务保持。",
+        "recovery_condition": "灭火、冷却、残留危险排除和区域复核完成。"
+      },
+      "priority_guidance": [
+        "硬封锁优先于所有任务分数。",
+        "优先调度空间隔离且路径不穿越火区的任务。"
+      ],
+      "source_ids": [
+        "CASE-SRC-001"
+      ],
+      "source_case_ids": [
+        "CASE-E3-001"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E3-014",
+      "event_type": "E3",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：mid_parking区域突发火灾",
+      "public_facts": [],
+      "hazards": [
+        "localized_fire",
+        "zone_blockage",
+        "route_blockage"
+      ],
+      "synthetic_parameters": {
+        "zone_name": "mid_parking",
+        "affected_nodes": [
+          "P15",
+          "P16",
+          "P17",
+          "P18",
+          "P19"
+        ],
+        "event_duration_s": 900,
+        "remaining_sortie_time_s": 360,
+        "interrupted_task_count": 2,
+        "blocked_route_count": 2,
+        "state_change": "zone_blocked=true"
+      },
+      "simulation_mapping": {
+        "affected_object": "P15、P16、P17、P18、P19",
+        "state_change": "zone_blocked=true",
+        "task_effect": "暂停区域内全部作业；禁止新任务和转运进入；区域外安全任务保持。",
+        "recovery_condition": "灭火、冷却、残留危险排除和区域复核完成。"
+      },
+      "priority_guidance": [
+        "硬封锁优先于所有任务分数。",
+        "优先调度空间隔离且路径不穿越火区的任务。"
+      ],
+      "source_ids": [
+        "CASE-SRC-002"
+      ],
+      "source_case_ids": [
+        "CASE-E3-002"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E3-015",
+      "event_type": "E3",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：support_low区域突发火灾",
+      "public_facts": [],
+      "hazards": [
+        "localized_fire",
+        "zone_blockage",
+        "route_blockage"
+      ],
+      "synthetic_parameters": {
+        "zone_name": "support_low",
+        "affected_nodes": [
+          "S01",
+          "S02",
+          "S03",
+          "S04",
+          "S05",
+          "S06"
+        ],
+        "event_duration_s": 1200,
+        "remaining_sortie_time_s": 540,
+        "interrupted_task_count": 3,
+        "blocked_route_count": 3,
+        "state_change": "zone_blocked=true"
+      },
+      "simulation_mapping": {
+        "affected_object": "S01、S02、S03、S04、S05、S06",
+        "state_change": "zone_blocked=true",
+        "task_effect": "暂停区域内全部作业；禁止新任务和转运进入；区域外安全任务保持。",
+        "recovery_condition": "灭火、冷却、残留危险排除和区域复核完成。"
+      },
+      "priority_guidance": [
+        "硬封锁优先于所有任务分数。",
+        "优先调度空间隔离且路径不穿越火区的任务。"
+      ],
+      "source_ids": [
+        "CASE-SRC-003"
+      ],
+      "source_case_ids": [
+        "CASE-E3-003"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E3-016",
+      "event_type": "E3",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：support_high区域突发火灾",
+      "public_facts": [],
+      "hazards": [
+        "localized_fire",
+        "zone_blockage",
+        "route_blockage"
+      ],
+      "synthetic_parameters": {
+        "zone_name": "support_high",
+        "affected_nodes": [
+          "S13",
+          "S14"
+        ],
+        "event_duration_s": 120,
+        "remaining_sortie_time_s": 720,
+        "interrupted_task_count": 4,
+        "blocked_route_count": 4,
+        "state_change": "zone_blocked=true"
+      },
+      "simulation_mapping": {
+        "affected_object": "S13、S14",
+        "state_change": "zone_blocked=true",
+        "task_effect": "暂停区域内全部作业；禁止新任务和转运进入；区域外安全任务保持。",
+        "recovery_condition": "灭火、冷却、残留危险排除和区域复核完成。"
+      },
+      "priority_guidance": [
+        "硬封锁优先于所有任务分数。",
+        "优先调度空间隔离且路径不穿越火区的任务。"
+      ],
+      "source_ids": [
+        "CASE-SRC-004"
+      ],
+      "source_case_ids": [
+        "CASE-E3-004"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E3-017",
+      "event_type": "E3",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：launch区域突发火灾",
+      "public_facts": [],
+      "hazards": [
+        "localized_fire",
+        "zone_blockage",
+        "route_blockage"
+      ],
+      "synthetic_parameters": {
+        "zone_name": "launch",
+        "affected_nodes": [
+          "T01",
+          "T02",
+          "S05"
+        ],
+        "event_duration_s": 300,
+        "remaining_sortie_time_s": 180,
+        "interrupted_task_count": 5,
+        "blocked_route_count": 1,
+        "state_change": "zone_blocked=true"
+      },
+      "simulation_mapping": {
+        "affected_object": "T01、T02、S05",
+        "state_change": "zone_blocked=true",
+        "task_effect": "暂停区域内全部作业；禁止新任务和转运进入；区域外安全任务保持。",
+        "recovery_condition": "灭火、冷却、残留危险排除和区域复核完成。"
+      },
+      "priority_guidance": [
+        "硬封锁优先于所有任务分数。",
+        "优先调度空间隔离且路径不穿越火区的任务。"
+      ],
+      "source_ids": [
+        "CASE-SRC-005"
+      ],
+      "source_case_ids": [
+        "CASE-E3-005"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E3-018",
+      "event_type": "E3",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：landing区域突发火灾",
+      "public_facts": [],
+      "hazards": [
+        "localized_fire",
+        "zone_blockage",
+        "route_blockage"
+      ],
+      "synthetic_parameters": {
+        "zone_name": "landing",
+        "affected_nodes": [
+          "L01",
+          "L02",
+          "P22",
+          "P23"
+        ],
+        "event_duration_s": 600,
+        "remaining_sortie_time_s": 360,
+        "interrupted_task_count": 6,
+        "blocked_route_count": 2,
+        "state_change": "zone_blocked=true"
+      },
+      "simulation_mapping": {
+        "affected_object": "L01、L02、P22、P23",
+        "state_change": "zone_blocked=true",
+        "task_effect": "暂停区域内全部作业；禁止新任务和转运进入；区域外安全任务保持。",
+        "recovery_condition": "灭火、冷却、残留危险排除和区域复核完成。"
+      },
+      "priority_guidance": [
+        "硬封锁优先于所有任务分数。",
+        "优先调度空间隔离且路径不穿越火区的任务。"
+      ],
+      "source_ids": [
+        "CASE-SRC-007"
+      ],
+      "source_case_ids": [
+        "CASE-E3-006"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E3-019",
+      "event_type": "E3",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：aft_parking区域突发火灾",
+      "public_facts": [],
+      "hazards": [
+        "localized_fire",
+        "zone_blockage",
+        "route_blockage"
+      ],
+      "synthetic_parameters": {
+        "zone_name": "aft_parking",
+        "affected_nodes": [
+          "P01",
+          "P02",
+          "P03",
+          "P04",
+          "P05"
+        ],
+        "event_duration_s": 900,
+        "remaining_sortie_time_s": 540,
+        "interrupted_task_count": 1,
+        "blocked_route_count": 3,
+        "state_change": "zone_blocked=true"
+      },
+      "simulation_mapping": {
+        "affected_object": "P01、P02、P03、P04、P05",
+        "state_change": "zone_blocked=true",
+        "task_effect": "暂停区域内全部作业；禁止新任务和转运进入；区域外安全任务保持。",
+        "recovery_condition": "灭火、冷却、残留危险排除和区域复核完成。"
+      },
+      "priority_guidance": [
+        "硬封锁优先于所有任务分数。",
+        "优先调度空间隔离且路径不穿越火区的任务。"
+      ],
+      "source_ids": [
+        "CASE-SRC-001"
+      ],
+      "source_case_ids": [
+        "CASE-E3-001"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E3-020",
+      "event_type": "E3",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：mid_parking区域突发火灾",
+      "public_facts": [],
+      "hazards": [
+        "localized_fire",
+        "zone_blockage",
+        "route_blockage"
+      ],
+      "synthetic_parameters": {
+        "zone_name": "mid_parking",
+        "affected_nodes": [
+          "P15",
+          "P16",
+          "P17",
+          "P18",
+          "P19",
+          "P20"
+        ],
+        "event_duration_s": 1200,
+        "remaining_sortie_time_s": 720,
+        "interrupted_task_count": 2,
+        "blocked_route_count": 4,
+        "state_change": "zone_blocked=true"
+      },
+      "simulation_mapping": {
+        "affected_object": "P15、P16、P17、P18、P19、P20",
+        "state_change": "zone_blocked=true",
+        "task_effect": "暂停区域内全部作业；禁止新任务和转运进入；区域外安全任务保持。",
+        "recovery_condition": "灭火、冷却、残留危险排除和区域复核完成。"
+      },
+      "priority_guidance": [
+        "硬封锁优先于所有任务分数。",
+        "优先调度空间隔离且路径不穿越火区的任务。"
+      ],
+      "source_ids": [
+        "CASE-SRC-002"
+      ],
+      "source_case_ids": [
+        "CASE-E3-002"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E3-021",
+      "event_type": "E3",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：support_low区域突发火灾",
+      "public_facts": [],
+      "hazards": [
+        "localized_fire",
+        "zone_blockage",
+        "route_blockage"
+      ],
+      "synthetic_parameters": {
+        "zone_name": "support_low",
+        "affected_nodes": [
+          "S01",
+          "S02"
+        ],
+        "event_duration_s": 120,
+        "remaining_sortie_time_s": 180,
+        "interrupted_task_count": 3,
+        "blocked_route_count": 1,
+        "state_change": "zone_blocked=true"
+      },
+      "simulation_mapping": {
+        "affected_object": "S01、S02",
+        "state_change": "zone_blocked=true",
+        "task_effect": "暂停区域内全部作业；禁止新任务和转运进入；区域外安全任务保持。",
+        "recovery_condition": "灭火、冷却、残留危险排除和区域复核完成。"
+      },
+      "priority_guidance": [
+        "硬封锁优先于所有任务分数。",
+        "优先调度空间隔离且路径不穿越火区的任务。"
+      ],
+      "source_ids": [
+        "CASE-SRC-003"
+      ],
+      "source_case_ids": [
+        "CASE-E3-003"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E3-022",
+      "event_type": "E3",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：support_high区域突发火灾",
+      "public_facts": [],
+      "hazards": [
+        "localized_fire",
+        "zone_blockage",
+        "route_blockage"
+      ],
+      "synthetic_parameters": {
+        "zone_name": "support_high",
+        "affected_nodes": [
+          "S13",
+          "S14",
+          "S15"
+        ],
+        "event_duration_s": 300,
+        "remaining_sortie_time_s": 360,
+        "interrupted_task_count": 4,
+        "blocked_route_count": 2,
+        "state_change": "zone_blocked=true"
+      },
+      "simulation_mapping": {
+        "affected_object": "S13、S14、S15",
+        "state_change": "zone_blocked=true",
+        "task_effect": "暂停区域内全部作业；禁止新任务和转运进入；区域外安全任务保持。",
+        "recovery_condition": "灭火、冷却、残留危险排除和区域复核完成。"
+      },
+      "priority_guidance": [
+        "硬封锁优先于所有任务分数。",
+        "优先调度空间隔离且路径不穿越火区的任务。"
+      ],
+      "source_ids": [
+        "CASE-SRC-004"
+      ],
+      "source_case_ids": [
+        "CASE-E3-004"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E3-023",
+      "event_type": "E3",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：launch区域突发火灾",
+      "public_facts": [],
+      "hazards": [
+        "localized_fire",
+        "zone_blockage",
+        "route_blockage"
+      ],
+      "synthetic_parameters": {
+        "zone_name": "launch",
+        "affected_nodes": [
+          "T01",
+          "T02",
+          "S05",
+          "S06"
+        ],
+        "event_duration_s": 600,
+        "remaining_sortie_time_s": 540,
+        "interrupted_task_count": 5,
+        "blocked_route_count": 3,
+        "state_change": "zone_blocked=true"
+      },
+      "simulation_mapping": {
+        "affected_object": "T01、T02、S05、S06",
+        "state_change": "zone_blocked=true",
+        "task_effect": "暂停区域内全部作业；禁止新任务和转运进入；区域外安全任务保持。",
+        "recovery_condition": "灭火、冷却、残留危险排除和区域复核完成。"
+      },
+      "priority_guidance": [
+        "硬封锁优先于所有任务分数。",
+        "优先调度空间隔离且路径不穿越火区的任务。"
+      ],
+      "source_ids": [
+        "CASE-SRC-005"
+      ],
+      "source_case_ids": [
+        "CASE-E3-005"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E3-024",
+      "event_type": "E3",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：landing区域突发火灾",
+      "public_facts": [],
+      "hazards": [
+        "localized_fire",
+        "zone_blockage",
+        "route_blockage"
+      ],
+      "synthetic_parameters": {
+        "zone_name": "landing",
+        "affected_nodes": [
+          "L01",
+          "L02",
+          "P22",
+          "P23"
+        ],
+        "event_duration_s": 900,
+        "remaining_sortie_time_s": 720,
+        "interrupted_task_count": 6,
+        "blocked_route_count": 4,
+        "state_change": "zone_blocked=true"
+      },
+      "simulation_mapping": {
+        "affected_object": "L01、L02、P22、P23",
+        "state_change": "zone_blocked=true",
+        "task_effect": "暂停区域内全部作业；禁止新任务和转运进入；区域外安全任务保持。",
+        "recovery_condition": "灭火、冷却、残留危险排除和区域复核完成。"
+      },
+      "priority_guidance": [
+        "硬封锁优先于所有任务分数。",
+        "优先调度空间隔离且路径不穿越火区的任务。"
+      ],
+      "source_ids": [
+        "CASE-SRC-007"
+      ],
+      "source_case_ids": [
+        "CASE-E3-006"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E3-025",
+      "event_type": "E3",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：aft_parking区域突发火灾",
+      "public_facts": [],
+      "hazards": [
+        "localized_fire",
+        "zone_blockage",
+        "route_blockage"
+      ],
+      "synthetic_parameters": {
+        "zone_name": "aft_parking",
+        "affected_nodes": [
+          "P01",
+          "P02",
+          "P03",
+          "P04",
+          "P05",
+          "P06"
+        ],
+        "event_duration_s": 1200,
+        "remaining_sortie_time_s": 180,
+        "interrupted_task_count": 1,
+        "blocked_route_count": 1,
+        "state_change": "zone_blocked=true"
+      },
+      "simulation_mapping": {
+        "affected_object": "P01、P02、P03、P04、P05、P06",
+        "state_change": "zone_blocked=true",
+        "task_effect": "暂停区域内全部作业；禁止新任务和转运进入；区域外安全任务保持。",
+        "recovery_condition": "灭火、冷却、残留危险排除和区域复核完成。"
+      },
+      "priority_guidance": [
+        "硬封锁优先于所有任务分数。",
+        "优先调度空间隔离且路径不穿越火区的任务。"
+      ],
+      "source_ids": [
+        "CASE-SRC-001"
+      ],
+      "source_case_ids": [
+        "CASE-E3-001"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E3-026",
+      "event_type": "E3",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：mid_parking区域突发火灾",
+      "public_facts": [],
+      "hazards": [
+        "localized_fire",
+        "zone_blockage",
+        "route_blockage"
+      ],
+      "synthetic_parameters": {
+        "zone_name": "mid_parking",
+        "affected_nodes": [
+          "P15",
+          "P16"
+        ],
+        "event_duration_s": 120,
+        "remaining_sortie_time_s": 360,
+        "interrupted_task_count": 2,
+        "blocked_route_count": 2,
+        "state_change": "zone_blocked=true"
+      },
+      "simulation_mapping": {
+        "affected_object": "P15、P16",
+        "state_change": "zone_blocked=true",
+        "task_effect": "暂停区域内全部作业；禁止新任务和转运进入；区域外安全任务保持。",
+        "recovery_condition": "灭火、冷却、残留危险排除和区域复核完成。"
+      },
+      "priority_guidance": [
+        "硬封锁优先于所有任务分数。",
+        "优先调度空间隔离且路径不穿越火区的任务。"
+      ],
+      "source_ids": [
+        "CASE-SRC-002"
+      ],
+      "source_case_ids": [
+        "CASE-E3-002"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E3-027",
+      "event_type": "E3",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：support_low区域突发火灾",
+      "public_facts": [],
+      "hazards": [
+        "localized_fire",
+        "zone_blockage",
+        "route_blockage"
+      ],
+      "synthetic_parameters": {
+        "zone_name": "support_low",
+        "affected_nodes": [
+          "S01",
+          "S02",
+          "S03"
+        ],
+        "event_duration_s": 300,
+        "remaining_sortie_time_s": 540,
+        "interrupted_task_count": 3,
+        "blocked_route_count": 3,
+        "state_change": "zone_blocked=true"
+      },
+      "simulation_mapping": {
+        "affected_object": "S01、S02、S03",
+        "state_change": "zone_blocked=true",
+        "task_effect": "暂停区域内全部作业；禁止新任务和转运进入；区域外安全任务保持。",
+        "recovery_condition": "灭火、冷却、残留危险排除和区域复核完成。"
+      },
+      "priority_guidance": [
+        "硬封锁优先于所有任务分数。",
+        "优先调度空间隔离且路径不穿越火区的任务。"
+      ],
+      "source_ids": [
+        "CASE-SRC-003"
+      ],
+      "source_case_ids": [
+        "CASE-E3-003"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E3-028",
+      "event_type": "E3",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：support_high区域突发火灾",
+      "public_facts": [],
+      "hazards": [
+        "localized_fire",
+        "zone_blockage",
+        "route_blockage"
+      ],
+      "synthetic_parameters": {
+        "zone_name": "support_high",
+        "affected_nodes": [
+          "S13",
+          "S14",
+          "S15",
+          "S16"
+        ],
+        "event_duration_s": 600,
+        "remaining_sortie_time_s": 720,
+        "interrupted_task_count": 4,
+        "blocked_route_count": 4,
+        "state_change": "zone_blocked=true"
+      },
+      "simulation_mapping": {
+        "affected_object": "S13、S14、S15、S16",
+        "state_change": "zone_blocked=true",
+        "task_effect": "暂停区域内全部作业；禁止新任务和转运进入；区域外安全任务保持。",
+        "recovery_condition": "灭火、冷却、残留危险排除和区域复核完成。"
+      },
+      "priority_guidance": [
+        "硬封锁优先于所有任务分数。",
+        "优先调度空间隔离且路径不穿越火区的任务。"
+      ],
+      "source_ids": [
+        "CASE-SRC-004"
+      ],
+      "source_case_ids": [
+        "CASE-E3-004"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    },
+    {
+      "case_id": "SIM-E3-029",
+      "event_type": "E3",
+      "event_date": null,
+      "platform": "100×23固定甲板仿真环境",
+      "environment": "仿真",
+      "title": "仿真变体：launch区域突发火灾",
+      "public_facts": [],
+      "hazards": [
+        "localized_fire",
+        "zone_blockage",
+        "route_blockage"
+      ],
+      "synthetic_parameters": {
+        "zone_name": "launch",
+        "affected_nodes": [
+          "T01",
+          "T02",
+          "S05",
+          "S06"
+        ],
+        "event_duration_s": 900,
+        "remaining_sortie_time_s": 180,
+        "interrupted_task_count": 5,
+        "blocked_route_count": 1,
+        "state_change": "zone_blocked=true"
+      },
+      "simulation_mapping": {
+        "affected_object": "T01、T02、S05、S06",
+        "state_change": "zone_blocked=true",
+        "task_effect": "暂停区域内全部作业；禁止新任务和转运进入；区域外安全任务保持。",
+        "recovery_condition": "灭火、冷却、残留危险排除和区域复核完成。"
+      },
+      "priority_guidance": [
+        "硬封锁优先于所有任务分数。",
+        "优先调度空间隔离且路径不穿越火区的任务。"
+      ],
+      "source_ids": [
+        "CASE-SRC-005"
+      ],
+      "source_case_ids": [
+        "CASE-E3-005"
+      ],
+      "evidence_strength": "simulation_derived_from_public_anchor",
+      "case_origin": "simulation_derived",
+      "is_real_incident": false
+    }
+  ],
+  "generation_summary": {
+    "original_public_case_count": 11,
+    "simulation_derived_count": 89,
+    "final_count": 100,
+    "event_counts": {
+      "E1": 32,
+      "E2": 33,
+      "E3": 35
+    },
+    "warning": "仅case_origin=public_incident且is_real_incident=true的记录可称为公开真实案例。"
+  }
+}

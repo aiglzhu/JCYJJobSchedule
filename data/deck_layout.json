@@ -1,0 +1,832 @@
+{
+  "schema_version": "1.1",
+  "scene": "Nimitz-class-inspired normalized simulation deck",
+  "disclaimer": "Coordinates are a reproducible simulation design based on public dimensions, not a real carrier spot plan.",
+  "support_capability_source": "configs/aviation_support_station_constraints.json",
+  "coordinate_system": {
+    "origin": "stern-port corner of normalized bounding box",
+    "x_direction": "stern_to_bow",
+    "y_direction": "port_to_starboard",
+    "grid_size": [
+      100,
+      23
+    ],
+    "physical_size_m_approx": [
+      332.8,
+      76.8
+    ],
+    "meters_per_grid": 3.328,
+    "time_slot_seconds": 1
+  },
+  "movement_model": {
+    "distance_metric": "euclidean_straight_line",
+    "tow_speed_mps": 1.5,
+    "travel_time_formula": "ceil(euclidean_grid_distance * 3.328 / 1.5)",
+    "obstacle_avoidance": false,
+    "note": "Nominal planning matrix; dynamic fire or leakage zones must mask nodes and routes separately."
+  },
+  "counts": {
+    "parking": 28,
+    "support": 24,
+    "takeoff": 2,
+    "landing": 2,
+    "total": 56
+  },
+  "deck_geometry": {
+    "outline": [
+      [
+        0,
+        4
+      ],
+      [
+        18,
+        2
+      ],
+      [
+        100,
+        2
+      ],
+      [
+        100,
+        21
+      ],
+      [
+        31,
+        21
+      ],
+      [
+        0,
+        17
+      ]
+    ],
+    "island": [
+      [
+        61,
+        17.5
+      ],
+      [
+        76,
+        17.5
+      ],
+      [
+        76,
+        21
+      ],
+      [
+        61,
+        21
+      ]
+    ],
+    "angled_landing_axis": [
+      [
+        2,
+        17
+      ],
+      [
+        48,
+        13.5
+      ]
+    ],
+    "parking_cluster_bounds": [
+      5,
+      1.5,
+      41,
+      13.5
+    ],
+    "support_cluster_bounds": [
+      49,
+      2.5,
+      90,
+      17
+    ]
+  },
+  "nodes": [
+    {
+      "node_id": "P01",
+      "node_type": "parking",
+      "name_zh": "停机位1",
+      "x": 8,
+      "y": 3,
+      "capacity": 1,
+      "supported_tasks": [],
+      "resource_capacity": {}
+    },
+    {
+      "node_id": "P02",
+      "node_type": "parking",
+      "name_zh": "停机位2",
+      "x": 13,
+      "y": 3,
+      "capacity": 1,
+      "supported_tasks": [],
+      "resource_capacity": {}
+    },
+    {
+      "node_id": "P03",
+      "node_type": "parking",
+      "name_zh": "停机位3",
+      "x": 18,
+      "y": 3,
+      "capacity": 1,
+      "supported_tasks": [],
+      "resource_capacity": {}
+    },
+    {
+      "node_id": "P04",
+      "node_type": "parking",
+      "name_zh": "停机位4",
+      "x": 23,
+      "y": 3,
+      "capacity": 1,
+      "supported_tasks": [],
+      "resource_capacity": {}
+    },
+    {
+      "node_id": "P05",
+      "node_type": "parking",
+      "name_zh": "停机位5",
+      "x": 28,
+      "y": 3,
+      "capacity": 1,
+      "supported_tasks": [],
+      "resource_capacity": {}
+    },
+    {
+      "node_id": "P06",
+      "node_type": "parking",
+      "name_zh": "停机位6",
+      "x": 33,
+      "y": 3,
+      "capacity": 1,
+      "supported_tasks": [],
+      "resource_capacity": {}
+    },
+    {
+      "node_id": "P07",
+      "node_type": "parking",
+      "name_zh": "停机位7",
+      "x": 38,
+      "y": 3,
+      "capacity": 1,
+      "supported_tasks": [],
+      "resource_capacity": {}
+    },
+    {
+      "node_id": "P08",
+      "node_type": "parking",
+      "name_zh": "停机位8",
+      "x": 8,
+      "y": 6,
+      "capacity": 1,
+      "supported_tasks": [],
+      "resource_capacity": {}
+    },
+    {
+      "node_id": "P09",
+      "node_type": "parking",
+      "name_zh": "停机位9",
+      "x": 13,
+      "y": 6,
+      "capacity": 1,
+      "supported_tasks": [],
+      "resource_capacity": {}
+    },
+    {
+      "node_id": "P10",
+      "node_type": "parking",
+      "name_zh": "停机位10",
+      "x": 18,
+      "y": 6,
+      "capacity": 1,
+      "supported_tasks": [],
+      "resource_capacity": {}
+    },
+    {
+      "node_id": "P11",
+      "node_type": "parking",
+      "name_zh": "停机位11",
+      "x": 23,
+      "y": 6,
+      "capacity": 1,
+      "supported_tasks": [],
+      "resource_capacity": {}
+    },
+    {
+      "node_id": "P12",
+      "node_type": "parking",
+      "name_zh": "停机位12",
+      "x": 28,
+      "y": 6,
+      "capacity": 1,
+      "supported_tasks": [],
+      "resource_capacity": {}
+    },
+    {
+      "node_id": "P13",
+      "node_type": "parking",
+      "name_zh": "停机位13",
+      "x": 33,
+      "y": 6,
+      "capacity": 1,
+      "supported_tasks": [],
+      "resource_capacity": {}
+    },
+    {
+      "node_id": "P14",
+      "node_type": "parking",
+      "name_zh": "停机位14",
+      "x": 38,
+      "y": 6,
+      "capacity": 1,
+      "supported_tasks": [],
+      "resource_capacity": {}
+    },
+    {
+      "node_id": "P15",
+      "node_type": "parking",
+      "name_zh": "停机位15",
+      "x": 8,
+      "y": 9,
+      "capacity": 1,
+      "supported_tasks": [],
+      "resource_capacity": {}
+    },
+    {
+      "node_id": "P16",
+      "node_type": "parking",
+      "name_zh": "停机位16",
+      "x": 13,
+      "y": 9,
+      "capacity": 1,
+      "supported_tasks": [],
+      "resource_capacity": {}
+    },
+    {
+      "node_id": "P17",
+      "node_type": "parking",
+      "name_zh": "停机位17",
+      "x": 18,
+      "y": 9,
+      "capacity": 1,
+      "supported_tasks": [],
+      "resource_capacity": {}
+    },
+    {
+      "node_id": "P18",
+      "node_type": "parking",
+      "name_zh": "停机位18",
+      "x": 23,
+      "y": 9,
+      "capacity": 1,
+      "supported_tasks": [],
+      "resource_capacity": {}
+    },
+    {
+      "node_id": "P19",
+      "node_type": "parking",
+      "name_zh": "停机位19",
+      "x": 28,
+      "y": 9,
+      "capacity": 1,
+      "supported_tasks": [],
+      "resource_capacity": {}
+    },
+    {
+      "node_id": "P20",
+      "node_type": "parking",
+      "name_zh": "停机位20",
+      "x": 33,
+      "y": 9,
+      "capacity": 1,
+      "supported_tasks": [],
+      "resource_capacity": {}
+    },
+    {
+      "node_id": "P21",
+      "node_type": "parking",
+      "name_zh": "停机位21",
+      "x": 38,
+      "y": 9,
+      "capacity": 1,
+      "supported_tasks": [],
+      "resource_capacity": {}
+    },
+    {
+      "node_id": "P22",
+      "node_type": "parking",
+      "name_zh": "停机位22",
+      "x": 8,
+      "y": 12,
+      "capacity": 1,
+      "supported_tasks": [],
+      "resource_capacity": {}
+    },
+    {
+      "node_id": "P23",
+      "node_type": "parking",
+      "name_zh": "停机位23",
+      "x": 13,
+      "y": 12,
+      "capacity": 1,
+      "supported_tasks": [],
+      "resource_capacity": {}
+    },
+    {
+      "node_id": "P24",
+      "node_type": "parking",
+      "name_zh": "停机位24",
+      "x": 18,
+      "y": 12,
+      "capacity": 1,
+      "supported_tasks": [],
+      "resource_capacity": {}
+    },
+    {
+      "node_id": "P25",
+      "node_type": "parking",
+      "name_zh": "停机位25",
+      "x": 23,
+      "y": 12,
+      "capacity": 1,
+      "supported_tasks": [],
+      "resource_capacity": {}
+    },
+    {
+      "node_id": "P26",
+      "node_type": "parking",
+      "name_zh": "停机位26",
+      "x": 28,
+      "y": 12,
+      "capacity": 1,
+      "supported_tasks": [],
+      "resource_capacity": {}
+    },
+    {
+      "node_id": "P27",
+      "node_type": "parking",
+      "name_zh": "停机位27",
+      "x": 33,
+      "y": 12,
+      "capacity": 1,
+      "supported_tasks": [],
+      "resource_capacity": {}
+    },
+    {
+      "node_id": "P28",
+      "node_type": "parking",
+      "name_zh": "停机位28",
+      "x": 38,
+      "y": 12,
+      "capacity": 1,
+      "supported_tasks": [],
+      "resource_capacity": {}
+    },
+    {
+      "node_id": "S01",
+      "node_type": "support",
+      "name_zh": "保障阵位1-外部检查、飞行前检查",
+      "x": 52,
+      "y": 4,
+      "capacity": 2,
+      "supported_tasks": [
+        "external_inspection",
+        "preflight_inspection"
+      ],
+      "resource_capacity": {
+        "crew": 4
+      }
+    },
+    {
+      "node_id": "S02",
+      "node_type": "support",
+      "name_zh": "保障阵位2-外部检查、通电检查",
+      "x": 59,
+      "y": 4,
+      "capacity": 1,
+      "supported_tasks": [
+        "external_inspection",
+        "power_on_check"
+      ],
+      "resource_capacity": {
+        "crew": 2
+      }
+    },
+    {
+      "node_id": "S03",
+      "node_type": "support",
+      "name_zh": "保障阵位3-通电检查、航电数据加载",
+      "x": 66,
+      "y": 4,
+      "capacity": 1,
+      "supported_tasks": [
+        "power_on_check",
+        "avionics_data_load"
+      ],
+      "resource_capacity": {
+        "avionics_loader": 1,
+        "crew": 2
+      }
+    },
+    {
+      "node_id": "S04",
+      "node_type": "support",
+      "name_zh": "保障阵位4-外部检查、通电检查、航电数据加载",
+      "x": 73,
+      "y": 4,
+      "capacity": 1,
+      "supported_tasks": [
+        "external_inspection",
+        "power_on_check",
+        "avionics_data_load"
+      ],
+      "resource_capacity": {
+        "avionics_loader": 1,
+        "crew": 2
+      }
+    },
+    {
+      "node_id": "S05",
+      "node_type": "support",
+      "name_zh": "保障阵位5-外部检查、飞行前检查",
+      "x": 80,
+      "y": 4,
+      "capacity": 2,
+      "supported_tasks": [
+        "external_inspection",
+        "preflight_inspection"
+      ],
+      "resource_capacity": {
+        "crew": 4
+      }
+    },
+    {
+      "node_id": "S06",
+      "node_type": "support",
+      "name_zh": "保障阵位6-通电检查、航电数据加载",
+      "x": 87,
+      "y": 4,
+      "capacity": 1,
+      "supported_tasks": [
+        "power_on_check",
+        "avionics_data_load"
+      ],
+      "resource_capacity": {
+        "avionics_loader": 1,
+        "crew": 2
+      }
+    },
+    {
+      "node_id": "S07",
+      "node_type": "support",
+      "name_zh": "保障阵位7-燃油加注",
+      "x": 52,
+      "y": 8,
+      "capacity": 2,
+      "supported_tasks": [
+        "fueling"
+      ],
+      "resource_capacity": {
+        "fuel_port": 4,
+        "crew": 4
+      }
+    },
+    {
+      "node_id": "S08",
+      "node_type": "support",
+      "name_zh": "保障阵位8-燃油加注、润滑油补加",
+      "x": 59,
+      "y": 8,
+      "capacity": 2,
+      "supported_tasks": [
+        "fueling",
+        "lubricant_service"
+      ],
+      "resource_capacity": {
+        "fuel_port": 2,
+        "lubricant_unit": 2,
+        "crew": 4
+      }
+    },
+    {
+      "node_id": "S09",
+      "node_type": "support",
+      "name_zh": "保障阵位9-润滑油补加、液压油补加",
+      "x": 66,
+      "y": 8,
+      "capacity": 2,
+      "supported_tasks": [
+        "lubricant_service",
+        "hydraulic_service"
+      ],
+      "resource_capacity": {
+        "lubricant_unit": 2,
+        "hydraulic_unit": 2,
+        "crew": 4
+      }
+    },
+    {
+      "node_id": "S10",
+      "node_type": "support",
+      "name_zh": "保障阵位10-燃油加注、液压油补加",
+      "x": 73,
+      "y": 8,
+      "capacity": 2,
+      "supported_tasks": [
+        "fueling",
+        "hydraulic_service"
+      ],
+      "resource_capacity": {
+        "fuel_port": 4,
+        "hydraulic_unit": 1,
+        "crew": 4
+      }
+    },
+    {
+      "node_id": "S11",
+      "node_type": "support",
+      "name_zh": "保障阵位11-燃油加注、润滑油补加、液压油补加",
+      "x": 80,
+      "y": 8,
+      "capacity": 2,
+      "supported_tasks": [
+        "fueling",
+        "lubricant_service",
+        "hydraulic_service"
+      ],
+      "resource_capacity": {
+        "fuel_port": 2,
+        "lubricant_unit": 2,
+        "hydraulic_unit": 2,
+        "crew": 4
+      }
+    },
+    {
+      "node_id": "S12",
+      "node_type": "support",
+      "name_zh": "保障阵位12-燃油加注",
+      "x": 87,
+      "y": 8,
+      "capacity": 2,
+      "supported_tasks": [
+        "fueling"
+      ],
+      "resource_capacity": {
+        "fuel_port": 4,
+        "crew": 4
+      }
+    },
+    {
+      "node_id": "S13",
+      "node_type": "support",
+      "name_zh": "保障阵位13-供氧",
+      "x": 52,
+      "y": 12,
+      "capacity": 2,
+      "supported_tasks": [
+        "oxygen_service"
+      ],
+      "resource_capacity": {
+        "oxygen_port": 2,
+        "crew": 4
+      }
+    },
+    {
+      "node_id": "S14",
+      "node_type": "support",
+      "name_zh": "保障阵位14-供氮",
+      "x": 59,
+      "y": 12,
+      "capacity": 2,
+      "supported_tasks": [
+        "nitrogen_service"
+      ],
+      "resource_capacity": {
+        "nitrogen_port": 2,
+        "crew": 4
+      }
+    },
+    {
+      "node_id": "S15",
+      "node_type": "support",
+      "name_zh": "保障阵位15-供氧、供氮",
+      "x": 66,
+      "y": 12,
+      "capacity": 2,
+      "supported_tasks": [
+        "oxygen_service",
+        "nitrogen_service"
+      ],
+      "resource_capacity": {
+        "oxygen_port": 2,
+        "nitrogen_port": 2,
+        "crew": 4
+      }
+    },
+    {
+      "node_id": "S16",
+      "node_type": "support",
+      "name_zh": "保障阵位16-供氧、供氮",
+      "x": 73,
+      "y": 12,
+      "capacity": 2,
+      "supported_tasks": [
+        "oxygen_service",
+        "nitrogen_service"
+      ],
+      "resource_capacity": {
+        "oxygen_port": 2,
+        "nitrogen_port": 2,
+        "crew": 4
+      }
+    },
+    {
+      "node_id": "S17",
+      "node_type": "support",
+      "name_zh": "保障阵位17-挂弹",
+      "x": 80,
+      "y": 12,
+      "capacity": 1,
+      "supported_tasks": [
+        "weapon_loading"
+      ],
+      "resource_capacity": {
+        "ordnance_unit": 1,
+        "crew": 4
+      }
+    },
+    {
+      "node_id": "S18",
+      "node_type": "support",
+      "name_zh": "保障阵位18-挂弹",
+      "x": 87,
+      "y": 12,
+      "capacity": 1,
+      "supported_tasks": [
+        "weapon_loading"
+      ],
+      "resource_capacity": {
+        "ordnance_unit": 1,
+        "crew": 4
+      }
+    },
+    {
+      "node_id": "S19",
+      "node_type": "support",
+      "name_zh": "保障阵位19-挂弹",
+      "x": 52,
+      "y": 16,
+      "capacity": 1,
+      "supported_tasks": [
+        "weapon_loading"
+      ],
+      "resource_capacity": {
+        "ordnance_unit": 1,
+        "crew": 4
+      }
+    },
+    {
+      "node_id": "S20",
+      "node_type": "support",
+      "name_zh": "保障阵位20-挂弹",
+      "x": 59,
+      "y": 16,
+      "capacity": 1,
+      "supported_tasks": [
+        "weapon_loading"
+      ],
+      "resource_capacity": {
+        "ordnance_unit": 1,
+        "crew": 4
+      }
+    },
+    {
+      "node_id": "S21",
+      "node_type": "support",
+      "name_zh": "保障阵位21-挂弹",
+      "x": 66,
+      "y": 16,
+      "capacity": 1,
+      "supported_tasks": [
+        "weapon_loading"
+      ],
+      "resource_capacity": {
+        "ordnance_unit": 1,
+        "crew": 4
+      }
+    },
+    {
+      "node_id": "S22",
+      "node_type": "support",
+      "name_zh": "保障阵位22-外部检查、通电检查、航电数据加载、飞行前检查",
+      "x": 73,
+      "y": 16,
+      "capacity": 2,
+      "supported_tasks": [
+        "external_inspection",
+        "power_on_check",
+        "avionics_data_load",
+        "preflight_inspection"
+      ],
+      "resource_capacity": {
+        "avionics_loader": 1,
+        "crew": 4
+      }
+    },
+    {
+      "node_id": "S23",
+      "node_type": "support",
+      "name_zh": "保障阵位23-外部检查、通电检查、航电数据加载、飞行前检查",
+      "x": 80,
+      "y": 16,
+      "capacity": 2,
+      "supported_tasks": [
+        "external_inspection",
+        "power_on_check",
+        "avionics_data_load",
+        "preflight_inspection"
+      ],
+      "resource_capacity": {
+        "avionics_loader": 1,
+        "crew": 4
+      }
+    },
+    {
+      "node_id": "S24",
+      "node_type": "support",
+      "name_zh": "保障阵位24-外部检查、通电检查、航电数据加载、飞行前检查",
+      "x": 87,
+      "y": 16,
+      "capacity": 2,
+      "supported_tasks": [
+        "external_inspection",
+        "power_on_check",
+        "avionics_data_load",
+        "preflight_inspection"
+      ],
+      "resource_capacity": {
+        "avionics_loader": 2,
+        "crew": 4
+      }
+    },
+    {
+      "node_id": "T01",
+      "node_type": "takeoff",
+      "name_zh": "起飞阵位1",
+      "x": 93,
+      "y": 7,
+      "capacity": 1,
+      "supported_tasks": [
+        "takeoff"
+      ],
+      "resource_capacity": {
+        "launch_lane": 1
+      }
+    },
+    {
+      "node_id": "T02",
+      "node_type": "takeoff",
+      "name_zh": "起飞阵位2",
+      "x": 93,
+      "y": 14,
+      "capacity": 1,
+      "supported_tasks": [
+        "takeoff"
+      ],
+      "resource_capacity": {
+        "launch_lane": 1
+      }
+    },
+    {
+      "node_id": "L01",
+      "node_type": "landing",
+      "name_zh": "着舰阵位1",
+      "x": 12,
+      "y": 18,
+      "capacity": 1,
+      "supported_tasks": [
+        "landing"
+      ],
+      "resource_capacity": {
+        "recovery_lane": 1
+      }
+    },
+    {
+      "node_id": "L02",
+      "node_type": "landing",
+      "name_zh": "着舰阵位2",
+      "x": 25,
+      "y": 18,
+      "capacity": 1,
+      "supported_tasks": [
+        "landing"
+      ],
+      "resource_capacity": {
+        "recovery_lane": 1
+      }
+    }
+  ],
+  "public_dimension_sources": [
+    "https://navalaviationnews.navy.mil/Portals/59/Documents/2022_00Winter.pdf",
+    "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169795/aircraft-carriers-cvn/"
+  ]
+}

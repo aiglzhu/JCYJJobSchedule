@@ -1,0 +1,175 @@
+{
+  "schema_version": "1.0.0",
+  "name": "dynamic_wave_count__12",
+  "description": "OFAT dynamic-incident benchmark with deterministic E1/E2/E3 events and a uniformly tightened support window.",
+  "wave_data": "experiments/dynamic_sensitivity/cases/wave_count__12/boci.data",
+  "parameters": {
+    "wave_count": 12,
+    "tasks_per_aircraft": 6,
+    "aircraft_count": 20,
+    "station_count": 24
+  },
+  "sorties_per_wave": 5,
+  "task_type_order": [
+    "r1",
+    "r2",
+    "r4",
+    "r6",
+    "r3",
+    "r5"
+  ],
+  "enabled_stations": [
+    "S01",
+    "S03",
+    "S07",
+    "S09",
+    "S11",
+    "S15",
+    "S17",
+    "S22",
+    "S04",
+    "S08",
+    "S16",
+    "S18",
+    "S05",
+    "S06",
+    "S10",
+    "S19",
+    "S02",
+    "S12",
+    "S13",
+    "S20",
+    "S14",
+    "S21",
+    "S23",
+    "S24"
+  ],
+  "disabled_stations": [],
+  "station_capacity_overrides": {
+    "S01": {
+      "max_concurrent_aircraft": 1
+    },
+    "S03": {
+      "max_concurrent_aircraft": 1
+    },
+    "S07": {
+      "max_concurrent_aircraft": 1
+    },
+    "S09": {
+      "max_concurrent_aircraft": 1
+    },
+    "S11": {
+      "max_concurrent_aircraft": 1
+    },
+    "S15": {
+      "max_concurrent_aircraft": 1
+    },
+    "S17": {
+      "max_concurrent_aircraft": 1
+    },
+    "S22": {
+      "max_concurrent_aircraft": 1
+    },
+    "S04": {
+      "max_concurrent_aircraft": 1
+    },
+    "S08": {
+      "max_concurrent_aircraft": 1
+    },
+    "S16": {
+      "max_concurrent_aircraft": 1
+    },
+    "S18": {
+      "max_concurrent_aircraft": 1
+    },
+    "S05": {
+      "max_concurrent_aircraft": 1
+    },
+    "S06": {
+      "max_concurrent_aircraft": 1
+    },
+    "S10": {
+      "max_concurrent_aircraft": 1
+    },
+    "S19": {
+      "max_concurrent_aircraft": 1
+    },
+    "S02": {
+      "max_concurrent_aircraft": 1
+    },
+    "S12": {
+      "max_concurrent_aircraft": 1
+    },
+    "S13": {
+      "max_concurrent_aircraft": 1
+    },
+    "S20": {
+      "max_concurrent_aircraft": 1
+    },
+    "S14": {
+      "max_concurrent_aircraft": 1
+    },
+    "S21": {
+      "max_concurrent_aircraft": 1
+    },
+    "S23": {
+      "max_concurrent_aircraft": 1
+    },
+    "S24": {
+      "max_concurrent_aircraft": 1
+    }
+  },
+  "incidents": [
+    {
+      "incident_id": "E1-01",
+      "event_type": "E1",
+      "description": "保障阵位S11暂时失效",
+      "start_s": 1200,
+      "end_s": 2700,
+      "affected_stations": [
+        "S11"
+      ],
+      "affected_task_types": [
+        "r4",
+        "r5",
+        "r6"
+      ]
+    },
+    {
+      "incident_id": "E2-01",
+      "event_type": "E2",
+      "description": "油气区域泄漏，相关作业暂停",
+      "start_s": 4800,
+      "end_s": 6900,
+      "affected_stations": [
+        "S07",
+        "S09"
+      ],
+      "affected_task_types": [
+        "r4",
+        "r5",
+        "r6"
+      ]
+    },
+    {
+      "incident_id": "E3-01",
+      "event_type": "E3",
+      "description": "检查保障区域火灾封锁",
+      "start_s": 9300,
+      "end_s": 11400,
+      "affected_stations": [
+        "S01",
+        "S03",
+        "S22"
+      ],
+      "affected_task_types": [
+        "r1",
+        "r2",
+        "r3",
+        "r9"
+      ]
+    }
+  ],
+  "objective": "lexicographic_relative_makespan_then_total_waiting",
+  "deadline_window_s": 14100
+}

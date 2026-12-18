@@ -1,0 +1,2648 @@
+{
+  "schema_version": "1.0",
+  "dataset_name": "carrier_aviation_support_knowledge",
+  "language": "zh-CN",
+  "created_date": "2026-12-04",
+  "intended_use": "Qwen2.5-3B-Instruct的RAG检索、航保任务优先级排序与仿真约束解释",
+  "scope_note": "本库仅整理公开安全资料与仿真假设，不代表任何现役舰艇的真实作业规程或阵位部署。hard规则仍须由确定性调度器执行，大模型不得覆盖。",
+  "task_types": [
+    "external_inspection",
+    "preflight_inspection",
+    "power_on_check",
+    "fueling",
+    "lubricant_service",
+    "hydraulic_service",
+    "oxygen_service",
+    "nitrogen_service",
+    "avionics_data_load",
+    "weapon_loading"
+  ],
+  "event_types": {
+    "E1": "阵位失效",
+    "E2": "油气泄漏",
+    "E3": "突发火灾"
+  },
+  "sources": [
+    {
+      "source_id": "SRC_PROJECT_PAPER",
+      "publisher": "用户提供的研究稿",
+      "title": "特情扰动下时空知识表征的舰载机航保作业智能规划",
+      "url": "D:/Chrome/download/大小模型协同驱动的舰载机航空保障作业规划方法 (2).pdf",
+      "source_type": "project_definition",
+      "accessed_date": "2026-11-25"
+    },
+    {
+      "source_id": "SRC_NAVY_CVN_FACT",
+      "publisher": "United States Navy",
+      "title": "Aircraft Carriers - CVN Fact File",
+      "url": "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169795/aircraft-carriers-cvn/",
+      "source_type": "official_fact_file",
+      "accessed_date": "2026-11-25"
+    },
+    {
+      "source_id": "SRC_NAVY_CENTENNIAL",
+      "publisher": "Naval Aviation News",
+      "title": "Centennial of the U.S. Navy Aircraft Carrier",
+      "url": "https://navalaviationnews.navy.mil/Portals/59/Documents/2022_00Winter.pdf",
+      "source_type": "official_publication",
+      "accessed_date": "2026-11-25"
+    },
+    {
+      "source_id": "SRC_OPNAV_5100_19F",
+      "publisher": "United States Navy",
+      "title": "OPNAVINST 5100.19F Navy Safety and Occupational Health Program Manual for Forces Afloat",
+      "url": "https://www.med.navy.mil/Portals/62/Documents/NMFA/NMCPHC/NEPMU-2/FLEET%20IH/OPNAVINST_5100.19F.pdf",
+      "source_type": "official_manual",
+      "accessed_date": "2026-11-25"
+    },
+    {
+      "source_id": "SRC_OPNAV_3120_32D",
+      "publisher": "United States Navy",
+      "title": "OPNAVINST 3120.32D Standard Organization and Regulations of the U.S. Navy",
+      "url": "https://www.secnav.navy.mil/doni/Directives/03000%20Naval%20Operations%20and%20Readiness/03-100%20Naval%20Operations%20Support/3120.32D%20W%20CH-1.pdf",
+      "source_type": "official_instruction",
+      "accessed_date": "2026-11-25"
+    },
+    {
+      "source_id": "SRC_OPNAV_3750_6",
+      "publisher": "Naval Safety Command",
+      "title": "OPNAV M-3750.6 Naval Aviation Safety Management System",
+      "url": "https://navalsafetycommand.navy.mil/Portals/100/Documents/M-3750.6.pdf",
+      "source_type": "official_manual",
+      "accessed_date": "2026-11-25"
+    },
+    {
+      "source_id": "SRC_OPNAV_8000_16",
+      "publisher": "United States Navy",
+      "title": "OPNAV M-8000.16 Volume II Conventional Weapons Safety",
+      "url": "https://www.secnav.navy.mil/doni/SECNAV%20Manuals1/8000.16.pdf",
+      "source_type": "official_manual",
+      "accessed_date": "2026-11-25"
+    },
+    {
+      "source_id": "SRC_NAVAIR_LAUNCH",
+      "publisher": "Naval Air Systems Command",
+      "title": "Launching Systems",
+      "url": "https://www.navair.navy.mil/product/launching-systems",
+      "source_type": "official_product_description",
+      "accessed_date": "2026-11-25"
+    },
+    {
+      "source_id": "SRC_FAA_AC_00_34B",
+      "publisher": "Federal Aviation Administration",
+      "title": "AC 00-34B Aircraft Ground Handling, Servicing, and Marshalling",
+      "url": "https://www.faa.gov/airports/resources/advisory_circulars/index.cfm/go/document.information/documentID/1042894",
+      "source_type": "official_advisory_circular",
+      "accessed_date": "2026-11-25"
+    },
+    {
+      "source_id": "SRC_FAA_AC_150_5230_4C",
+      "publisher": "Federal Aviation Administration",
+      "title": "AC 150/5230-4C Aircraft Fuel Storage, Handling, Training, and Dispensing on Airports",
+      "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/150-5230-4C-Aircraft-Fuel-20260617.pdf",
+      "source_type": "official_advisory_circular",
+      "accessed_date": "2026-11-25"
+    },
+    {
+      "source_id": "SRC_FAA_AC_65_9A",
+      "publisher": "Federal Aviation Administration",
+      "title": "AC 65-9A Airframe and Powerplant Mechanics General Handbook",
+      "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_65-9A.pdf",
+      "source_type": "official_handbook",
+      "accessed_date": "2026-11-25"
+    },
+    {
+      "source_id": "SRC_OSHA_1917_156",
+      "publisher": "Occupational Safety and Health Administration",
+      "title": "29 CFR 1917.156 Fuel handling and storage",
+      "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1917/1917.156",
+      "source_type": "official_regulation",
+      "accessed_date": "2026-11-25"
+    }
+  ],
+  "knowledge_items": [
+    {
+      "knowledge_id": "KB-DECK-001",
+      "category": "scene_geometry",
+      "rule_type": "fact",
+      "statement": "尼米兹级航母公开尺度约为全长332.85米、飞行甲板最大宽度76.8米。",
+      "scheduler_effect": "仿真采用100×23网格；每个网格单位按3.328米近似换算。",
+      "source_ids": [
+        "SRC_NAVY_CENTENNIAL",
+        "SRC_NAVY_CVN_FACT"
+      ],
+      "confidence": "high",
+      "record_origin": "source_grounded"
+    },
+    {
+      "knowledge_id": "KB-DECK-002",
+      "category": "scene_geometry",
+      "rule_type": "simulation_policy",
+      "statement": "停机位、保障阵位、起飞阵位和着舰阵位是互不重复的节点类型。",
+      "scheduler_effect": "任何节点只能拥有一种node_type；停机位与保障阵位分别集中布设。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "project_defined"
+    },
+    {
+      "knowledge_id": "KB-SCHED-001",
+      "category": "task_precedence",
+      "rule_type": "hard",
+      "statement": "任务的全部前置任务完成后，该任务才可进入可调度集合。",
+      "scheduler_effect": "前置条件未满足时，对该任务施加动作掩码。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "project_defined"
+    },
+    {
+      "knowledge_id": "KB-SCHED-002",
+      "category": "resource_capacity",
+      "rule_type": "hard",
+      "statement": "任务启动前必须同时满足资源类型、资源余量和阵位并发容量。",
+      "scheduler_effect": "任一条件不满足时，禁止任务—阵位匹配。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "project_defined"
+    },
+    {
+      "knowledge_id": "KB-SCHED-003",
+      "category": "task_precedence",
+      "rule_type": "hard",
+      "statement": "外部检查完成后，才可开始通电检查和燃油加注。",
+      "scheduler_effect": "external_inspection是power_on_check与fueling的前置任务。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "project_defined"
+    },
+    {
+      "knowledge_id": "KB-SCHED-004",
+      "category": "task_precedence",
+      "rule_type": "hard",
+      "statement": "通电检查完成后，才可开始航电数据加载。",
+      "scheduler_effect": "power_on_check是avionics_data_load的前置任务。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "project_defined"
+    },
+    {
+      "knowledge_id": "KB-SCHED-005",
+      "category": "task_precedence",
+      "rule_type": "hard",
+      "statement": "燃油加注完成后，才可开始挂弹。",
+      "scheduler_effect": "fueling是weapon_loading的前置任务。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "project_defined"
+    },
+    {
+      "knowledge_id": "KB-SCHED-006",
+      "category": "task_precedence",
+      "rule_type": "hard",
+      "statement": "飞行前检查应在该机其他计划保障作业完成后执行。",
+      "scheduler_effect": "preflight_inspection在该机保障任务图中作为末端检查任务。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "project_defined"
+    },
+    {
+      "knowledge_id": "KB-GROUND-001",
+      "category": "ground_handling",
+      "rule_type": "hard",
+      "statement": "航空器地面移动、勤务和指挥必须由受训人员按本地程序实施。",
+      "scheduler_effect": "缺少合格保障人员时，不得启动转运或保障任务。",
+      "source_ids": [
+        "SRC_FAA_AC_00_34B",
+        "SRC_OPNAV_5100_19F"
+      ],
+      "confidence": "high",
+      "record_origin": "source_grounded"
+    },
+    {
+      "knowledge_id": "KB-GROUND-002",
+      "category": "ground_handling",
+      "rule_type": "hard",
+      "statement": "转运前应确认路径、通信和人员安全状态。",
+      "scheduler_effect": "路径封锁、通信不可用或目标阵位失效时禁止转运。",
+      "source_ids": [
+        "SRC_FAA_AC_00_34B",
+        "SRC_OPNAV_5100_19F"
+      ],
+      "confidence": "high",
+      "record_origin": "source_grounded"
+    },
+    {
+      "knowledge_id": "KB-FUEL-001",
+      "category": "fueling_safety",
+      "rule_type": "hard",
+      "statement": "加油前应确认软管、接头和相关设备状态正常。",
+      "scheduler_effect": "加油设备失效时，暂停对应fueling任务并关闭关联阵位。",
+      "source_ids": [
+        "SRC_OPNAV_3120_32D",
+        "SRC_FAA_AC_150_5230_4C"
+      ],
+      "confidence": "high",
+      "record_origin": "source_grounded"
+    },
+    {
+      "knowledge_id": "KB-FUEL-002",
+      "category": "fueling_safety",
+      "rule_type": "hard",
+      "statement": "发现燃油泄漏或溢出后，应停止相关加油作业并执行通报、控制和清理。",
+      "scheduler_effect": "触发E2；暂停影响区域内fueling、hydraulic_service及相关气源作业。",
+      "source_ids": [
+        "SRC_FAA_AC_150_5230_4C",
+        "SRC_OPNAV_3120_32D"
+      ],
+      "confidence": "high",
+      "record_origin": "source_grounded"
+    },
+    {
+      "knowledge_id": "KB-FUEL-003",
+      "category": "fueling_safety",
+      "rule_type": "hard",
+      "statement": "加油作业应控制静电和点火源，并保证应急切断与灭火能力可用。",
+      "scheduler_effect": "点火源隔离、接地或应急装备不满足时，禁止fueling任务开始。",
+      "source_ids": [
+        "SRC_FAA_AC_65_9A",
+        "SRC_FAA_AC_150_5230_4C",
+        "SRC_OSHA_1917_156"
+      ],
+      "confidence": "high",
+      "record_origin": "source_grounded"
+    },
+    {
+      "knowledge_id": "KB-FUEL-004",
+      "category": "fueling_safety",
+      "rule_type": "soft",
+      "statement": "大规模泄漏应升级响应并联系航空器救援消防力量。",
+      "scheduler_effect": "大模型提高受影响区域疏散、替代阵位和不依赖油气资源任务的优先级。",
+      "source_ids": [
+        "SRC_FAA_AC_150_5230_4C"
+      ],
+      "confidence": "high",
+      "record_origin": "source_grounded"
+    },
+    {
+      "knowledge_id": "KB-OXY-001",
+      "category": "gas_service",
+      "rule_type": "hard",
+      "statement": "氧气勤务区域应避免油脂、可燃物和不适用设备造成的火灾爆炸风险。",
+      "scheduler_effect": "发现污染或设备异常时，暂停oxygen_service并隔离对应资源区。",
+      "source_ids": [
+        "SRC_FAA_AC_00_34B",
+        "SRC_OPNAV_5100_19F"
+      ],
+      "confidence": "medium",
+      "record_origin": "source_grounded"
+    },
+    {
+      "knowledge_id": "KB-WEAPON-001",
+      "category": "ordnance_safety",
+      "rule_type": "hard",
+      "statement": "航空武器装卸、挂载和解除应在批准区域内由授权人员实施。",
+      "scheduler_effect": "weapon_loading只能分配至武器保障阵位；人员资格不足时禁止开始。",
+      "source_ids": [
+        "SRC_OPNAV_8000_16"
+      ],
+      "confidence": "high",
+      "record_origin": "source_grounded"
+    },
+    {
+      "knowledge_id": "KB-WEAPON-002",
+      "category": "ordnance_safety",
+      "rule_type": "soft",
+      "statement": "挂载武器与燃油的航空器会提高火灾和爆炸后果，应避免在火区附近继续保障。",
+      "scheduler_effect": "E3发生时优先冻结火区及相邻weapon_loading、fueling任务。",
+      "source_ids": [
+        "SRC_OPNAV_8000_16",
+        "SRC_OPNAV_5100_19F"
+      ],
+      "confidence": "high",
+      "record_origin": "source_grounded"
+    },
+    {
+      "knowledge_id": "KB-LAUNCH-001",
+      "category": "launch_recovery",
+      "rule_type": "hard",
+      "statement": "起飞系统包括弹射器、控制站和喷气偏流板，其可用性应在放行前确认。",
+      "scheduler_effect": "任一指定起飞阵位不可用时，将该节点标记为E1并禁止新任务进入。",
+      "source_ids": [
+        "SRC_NAVAIR_LAUNCH",
+        "SRC_OPNAV_3750_6"
+      ],
+      "confidence": "high",
+      "record_origin": "source_grounded"
+    },
+    {
+      "knowledge_id": "KB-E1-001",
+      "category": "disruption_policy",
+      "rule_type": "hard",
+      "statement": "E1仅影响指定保障阵位；失效期间阵位暂时不可用。",
+      "scheduler_effect": "屏蔽受影响阵位的新动作；中断其在执行任务；保留已完成进度；解除后恢复候选集。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "project_defined"
+    },
+    {
+      "knowledge_id": "KB-E2-001",
+      "category": "disruption_policy",
+      "rule_type": "hard",
+      "statement": "E2影响指定油料、液压或气源区域；相关作业暂停。",
+      "scheduler_effect": "暂停受影响资源区内相关作业；未受影响作业保持；未开始作业滚动重排。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_FAA_AC_150_5230_4C"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "project_defined"
+    },
+    {
+      "knowledge_id": "KB-E3-001",
+      "category": "disruption_policy",
+      "rule_type": "hard",
+      "statement": "E3影响指定区域内阵位和作业；火区暂时封锁。",
+      "scheduler_effect": "冻结区域内全部阵位与转运路径；暂停受影响任务；禁止新任务和航空器进入。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_OPNAV_5100_19F"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "project_defined"
+    },
+    {
+      "knowledge_id": "KB-RECOVER-001",
+      "category": "replanning",
+      "rule_type": "hard",
+      "statement": "特情发生后，未受影响的执行中任务保持原安排。",
+      "scheduler_effect": "不重新分配未受影响且已执行的任务。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "project_defined"
+    },
+    {
+      "knowledge_id": "KB-RECOVER-002",
+      "category": "replanning",
+      "rule_type": "hard",
+      "statement": "受影响的执行中任务暂停并保留已完成进度。",
+      "scheduler_effect": "记录remaining_duration；解除或转场后从剩余工时继续。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "project_defined"
+    },
+    {
+      "knowledge_id": "KB-RECOVER-003",
+      "category": "replanning",
+      "rule_type": "soft",
+      "statement": "未开始或被中断的任务应基于最新资源、阵位和波次窗口滚动重排。",
+      "scheduler_effect": "重新调用RAG与大模型生成优先级，再由QMIX选择任务—阵位动作。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "project_defined"
+    },
+    {
+      "knowledge_id": "KB-LLM-001",
+      "category": "llm_boundary",
+      "rule_type": "hard",
+      "statement": "大模型只对确定性过滤后的可调度任务排序。",
+      "scheduler_effect": "模型输出不得新增任务、阵位、资源或解除硬约束。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "project_defined"
+    },
+    {
+      "knowledge_id": "KB-STATION-S01",
+      "category": "station_capability",
+      "rule_type": "hard",
+      "statement": "S01位于归一化坐标(52,4)，支持外部检查、飞行前检查，并发容量为2。",
+      "scheduler_effect": "只有external_inspection、preflight_inspection任务可分配至S01；分配前检查资源容量：crew=4。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-STATION-S02",
+      "category": "station_capability",
+      "rule_type": "hard",
+      "statement": "S02位于归一化坐标(59,4)，支持外部检查、通电检查，并发容量为1。",
+      "scheduler_effect": "只有external_inspection、power_on_check任务可分配至S02；分配前检查资源容量：crew=2。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-STATION-S03",
+      "category": "station_capability",
+      "rule_type": "hard",
+      "statement": "S03位于归一化坐标(66,4)，支持通电检查、航电数据加载，并发容量为1。",
+      "scheduler_effect": "只有power_on_check、avionics_data_load任务可分配至S03；分配前检查资源容量：avionics_loader=1、crew=2。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-STATION-S04",
+      "category": "station_capability",
+      "rule_type": "hard",
+      "statement": "S04位于归一化坐标(73,4)，支持外部检查、通电检查、航电数据加载，并发容量为1。",
+      "scheduler_effect": "只有external_inspection、power_on_check、avionics_data_load任务可分配至S04；分配前检查资源容量：avionics_loader=1、crew=2。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-STATION-S05",
+      "category": "station_capability",
+      "rule_type": "hard",
+      "statement": "S05位于归一化坐标(80,4)，支持外部检查、飞行前检查，并发容量为2。",
+      "scheduler_effect": "只有external_inspection、preflight_inspection任务可分配至S05；分配前检查资源容量：crew=4。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-STATION-S06",
+      "category": "station_capability",
+      "rule_type": "hard",
+      "statement": "S06位于归一化坐标(87,4)，支持通电检查、航电数据加载，并发容量为1。",
+      "scheduler_effect": "只有power_on_check、avionics_data_load任务可分配至S06；分配前检查资源容量：avionics_loader=1、crew=2。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-STATION-S07",
+      "category": "station_capability",
+      "rule_type": "hard",
+      "statement": "S07位于归一化坐标(52,8)，支持燃油加注，并发容量为2。",
+      "scheduler_effect": "只有fueling任务可分配至S07；分配前检查资源容量：fuel_port=4、crew=4。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-STATION-S08",
+      "category": "station_capability",
+      "rule_type": "hard",
+      "statement": "S08位于归一化坐标(59,8)，支持燃油加注、润滑油补加，并发容量为2。",
+      "scheduler_effect": "只有fueling、lubricant_service任务可分配至S08；分配前检查资源容量：fuel_port=2、lubricant_unit=2、crew=4。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-STATION-S09",
+      "category": "station_capability",
+      "rule_type": "hard",
+      "statement": "S09位于归一化坐标(66,8)，支持润滑油补加、液压油补加，并发容量为2。",
+      "scheduler_effect": "只有lubricant_service、hydraulic_service任务可分配至S09；分配前检查资源容量：lubricant_unit=2、hydraulic_unit=2、crew=4。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-STATION-S10",
+      "category": "station_capability",
+      "rule_type": "hard",
+      "statement": "S10位于归一化坐标(73,8)，支持燃油加注、液压油补加，并发容量为2。",
+      "scheduler_effect": "只有fueling、hydraulic_service任务可分配至S10；分配前检查资源容量：fuel_port=4、hydraulic_unit=1、crew=4。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-STATION-S11",
+      "category": "station_capability",
+      "rule_type": "hard",
+      "statement": "S11位于归一化坐标(80,8)，支持燃油加注、润滑油补加、液压油补加，并发容量为2。",
+      "scheduler_effect": "只有fueling、lubricant_service、hydraulic_service任务可分配至S11；分配前检查资源容量：fuel_port=2、lubricant_unit=2、hydraulic_unit=2、crew=4。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-STATION-S12",
+      "category": "station_capability",
+      "rule_type": "hard",
+      "statement": "S12位于归一化坐标(87,8)，支持燃油加注，并发容量为2。",
+      "scheduler_effect": "只有fueling任务可分配至S12；分配前检查资源容量：fuel_port=4、crew=4。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-STATION-S13",
+      "category": "station_capability",
+      "rule_type": "hard",
+      "statement": "S13位于归一化坐标(52,12)，支持供氧，并发容量为2。",
+      "scheduler_effect": "只有oxygen_service任务可分配至S13；分配前检查资源容量：oxygen_port=2、crew=4。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-STATION-S14",
+      "category": "station_capability",
+      "rule_type": "hard",
+      "statement": "S14位于归一化坐标(59,12)，支持供氮，并发容量为2。",
+      "scheduler_effect": "只有nitrogen_service任务可分配至S14；分配前检查资源容量：nitrogen_port=2、crew=4。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-STATION-S15",
+      "category": "station_capability",
+      "rule_type": "hard",
+      "statement": "S15位于归一化坐标(66,12)，支持供氧、供氮，并发容量为2。",
+      "scheduler_effect": "只有oxygen_service、nitrogen_service任务可分配至S15；分配前检查资源容量：oxygen_port=2、nitrogen_port=2、crew=4。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-STATION-S16",
+      "category": "station_capability",
+      "rule_type": "hard",
+      "statement": "S16位于归一化坐标(73,12)，支持供氧、供氮，并发容量为2。",
+      "scheduler_effect": "只有oxygen_service、nitrogen_service任务可分配至S16；分配前检查资源容量：oxygen_port=2、nitrogen_port=2、crew=4。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-STATION-S17",
+      "category": "station_capability",
+      "rule_type": "hard",
+      "statement": "S17位于归一化坐标(80,12)，支持挂弹，并发容量为1。",
+      "scheduler_effect": "只有weapon_loading任务可分配至S17；分配前检查资源容量：ordnance_unit=1、crew=4。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-STATION-S18",
+      "category": "station_capability",
+      "rule_type": "hard",
+      "statement": "S18位于归一化坐标(87,12)，支持挂弹，并发容量为1。",
+      "scheduler_effect": "只有weapon_loading任务可分配至S18；分配前检查资源容量：ordnance_unit=1、crew=4。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-STATION-S19",
+      "category": "station_capability",
+      "rule_type": "hard",
+      "statement": "S19位于归一化坐标(52,16)，支持挂弹，并发容量为1。",
+      "scheduler_effect": "只有weapon_loading任务可分配至S19；分配前检查资源容量：ordnance_unit=1、crew=4。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-STATION-S20",
+      "category": "station_capability",
+      "rule_type": "hard",
+      "statement": "S20位于归一化坐标(59,16)，支持挂弹，并发容量为1。",
+      "scheduler_effect": "只有weapon_loading任务可分配至S20；分配前检查资源容量：ordnance_unit=1、crew=4。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-STATION-S21",
+      "category": "station_capability",
+      "rule_type": "hard",
+      "statement": "S21位于归一化坐标(66,16)，支持挂弹，并发容量为1。",
+      "scheduler_effect": "只有weapon_loading任务可分配至S21；分配前检查资源容量：ordnance_unit=1、crew=4。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-STATION-S22",
+      "category": "station_capability",
+      "rule_type": "hard",
+      "statement": "S22位于归一化坐标(73,16)，支持外部检查、通电检查、航电数据加载、飞行前检查，并发容量为2。",
+      "scheduler_effect": "只有external_inspection、power_on_check、avionics_data_load、preflight_inspection任务可分配至S22；分配前检查资源容量：avionics_loader=1、crew=4。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-STATION-S23",
+      "category": "station_capability",
+      "rule_type": "hard",
+      "statement": "S23位于归一化坐标(80,16)，支持外部检查、通电检查、航电数据加载、飞行前检查，并发容量为2。",
+      "scheduler_effect": "只有external_inspection、power_on_check、avionics_data_load、preflight_inspection任务可分配至S23；分配前检查资源容量：avionics_loader=1、crew=4。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-STATION-S24",
+      "category": "station_capability",
+      "rule_type": "hard",
+      "statement": "S24位于归一化坐标(87,16)，支持外部检查、通电检查、航电数据加载、飞行前检查，并发容量为2。",
+      "scheduler_effect": "只有external_inspection、power_on_check、avionics_data_load、preflight_inspection任务可分配至S24；分配前检查资源容量：avionics_loader=2、crew=4。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E1-S01",
+      "category": "station_failure",
+      "rule_type": "hard",
+      "statement": "当E1作用于S01时，该保障阵位在事件有效期内不可用。",
+      "scheduler_effect": "屏蔽所有指向S01的external_inspection、preflight_inspection动作；保留未受影响阵位；中断任务记录剩余工时。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_OPNAV_3750_6"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E1-S02",
+      "category": "station_failure",
+      "rule_type": "hard",
+      "statement": "当E1作用于S02时，该保障阵位在事件有效期内不可用。",
+      "scheduler_effect": "屏蔽所有指向S02的external_inspection、power_on_check动作；保留未受影响阵位；中断任务记录剩余工时。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_OPNAV_3750_6"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E1-S03",
+      "category": "station_failure",
+      "rule_type": "hard",
+      "statement": "当E1作用于S03时，该保障阵位在事件有效期内不可用。",
+      "scheduler_effect": "屏蔽所有指向S03的power_on_check、avionics_data_load动作；保留未受影响阵位；中断任务记录剩余工时。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_OPNAV_3750_6"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E1-S04",
+      "category": "station_failure",
+      "rule_type": "hard",
+      "statement": "当E1作用于S04时，该保障阵位在事件有效期内不可用。",
+      "scheduler_effect": "屏蔽所有指向S04的external_inspection、power_on_check、avionics_data_load动作；保留未受影响阵位；中断任务记录剩余工时。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_OPNAV_3750_6"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E1-S05",
+      "category": "station_failure",
+      "rule_type": "hard",
+      "statement": "当E1作用于S05时，该保障阵位在事件有效期内不可用。",
+      "scheduler_effect": "屏蔽所有指向S05的external_inspection、preflight_inspection动作；保留未受影响阵位；中断任务记录剩余工时。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_OPNAV_3750_6"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E1-S06",
+      "category": "station_failure",
+      "rule_type": "hard",
+      "statement": "当E1作用于S06时，该保障阵位在事件有效期内不可用。",
+      "scheduler_effect": "屏蔽所有指向S06的power_on_check、avionics_data_load动作；保留未受影响阵位；中断任务记录剩余工时。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_OPNAV_3750_6"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E1-S07",
+      "category": "station_failure",
+      "rule_type": "hard",
+      "statement": "当E1作用于S07时，该保障阵位在事件有效期内不可用。",
+      "scheduler_effect": "屏蔽所有指向S07的fueling动作；保留未受影响阵位；中断任务记录剩余工时。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_OPNAV_3750_6"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E1-S08",
+      "category": "station_failure",
+      "rule_type": "hard",
+      "statement": "当E1作用于S08时，该保障阵位在事件有效期内不可用。",
+      "scheduler_effect": "屏蔽所有指向S08的fueling、lubricant_service动作；保留未受影响阵位；中断任务记录剩余工时。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_OPNAV_3750_6"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E1-S09",
+      "category": "station_failure",
+      "rule_type": "hard",
+      "statement": "当E1作用于S09时，该保障阵位在事件有效期内不可用。",
+      "scheduler_effect": "屏蔽所有指向S09的lubricant_service、hydraulic_service动作；保留未受影响阵位；中断任务记录剩余工时。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_OPNAV_3750_6"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E1-S10",
+      "category": "station_failure",
+      "rule_type": "hard",
+      "statement": "当E1作用于S10时，该保障阵位在事件有效期内不可用。",
+      "scheduler_effect": "屏蔽所有指向S10的fueling、hydraulic_service动作；保留未受影响阵位；中断任务记录剩余工时。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_OPNAV_3750_6"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E1-S11",
+      "category": "station_failure",
+      "rule_type": "hard",
+      "statement": "当E1作用于S11时，该保障阵位在事件有效期内不可用。",
+      "scheduler_effect": "屏蔽所有指向S11的fueling、lubricant_service、hydraulic_service动作；保留未受影响阵位；中断任务记录剩余工时。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_OPNAV_3750_6"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E1-S12",
+      "category": "station_failure",
+      "rule_type": "hard",
+      "statement": "当E1作用于S12时，该保障阵位在事件有效期内不可用。",
+      "scheduler_effect": "屏蔽所有指向S12的fueling动作；保留未受影响阵位；中断任务记录剩余工时。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_OPNAV_3750_6"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E1-S13",
+      "category": "station_failure",
+      "rule_type": "hard",
+      "statement": "当E1作用于S13时，该保障阵位在事件有效期内不可用。",
+      "scheduler_effect": "屏蔽所有指向S13的oxygen_service动作；保留未受影响阵位；中断任务记录剩余工时。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_OPNAV_3750_6"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E1-S14",
+      "category": "station_failure",
+      "rule_type": "hard",
+      "statement": "当E1作用于S14时，该保障阵位在事件有效期内不可用。",
+      "scheduler_effect": "屏蔽所有指向S14的nitrogen_service动作；保留未受影响阵位；中断任务记录剩余工时。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_OPNAV_3750_6"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E1-S15",
+      "category": "station_failure",
+      "rule_type": "hard",
+      "statement": "当E1作用于S15时，该保障阵位在事件有效期内不可用。",
+      "scheduler_effect": "屏蔽所有指向S15的oxygen_service、nitrogen_service动作；保留未受影响阵位；中断任务记录剩余工时。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_OPNAV_3750_6"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E1-S16",
+      "category": "station_failure",
+      "rule_type": "hard",
+      "statement": "当E1作用于S16时，该保障阵位在事件有效期内不可用。",
+      "scheduler_effect": "屏蔽所有指向S16的oxygen_service、nitrogen_service动作；保留未受影响阵位；中断任务记录剩余工时。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_OPNAV_3750_6"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E1-S17",
+      "category": "station_failure",
+      "rule_type": "hard",
+      "statement": "当E1作用于S17时，该保障阵位在事件有效期内不可用。",
+      "scheduler_effect": "屏蔽所有指向S17的weapon_loading动作；保留未受影响阵位；中断任务记录剩余工时。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_OPNAV_3750_6"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E1-S18",
+      "category": "station_failure",
+      "rule_type": "hard",
+      "statement": "当E1作用于S18时，该保障阵位在事件有效期内不可用。",
+      "scheduler_effect": "屏蔽所有指向S18的weapon_loading动作；保留未受影响阵位；中断任务记录剩余工时。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_OPNAV_3750_6"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E1-S19",
+      "category": "station_failure",
+      "rule_type": "hard",
+      "statement": "当E1作用于S19时，该保障阵位在事件有效期内不可用。",
+      "scheduler_effect": "屏蔽所有指向S19的weapon_loading动作；保留未受影响阵位；中断任务记录剩余工时。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_OPNAV_3750_6"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E1-S20",
+      "category": "station_failure",
+      "rule_type": "hard",
+      "statement": "当E1作用于S20时，该保障阵位在事件有效期内不可用。",
+      "scheduler_effect": "屏蔽所有指向S20的weapon_loading动作；保留未受影响阵位；中断任务记录剩余工时。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_OPNAV_3750_6"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E1-S21",
+      "category": "station_failure",
+      "rule_type": "hard",
+      "statement": "当E1作用于S21时，该保障阵位在事件有效期内不可用。",
+      "scheduler_effect": "屏蔽所有指向S21的weapon_loading动作；保留未受影响阵位；中断任务记录剩余工时。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_OPNAV_3750_6"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E1-S22",
+      "category": "station_failure",
+      "rule_type": "hard",
+      "statement": "当E1作用于S22时，该保障阵位在事件有效期内不可用。",
+      "scheduler_effect": "屏蔽所有指向S22的external_inspection、power_on_check、avionics_data_load、preflight_inspection动作；保留未受影响阵位；中断任务记录剩余工时。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_OPNAV_3750_6"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E1-S23",
+      "category": "station_failure",
+      "rule_type": "hard",
+      "statement": "当E1作用于S23时，该保障阵位在事件有效期内不可用。",
+      "scheduler_effect": "屏蔽所有指向S23的external_inspection、power_on_check、avionics_data_load、preflight_inspection动作；保留未受影响阵位；中断任务记录剩余工时。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_OPNAV_3750_6"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E1-S24",
+      "category": "station_failure",
+      "rule_type": "hard",
+      "statement": "当E1作用于S24时，该保障阵位在事件有效期内不可用。",
+      "scheduler_effect": "屏蔽所有指向S24的external_inspection、power_on_check、avionics_data_load、preflight_inspection动作；保留未受影响阵位；中断任务记录剩余工时。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_OPNAV_3750_6"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-TASK-EXTERNAL_INSPECTION-READY",
+      "category": "task_decision_rule",
+      "rule_type": "hard",
+      "statement": "外部检查的就绪条件：前置任务、任务状态和事件屏蔽均满足后才进入候选集合。",
+      "scheduler_effect": "对external_inspection任务执行：条件不满足时施加动作掩码。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-TASK-EXTERNAL_INSPECTION-RESOURCE",
+      "category": "task_decision_rule",
+      "rule_type": "hard",
+      "statement": "外部检查的资源条件：任务启动前必须满足所需资源类型和余量。",
+      "scheduler_effect": "对external_inspection任务执行：资源不足时保留任务但禁止本时刻启动。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-TASK-EXTERNAL_INSPECTION-STATION",
+      "category": "task_decision_rule",
+      "rule_type": "hard",
+      "statement": "外部检查的阵位条件：任务只能分配至支持该作业类型且当前可用的保障阵位。",
+      "scheduler_effect": "对external_inspection任务执行：从候选阵位集合中移除功能不匹配或失效阵位。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-TASK-EXTERNAL_INSPECTION-PRIORITY",
+      "category": "task_decision_rule",
+      "rule_type": "soft",
+      "statement": "外部检查的排序因素：波次裕量较小、关键路径较长或后继阻塞较多时应提高优先级。",
+      "scheduler_effect": "对external_inspection任务执行：该因素只调整软优先级，不覆盖硬约束。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-TASK-EXTERNAL_INSPECTION-INTERRUPT",
+      "category": "task_decision_rule",
+      "rule_type": "hard",
+      "statement": "外部检查的中断处理：受E1、E2或E3影响的执行中任务暂停并保留已完成进度。",
+      "scheduler_effect": "对external_inspection任务执行：事件解除或转移到可用阵位后使用剩余工时继续。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-TASK-EXTERNAL_INSPECTION-VALIDATE",
+      "category": "task_decision_rule",
+      "rule_type": "hard",
+      "statement": "外部检查的输出校验：大模型输出必须引用输入中存在的任务编号。",
+      "scheduler_effect": "对external_inspection任务执行：删除虚构、重复或不可行任务，并补齐遗漏任务。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-TASK-PREFLIGHT_INSPECTION-READY",
+      "category": "task_decision_rule",
+      "rule_type": "hard",
+      "statement": "飞行前检查的就绪条件：前置任务、任务状态和事件屏蔽均满足后才进入候选集合。",
+      "scheduler_effect": "对preflight_inspection任务执行：条件不满足时施加动作掩码。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-TASK-PREFLIGHT_INSPECTION-RESOURCE",
+      "category": "task_decision_rule",
+      "rule_type": "hard",
+      "statement": "飞行前检查的资源条件：任务启动前必须满足所需资源类型和余量。",
+      "scheduler_effect": "对preflight_inspection任务执行：资源不足时保留任务但禁止本时刻启动。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-TASK-PREFLIGHT_INSPECTION-STATION",
+      "category": "task_decision_rule",
+      "rule_type": "hard",
+      "statement": "飞行前检查的阵位条件：任务只能分配至支持该作业类型且当前可用的保障阵位。",
+      "scheduler_effect": "对preflight_inspection任务执行：从候选阵位集合中移除功能不匹配或失效阵位。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-TASK-PREFLIGHT_INSPECTION-PRIORITY",
+      "category": "task_decision_rule",
+      "rule_type": "soft",
+      "statement": "飞行前检查的排序因素：波次裕量较小、关键路径较长或后继阻塞较多时应提高优先级。",
+      "scheduler_effect": "对preflight_inspection任务执行：该因素只调整软优先级，不覆盖硬约束。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-TASK-PREFLIGHT_INSPECTION-INTERRUPT",
+      "category": "task_decision_rule",
+      "rule_type": "hard",
+      "statement": "飞行前检查的中断处理：受E1、E2或E3影响的执行中任务暂停并保留已完成进度。",
+      "scheduler_effect": "对preflight_inspection任务执行：事件解除或转移到可用阵位后使用剩余工时继续。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-TASK-PREFLIGHT_INSPECTION-VALIDATE",
+      "category": "task_decision_rule",
+      "rule_type": "hard",
+      "statement": "飞行前检查的输出校验：大模型输出必须引用输入中存在的任务编号。",
+      "scheduler_effect": "对preflight_inspection任务执行：删除虚构、重复或不可行任务，并补齐遗漏任务。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-TASK-POWER_ON_CHECK-READY",
+      "category": "task_decision_rule",
+      "rule_type": "hard",
+      "statement": "通电检查的就绪条件：前置任务、任务状态和事件屏蔽均满足后才进入候选集合。",
+      "scheduler_effect": "对power_on_check任务执行：条件不满足时施加动作掩码。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-TASK-POWER_ON_CHECK-RESOURCE",
+      "category": "task_decision_rule",
+      "rule_type": "hard",
+      "statement": "通电检查的资源条件：任务启动前必须满足所需资源类型和余量。",
+      "scheduler_effect": "对power_on_check任务执行：资源不足时保留任务但禁止本时刻启动。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-TASK-POWER_ON_CHECK-STATION",
+      "category": "task_decision_rule",
+      "rule_type": "hard",
+      "statement": "通电检查的阵位条件：任务只能分配至支持该作业类型且当前可用的保障阵位。",
+      "scheduler_effect": "对power_on_check任务执行：从候选阵位集合中移除功能不匹配或失效阵位。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-TASK-POWER_ON_CHECK-PRIORITY",
+      "category": "task_decision_rule",
+      "rule_type": "soft",
+      "statement": "通电检查的排序因素：波次裕量较小、关键路径较长或后继阻塞较多时应提高优先级。",
+      "scheduler_effect": "对power_on_check任务执行：该因素只调整软优先级，不覆盖硬约束。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-TASK-POWER_ON_CHECK-INTERRUPT",
+      "category": "task_decision_rule",
+      "rule_type": "hard",
+      "statement": "通电检查的中断处理：受E1、E2或E3影响的执行中任务暂停并保留已完成进度。",
+      "scheduler_effect": "对power_on_check任务执行：事件解除或转移到可用阵位后使用剩余工时继续。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-TASK-POWER_ON_CHECK-VALIDATE",
+      "category": "task_decision_rule",
+      "rule_type": "hard",
+      "statement": "通电检查的输出校验：大模型输出必须引用输入中存在的任务编号。",
+      "scheduler_effect": "对power_on_check任务执行：删除虚构、重复或不可行任务，并补齐遗漏任务。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-TASK-FUELING-READY",
+      "category": "task_decision_rule",
+      "rule_type": "hard",
+      "statement": "燃油加注的就绪条件：前置任务、任务状态和事件屏蔽均满足后才进入候选集合。",
+      "scheduler_effect": "对fueling任务执行：条件不满足时施加动作掩码。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-TASK-FUELING-RESOURCE",
+      "category": "task_decision_rule",
+      "rule_type": "hard",
+      "statement": "燃油加注的资源条件：任务启动前必须满足所需资源类型和余量。",
+      "scheduler_effect": "对fueling任务执行：资源不足时保留任务但禁止本时刻启动。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-TASK-FUELING-STATION",
+      "category": "task_decision_rule",
+      "rule_type": "hard",
+      "statement": "燃油加注的阵位条件：任务只能分配至支持该作业类型且当前可用的保障阵位。",
+      "scheduler_effect": "对fueling任务执行：从候选阵位集合中移除功能不匹配或失效阵位。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-TASK-FUELING-PRIORITY",
+      "category": "task_decision_rule",
+      "rule_type": "soft",
+      "statement": "燃油加注的排序因素：波次裕量较小、关键路径较长或后继阻塞较多时应提高优先级。",
+      "scheduler_effect": "对fueling任务执行：该因素只调整软优先级，不覆盖硬约束。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-TASK-FUELING-INTERRUPT",
+      "category": "task_decision_rule",
+      "rule_type": "hard",
+      "statement": "燃油加注的中断处理：受E1、E2或E3影响的执行中任务暂停并保留已完成进度。",
+      "scheduler_effect": "对fueling任务执行：事件解除或转移到可用阵位后使用剩余工时继续。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-TASK-FUELING-VALIDATE",
+      "category": "task_decision_rule",
+      "rule_type": "hard",
+      "statement": "燃油加注的输出校验：大模型输出必须引用输入中存在的任务编号。",
+      "scheduler_effect": "对fueling任务执行：删除虚构、重复或不可行任务，并补齐遗漏任务。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-TASK-LUBRICANT_SERVICE-READY",
+      "category": "task_decision_rule",
+      "rule_type": "hard",
+      "statement": "润滑油补加的就绪条件：前置任务、任务状态和事件屏蔽均满足后才进入候选集合。",
+      "scheduler_effect": "对lubricant_service任务执行：条件不满足时施加动作掩码。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-TASK-LUBRICANT_SERVICE-RESOURCE",
+      "category": "task_decision_rule",
+      "rule_type": "hard",
+      "statement": "润滑油补加的资源条件：任务启动前必须满足所需资源类型和余量。",
+      "scheduler_effect": "对lubricant_service任务执行：资源不足时保留任务但禁止本时刻启动。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-TASK-LUBRICANT_SERVICE-STATION",
+      "category": "task_decision_rule",
+      "rule_type": "hard",
+      "statement": "润滑油补加的阵位条件：任务只能分配至支持该作业类型且当前可用的保障阵位。",
+      "scheduler_effect": "对lubricant_service任务执行：从候选阵位集合中移除功能不匹配或失效阵位。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-TASK-LUBRICANT_SERVICE-PRIORITY",
+      "category": "task_decision_rule",
+      "rule_type": "soft",
+      "statement": "润滑油补加的排序因素：波次裕量较小、关键路径较长或后继阻塞较多时应提高优先级。",
+      "scheduler_effect": "对lubricant_service任务执行：该因素只调整软优先级，不覆盖硬约束。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-TASK-LUBRICANT_SERVICE-INTERRUPT",
+      "category": "task_decision_rule",
+      "rule_type": "hard",
+      "statement": "润滑油补加的中断处理：受E1、E2或E3影响的执行中任务暂停并保留已完成进度。",
+      "scheduler_effect": "对lubricant_service任务执行：事件解除或转移到可用阵位后使用剩余工时继续。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-TASK-LUBRICANT_SERVICE-VALIDATE",
+      "category": "task_decision_rule",
+      "rule_type": "hard",
+      "statement": "润滑油补加的输出校验：大模型输出必须引用输入中存在的任务编号。",
+      "scheduler_effect": "对lubricant_service任务执行：删除虚构、重复或不可行任务，并补齐遗漏任务。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-TASK-HYDRAULIC_SERVICE-READY",
+      "category": "task_decision_rule",
+      "rule_type": "hard",
+      "statement": "液压油补加的就绪条件：前置任务、任务状态和事件屏蔽均满足后才进入候选集合。",
+      "scheduler_effect": "对hydraulic_service任务执行：条件不满足时施加动作掩码。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-TASK-HYDRAULIC_SERVICE-RESOURCE",
+      "category": "task_decision_rule",
+      "rule_type": "hard",
+      "statement": "液压油补加的资源条件：任务启动前必须满足所需资源类型和余量。",
+      "scheduler_effect": "对hydraulic_service任务执行：资源不足时保留任务但禁止本时刻启动。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-TASK-HYDRAULIC_SERVICE-STATION",
+      "category": "task_decision_rule",
+      "rule_type": "hard",
+      "statement": "液压油补加的阵位条件：任务只能分配至支持该作业类型且当前可用的保障阵位。",
+      "scheduler_effect": "对hydraulic_service任务执行：从候选阵位集合中移除功能不匹配或失效阵位。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-TASK-HYDRAULIC_SERVICE-PRIORITY",
+      "category": "task_decision_rule",
+      "rule_type": "soft",
+      "statement": "液压油补加的排序因素：波次裕量较小、关键路径较长或后继阻塞较多时应提高优先级。",
+      "scheduler_effect": "对hydraulic_service任务执行：该因素只调整软优先级，不覆盖硬约束。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-TASK-HYDRAULIC_SERVICE-INTERRUPT",
+      "category": "task_decision_rule",
+      "rule_type": "hard",
+      "statement": "液压油补加的中断处理：受E1、E2或E3影响的执行中任务暂停并保留已完成进度。",
+      "scheduler_effect": "对hydraulic_service任务执行：事件解除或转移到可用阵位后使用剩余工时继续。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-TASK-HYDRAULIC_SERVICE-VALIDATE",
+      "category": "task_decision_rule",
+      "rule_type": "hard",
+      "statement": "液压油补加的输出校验：大模型输出必须引用输入中存在的任务编号。",
+      "scheduler_effect": "对hydraulic_service任务执行：删除虚构、重复或不可行任务，并补齐遗漏任务。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-TASK-OXYGEN_SERVICE-READY",
+      "category": "task_decision_rule",
+      "rule_type": "hard",
+      "statement": "供氧的就绪条件：前置任务、任务状态和事件屏蔽均满足后才进入候选集合。",
+      "scheduler_effect": "对oxygen_service任务执行：条件不满足时施加动作掩码。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-TASK-OXYGEN_SERVICE-RESOURCE",
+      "category": "task_decision_rule",
+      "rule_type": "hard",
+      "statement": "供氧的资源条件：任务启动前必须满足所需资源类型和余量。",
+      "scheduler_effect": "对oxygen_service任务执行：资源不足时保留任务但禁止本时刻启动。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-TASK-OXYGEN_SERVICE-STATION",
+      "category": "task_decision_rule",
+      "rule_type": "hard",
+      "statement": "供氧的阵位条件：任务只能分配至支持该作业类型且当前可用的保障阵位。",
+      "scheduler_effect": "对oxygen_service任务执行：从候选阵位集合中移除功能不匹配或失效阵位。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-TASK-OXYGEN_SERVICE-PRIORITY",
+      "category": "task_decision_rule",
+      "rule_type": "soft",
+      "statement": "供氧的排序因素：波次裕量较小、关键路径较长或后继阻塞较多时应提高优先级。",
+      "scheduler_effect": "对oxygen_service任务执行：该因素只调整软优先级，不覆盖硬约束。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-TASK-OXYGEN_SERVICE-INTERRUPT",
+      "category": "task_decision_rule",
+      "rule_type": "hard",
+      "statement": "供氧的中断处理：受E1、E2或E3影响的执行中任务暂停并保留已完成进度。",
+      "scheduler_effect": "对oxygen_service任务执行：事件解除或转移到可用阵位后使用剩余工时继续。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-TASK-OXYGEN_SERVICE-VALIDATE",
+      "category": "task_decision_rule",
+      "rule_type": "hard",
+      "statement": "供氧的输出校验：大模型输出必须引用输入中存在的任务编号。",
+      "scheduler_effect": "对oxygen_service任务执行：删除虚构、重复或不可行任务，并补齐遗漏任务。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-TASK-NITROGEN_SERVICE-READY",
+      "category": "task_decision_rule",
+      "rule_type": "hard",
+      "statement": "供氮的就绪条件：前置任务、任务状态和事件屏蔽均满足后才进入候选集合。",
+      "scheduler_effect": "对nitrogen_service任务执行：条件不满足时施加动作掩码。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-TASK-NITROGEN_SERVICE-RESOURCE",
+      "category": "task_decision_rule",
+      "rule_type": "hard",
+      "statement": "供氮的资源条件：任务启动前必须满足所需资源类型和余量。",
+      "scheduler_effect": "对nitrogen_service任务执行：资源不足时保留任务但禁止本时刻启动。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-TASK-NITROGEN_SERVICE-STATION",
+      "category": "task_decision_rule",
+      "rule_type": "hard",
+      "statement": "供氮的阵位条件：任务只能分配至支持该作业类型且当前可用的保障阵位。",
+      "scheduler_effect": "对nitrogen_service任务执行：从候选阵位集合中移除功能不匹配或失效阵位。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-TASK-NITROGEN_SERVICE-PRIORITY",
+      "category": "task_decision_rule",
+      "rule_type": "soft",
+      "statement": "供氮的排序因素：波次裕量较小、关键路径较长或后继阻塞较多时应提高优先级。",
+      "scheduler_effect": "对nitrogen_service任务执行：该因素只调整软优先级，不覆盖硬约束。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-TASK-NITROGEN_SERVICE-INTERRUPT",
+      "category": "task_decision_rule",
+      "rule_type": "hard",
+      "statement": "供氮的中断处理：受E1、E2或E3影响的执行中任务暂停并保留已完成进度。",
+      "scheduler_effect": "对nitrogen_service任务执行：事件解除或转移到可用阵位后使用剩余工时继续。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-TASK-NITROGEN_SERVICE-VALIDATE",
+      "category": "task_decision_rule",
+      "rule_type": "hard",
+      "statement": "供氮的输出校验：大模型输出必须引用输入中存在的任务编号。",
+      "scheduler_effect": "对nitrogen_service任务执行：删除虚构、重复或不可行任务，并补齐遗漏任务。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-TASK-AVIONICS_DATA_LOAD-READY",
+      "category": "task_decision_rule",
+      "rule_type": "hard",
+      "statement": "航电数据加载的就绪条件：前置任务、任务状态和事件屏蔽均满足后才进入候选集合。",
+      "scheduler_effect": "对avionics_data_load任务执行：条件不满足时施加动作掩码。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-TASK-AVIONICS_DATA_LOAD-RESOURCE",
+      "category": "task_decision_rule",
+      "rule_type": "hard",
+      "statement": "航电数据加载的资源条件：任务启动前必须满足所需资源类型和余量。",
+      "scheduler_effect": "对avionics_data_load任务执行：资源不足时保留任务但禁止本时刻启动。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-TASK-AVIONICS_DATA_LOAD-STATION",
+      "category": "task_decision_rule",
+      "rule_type": "hard",
+      "statement": "航电数据加载的阵位条件：任务只能分配至支持该作业类型且当前可用的保障阵位。",
+      "scheduler_effect": "对avionics_data_load任务执行：从候选阵位集合中移除功能不匹配或失效阵位。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-TASK-AVIONICS_DATA_LOAD-PRIORITY",
+      "category": "task_decision_rule",
+      "rule_type": "soft",
+      "statement": "航电数据加载的排序因素：波次裕量较小、关键路径较长或后继阻塞较多时应提高优先级。",
+      "scheduler_effect": "对avionics_data_load任务执行：该因素只调整软优先级，不覆盖硬约束。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-TASK-AVIONICS_DATA_LOAD-INTERRUPT",
+      "category": "task_decision_rule",
+      "rule_type": "hard",
+      "statement": "航电数据加载的中断处理：受E1、E2或E3影响的执行中任务暂停并保留已完成进度。",
+      "scheduler_effect": "对avionics_data_load任务执行：事件解除或转移到可用阵位后使用剩余工时继续。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-TASK-AVIONICS_DATA_LOAD-VALIDATE",
+      "category": "task_decision_rule",
+      "rule_type": "hard",
+      "statement": "航电数据加载的输出校验：大模型输出必须引用输入中存在的任务编号。",
+      "scheduler_effect": "对avionics_data_load任务执行：删除虚构、重复或不可行任务，并补齐遗漏任务。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-TASK-WEAPON_LOADING-READY",
+      "category": "task_decision_rule",
+      "rule_type": "hard",
+      "statement": "挂弹的就绪条件：前置任务、任务状态和事件屏蔽均满足后才进入候选集合。",
+      "scheduler_effect": "对weapon_loading任务执行：条件不满足时施加动作掩码。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-TASK-WEAPON_LOADING-RESOURCE",
+      "category": "task_decision_rule",
+      "rule_type": "hard",
+      "statement": "挂弹的资源条件：任务启动前必须满足所需资源类型和余量。",
+      "scheduler_effect": "对weapon_loading任务执行：资源不足时保留任务但禁止本时刻启动。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-TASK-WEAPON_LOADING-STATION",
+      "category": "task_decision_rule",
+      "rule_type": "hard",
+      "statement": "挂弹的阵位条件：任务只能分配至支持该作业类型且当前可用的保障阵位。",
+      "scheduler_effect": "对weapon_loading任务执行：从候选阵位集合中移除功能不匹配或失效阵位。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-TASK-WEAPON_LOADING-PRIORITY",
+      "category": "task_decision_rule",
+      "rule_type": "soft",
+      "statement": "挂弹的排序因素：波次裕量较小、关键路径较长或后继阻塞较多时应提高优先级。",
+      "scheduler_effect": "对weapon_loading任务执行：该因素只调整软优先级，不覆盖硬约束。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-TASK-WEAPON_LOADING-INTERRUPT",
+      "category": "task_decision_rule",
+      "rule_type": "hard",
+      "statement": "挂弹的中断处理：受E1、E2或E3影响的执行中任务暂停并保留已完成进度。",
+      "scheduler_effect": "对weapon_loading任务执行：事件解除或转移到可用阵位后使用剩余工时继续。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-TASK-WEAPON_LOADING-VALIDATE",
+      "category": "task_decision_rule",
+      "rule_type": "hard",
+      "statement": "挂弹的输出校验：大模型输出必须引用输入中存在的任务编号。",
+      "scheduler_effect": "对weapon_loading任务执行：删除虚构、重复或不可行任务，并补齐遗漏任务。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E2-FUEL-DETECT",
+      "category": "leak_response",
+      "rule_type": "hard",
+      "statement": "E2-油料区(S07、S08、S09、S10)：检测到泄漏或资源异常后，立即标记资源区受影响。",
+      "scheduler_effect": "对fueling及关联阵位执行：设置resource_zone_suspended=true。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_FAA_AC_150_5230_4C"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E2-FUEL-PAUSE",
+      "category": "leak_response",
+      "rule_type": "hard",
+      "statement": "E2-油料区(S07、S08、S09、S10)：事件有效期内暂停区域内相关作业。",
+      "scheduler_effect": "对fueling及关联阵位执行：执行中任务保存remaining_duration。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_FAA_AC_150_5230_4C"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E2-FUEL-MASK",
+      "category": "leak_response",
+      "rule_type": "hard",
+      "statement": "E2-油料区(S07、S08、S09、S10)：受影响阵位不得接收新的相关任务。",
+      "scheduler_effect": "对fueling及关联阵位执行：从候选动作中屏蔽区域阵位。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_FAA_AC_150_5230_4C"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E2-FUEL-KEEP",
+      "category": "leak_response",
+      "rule_type": "hard",
+      "statement": "E2-油料区(S07、S08、S09、S10)：未受影响区域的执行中任务保持原安排。",
+      "scheduler_effect": "对fueling及关联阵位执行：避免无关任务被整体重排。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_FAA_AC_150_5230_4C"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E2-FUEL-RERANK",
+      "category": "leak_response",
+      "rule_type": "hard",
+      "statement": "E2-油料区(S07、S08、S09、S10)：未开始任务应结合替代阵位、资源余量和波次裕量重排。",
+      "scheduler_effect": "对fueling及关联阵位执行：重新调用优先级模型。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_FAA_AC_150_5230_4C"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E2-FUEL-RECOVER",
+      "category": "leak_response",
+      "rule_type": "hard",
+      "statement": "E2-油料区(S07、S08、S09、S10)：泄漏控制、清理和安全复核后才能解除暂停。",
+      "scheduler_effect": "对fueling及关联阵位执行：恢复阵位候选集并触发一次滚动重规划。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_FAA_AC_150_5230_4C"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E2-LUBE-DETECT",
+      "category": "leak_response",
+      "rule_type": "hard",
+      "statement": "E2-润滑油区(S11、S12)：检测到泄漏或资源异常后，立即标记资源区受影响。",
+      "scheduler_effect": "对lubricant_service及关联阵位执行：设置resource_zone_suspended=true。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_FAA_AC_150_5230_4C"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E2-LUBE-PAUSE",
+      "category": "leak_response",
+      "rule_type": "hard",
+      "statement": "E2-润滑油区(S11、S12)：事件有效期内暂停区域内相关作业。",
+      "scheduler_effect": "对lubricant_service及关联阵位执行：执行中任务保存remaining_duration。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_FAA_AC_150_5230_4C"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E2-LUBE-MASK",
+      "category": "leak_response",
+      "rule_type": "hard",
+      "statement": "E2-润滑油区(S11、S12)：受影响阵位不得接收新的相关任务。",
+      "scheduler_effect": "对lubricant_service及关联阵位执行：从候选动作中屏蔽区域阵位。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_FAA_AC_150_5230_4C"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E2-LUBE-KEEP",
+      "category": "leak_response",
+      "rule_type": "hard",
+      "statement": "E2-润滑油区(S11、S12)：未受影响区域的执行中任务保持原安排。",
+      "scheduler_effect": "对lubricant_service及关联阵位执行：避免无关任务被整体重排。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_FAA_AC_150_5230_4C"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E2-LUBE-RERANK",
+      "category": "leak_response",
+      "rule_type": "hard",
+      "statement": "E2-润滑油区(S11、S12)：未开始任务应结合替代阵位、资源余量和波次裕量重排。",
+      "scheduler_effect": "对lubricant_service及关联阵位执行：重新调用优先级模型。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_FAA_AC_150_5230_4C"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E2-LUBE-RECOVER",
+      "category": "leak_response",
+      "rule_type": "hard",
+      "statement": "E2-润滑油区(S11、S12)：泄漏控制、清理和安全复核后才能解除暂停。",
+      "scheduler_effect": "对lubricant_service及关联阵位执行：恢复阵位候选集并触发一次滚动重规划。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_FAA_AC_150_5230_4C"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E2-HYD-DETECT",
+      "category": "leak_response",
+      "rule_type": "hard",
+      "statement": "E2-液压区(S13、S14)：检测到泄漏或资源异常后，立即标记资源区受影响。",
+      "scheduler_effect": "对hydraulic_service及关联阵位执行：设置resource_zone_suspended=true。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_FAA_AC_150_5230_4C"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E2-HYD-PAUSE",
+      "category": "leak_response",
+      "rule_type": "hard",
+      "statement": "E2-液压区(S13、S14)：事件有效期内暂停区域内相关作业。",
+      "scheduler_effect": "对hydraulic_service及关联阵位执行：执行中任务保存remaining_duration。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_FAA_AC_150_5230_4C"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E2-HYD-MASK",
+      "category": "leak_response",
+      "rule_type": "hard",
+      "statement": "E2-液压区(S13、S14)：受影响阵位不得接收新的相关任务。",
+      "scheduler_effect": "对hydraulic_service及关联阵位执行：从候选动作中屏蔽区域阵位。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_FAA_AC_150_5230_4C"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E2-HYD-KEEP",
+      "category": "leak_response",
+      "rule_type": "hard",
+      "statement": "E2-液压区(S13、S14)：未受影响区域的执行中任务保持原安排。",
+      "scheduler_effect": "对hydraulic_service及关联阵位执行：避免无关任务被整体重排。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_FAA_AC_150_5230_4C"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E2-HYD-RERANK",
+      "category": "leak_response",
+      "rule_type": "hard",
+      "statement": "E2-液压区(S13、S14)：未开始任务应结合替代阵位、资源余量和波次裕量重排。",
+      "scheduler_effect": "对hydraulic_service及关联阵位执行：重新调用优先级模型。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_FAA_AC_150_5230_4C"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E2-HYD-RECOVER",
+      "category": "leak_response",
+      "rule_type": "hard",
+      "statement": "E2-液压区(S13、S14)：泄漏控制、清理和安全复核后才能解除暂停。",
+      "scheduler_effect": "对hydraulic_service及关联阵位执行：恢复阵位候选集并触发一次滚动重规划。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_FAA_AC_150_5230_4C"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E2-OXY-DETECT",
+      "category": "leak_response",
+      "rule_type": "hard",
+      "statement": "E2-氧气区(S15、S16)：检测到泄漏或资源异常后，立即标记资源区受影响。",
+      "scheduler_effect": "对oxygen_service及关联阵位执行：设置resource_zone_suspended=true。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_FAA_AC_150_5230_4C"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E2-OXY-PAUSE",
+      "category": "leak_response",
+      "rule_type": "hard",
+      "statement": "E2-氧气区(S15、S16)：事件有效期内暂停区域内相关作业。",
+      "scheduler_effect": "对oxygen_service及关联阵位执行：执行中任务保存remaining_duration。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_FAA_AC_150_5230_4C"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E2-OXY-MASK",
+      "category": "leak_response",
+      "rule_type": "hard",
+      "statement": "E2-氧气区(S15、S16)：受影响阵位不得接收新的相关任务。",
+      "scheduler_effect": "对oxygen_service及关联阵位执行：从候选动作中屏蔽区域阵位。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_FAA_AC_150_5230_4C"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E2-OXY-KEEP",
+      "category": "leak_response",
+      "rule_type": "hard",
+      "statement": "E2-氧气区(S15、S16)：未受影响区域的执行中任务保持原安排。",
+      "scheduler_effect": "对oxygen_service及关联阵位执行：避免无关任务被整体重排。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_FAA_AC_150_5230_4C"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E2-OXY-RERANK",
+      "category": "leak_response",
+      "rule_type": "hard",
+      "statement": "E2-氧气区(S15、S16)：未开始任务应结合替代阵位、资源余量和波次裕量重排。",
+      "scheduler_effect": "对oxygen_service及关联阵位执行：重新调用优先级模型。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_FAA_AC_150_5230_4C"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E2-OXY-RECOVER",
+      "category": "leak_response",
+      "rule_type": "hard",
+      "statement": "E2-氧气区(S15、S16)：泄漏控制、清理和安全复核后才能解除暂停。",
+      "scheduler_effect": "对oxygen_service及关联阵位执行：恢复阵位候选集并触发一次滚动重规划。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_FAA_AC_150_5230_4C"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E2-N2-DETECT",
+      "category": "leak_response",
+      "rule_type": "hard",
+      "statement": "E2-氮气区(S17、S18)：检测到泄漏或资源异常后，立即标记资源区受影响。",
+      "scheduler_effect": "对nitrogen_service及关联阵位执行：设置resource_zone_suspended=true。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_FAA_AC_150_5230_4C"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E2-N2-PAUSE",
+      "category": "leak_response",
+      "rule_type": "hard",
+      "statement": "E2-氮气区(S17、S18)：事件有效期内暂停区域内相关作业。",
+      "scheduler_effect": "对nitrogen_service及关联阵位执行：执行中任务保存remaining_duration。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_FAA_AC_150_5230_4C"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E2-N2-MASK",
+      "category": "leak_response",
+      "rule_type": "hard",
+      "statement": "E2-氮气区(S17、S18)：受影响阵位不得接收新的相关任务。",
+      "scheduler_effect": "对nitrogen_service及关联阵位执行：从候选动作中屏蔽区域阵位。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_FAA_AC_150_5230_4C"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E2-N2-KEEP",
+      "category": "leak_response",
+      "rule_type": "hard",
+      "statement": "E2-氮气区(S17、S18)：未受影响区域的执行中任务保持原安排。",
+      "scheduler_effect": "对nitrogen_service及关联阵位执行：避免无关任务被整体重排。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_FAA_AC_150_5230_4C"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E2-N2-RERANK",
+      "category": "leak_response",
+      "rule_type": "hard",
+      "statement": "E2-氮气区(S17、S18)：未开始任务应结合替代阵位、资源余量和波次裕量重排。",
+      "scheduler_effect": "对nitrogen_service及关联阵位执行：重新调用优先级模型。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_FAA_AC_150_5230_4C"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E2-N2-RECOVER",
+      "category": "leak_response",
+      "rule_type": "hard",
+      "statement": "E2-氮气区(S17、S18)：泄漏控制、清理和安全复核后才能解除暂停。",
+      "scheduler_effect": "对nitrogen_service及关联阵位执行：恢复阵位候选集并触发一次滚动重规划。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_FAA_AC_150_5230_4C"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E3-AFT-BLOCK",
+      "category": "fire_response",
+      "rule_type": "hard",
+      "statement": "E3-舰艉停机区(P01、P02、P03、P04、P05、P06、P07、P08、P09、P10、P11、P12、P13、P14)：火情有效期内封锁区域。",
+      "scheduler_effect": "设置zone_blocked=true并屏蔽区域节点。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_OPNAV_5100_19F",
+        "SRC_OPNAV_8000_16"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E3-AFT-ROUTE",
+      "category": "fire_response",
+      "rule_type": "hard",
+      "statement": "E3-舰艉停机区(P01、P02、P03、P04、P05、P06、P07、P08、P09、P10、P11、P12、P13、P14)：任何转运路径不得穿越封锁区。",
+      "scheduler_effect": "路径规划器删除与火区相交的边。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_OPNAV_5100_19F",
+        "SRC_OPNAV_8000_16"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E3-AFT-PAUSE",
+      "category": "fire_response",
+      "rule_type": "hard",
+      "statement": "E3-舰艉停机区(P01、P02、P03、P04、P05、P06、P07、P08、P09、P10、P11、P12、P13、P14)：区域内执行中作业暂停。",
+      "scheduler_effect": "保留已完成进度并记录剩余工时。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_OPNAV_5100_19F",
+        "SRC_OPNAV_8000_16"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E3-AFT-KEEP",
+      "category": "fire_response",
+      "rule_type": "hard",
+      "statement": "E3-舰艉停机区(P01、P02、P03、P04、P05、P06、P07、P08、P09、P10、P11、P12、P13、P14)：区域外且路径安全的任务可保持原安排。",
+      "scheduler_effect": "避免全局无差别停工。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_OPNAV_5100_19F",
+        "SRC_OPNAV_8000_16"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E3-AFT-RECOVER",
+      "category": "fire_response",
+      "rule_type": "hard",
+      "statement": "E3-舰艉停机区(P01、P02、P03、P04、P05、P06、P07、P08、P09、P10、P11、P12、P13、P14)：灭火和区域安全复核完成后才能解除封锁。",
+      "scheduler_effect": "恢复节点和路径后触发滚动重规划。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_OPNAV_5100_19F",
+        "SRC_OPNAV_8000_16"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E3-MIDP-BLOCK",
+      "category": "fire_response",
+      "rule_type": "hard",
+      "statement": "E3-中部停机区(P15、P16、P17、P18、P19、P20、P21、P22、P23、P24、P25、P26、P27、P28)：火情有效期内封锁区域。",
+      "scheduler_effect": "设置zone_blocked=true并屏蔽区域节点。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_OPNAV_5100_19F",
+        "SRC_OPNAV_8000_16"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E3-MIDP-ROUTE",
+      "category": "fire_response",
+      "rule_type": "hard",
+      "statement": "E3-中部停机区(P15、P16、P17、P18、P19、P20、P21、P22、P23、P24、P25、P26、P27、P28)：任何转运路径不得穿越封锁区。",
+      "scheduler_effect": "路径规划器删除与火区相交的边。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_OPNAV_5100_19F",
+        "SRC_OPNAV_8000_16"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E3-MIDP-PAUSE",
+      "category": "fire_response",
+      "rule_type": "hard",
+      "statement": "E3-中部停机区(P15、P16、P17、P18、P19、P20、P21、P22、P23、P24、P25、P26、P27、P28)：区域内执行中作业暂停。",
+      "scheduler_effect": "保留已完成进度并记录剩余工时。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_OPNAV_5100_19F",
+        "SRC_OPNAV_8000_16"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E3-MIDP-KEEP",
+      "category": "fire_response",
+      "rule_type": "hard",
+      "statement": "E3-中部停机区(P15、P16、P17、P18、P19、P20、P21、P22、P23、P24、P25、P26、P27、P28)：区域外且路径安全的任务可保持原安排。",
+      "scheduler_effect": "避免全局无差别停工。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_OPNAV_5100_19F",
+        "SRC_OPNAV_8000_16"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E3-MIDP-RECOVER",
+      "category": "fire_response",
+      "rule_type": "hard",
+      "statement": "E3-中部停机区(P15、P16、P17、P18、P19、P20、P21、P22、P23、P24、P25、P26、P27、P28)：灭火和区域安全复核完成后才能解除封锁。",
+      "scheduler_effect": "恢复节点和路径后触发滚动重规划。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_OPNAV_5100_19F",
+        "SRC_OPNAV_8000_16"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E3-SUPLOW-BLOCK",
+      "category": "fire_response",
+      "rule_type": "hard",
+      "statement": "E3-低位保障区(S01、S02、S03、S04、S05、S06、S07、S08、S09、S10、S11、S12)：火情有效期内封锁区域。",
+      "scheduler_effect": "设置zone_blocked=true并屏蔽区域节点。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_OPNAV_5100_19F",
+        "SRC_OPNAV_8000_16"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E3-SUPLOW-ROUTE",
+      "category": "fire_response",
+      "rule_type": "hard",
+      "statement": "E3-低位保障区(S01、S02、S03、S04、S05、S06、S07、S08、S09、S10、S11、S12)：任何转运路径不得穿越封锁区。",
+      "scheduler_effect": "路径规划器删除与火区相交的边。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_OPNAV_5100_19F",
+        "SRC_OPNAV_8000_16"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E3-SUPLOW-PAUSE",
+      "category": "fire_response",
+      "rule_type": "hard",
+      "statement": "E3-低位保障区(S01、S02、S03、S04、S05、S06、S07、S08、S09、S10、S11、S12)：区域内执行中作业暂停。",
+      "scheduler_effect": "保留已完成进度并记录剩余工时。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_OPNAV_5100_19F",
+        "SRC_OPNAV_8000_16"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E3-SUPLOW-KEEP",
+      "category": "fire_response",
+      "rule_type": "hard",
+      "statement": "E3-低位保障区(S01、S02、S03、S04、S05、S06、S07、S08、S09、S10、S11、S12)：区域外且路径安全的任务可保持原安排。",
+      "scheduler_effect": "避免全局无差别停工。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_OPNAV_5100_19F",
+        "SRC_OPNAV_8000_16"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E3-SUPLOW-RECOVER",
+      "category": "fire_response",
+      "rule_type": "hard",
+      "statement": "E3-低位保障区(S01、S02、S03、S04、S05、S06、S07、S08、S09、S10、S11、S12)：灭火和区域安全复核完成后才能解除封锁。",
+      "scheduler_effect": "恢复节点和路径后触发滚动重规划。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_OPNAV_5100_19F",
+        "SRC_OPNAV_8000_16"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E3-SUPHIGH-BLOCK",
+      "category": "fire_response",
+      "rule_type": "hard",
+      "statement": "E3-高位保障区(S13、S14、S15、S16、S17、S18、S19、S20、S21、S22、S23、S24)：火情有效期内封锁区域。",
+      "scheduler_effect": "设置zone_blocked=true并屏蔽区域节点。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_OPNAV_5100_19F",
+        "SRC_OPNAV_8000_16"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E3-SUPHIGH-ROUTE",
+      "category": "fire_response",
+      "rule_type": "hard",
+      "statement": "E3-高位保障区(S13、S14、S15、S16、S17、S18、S19、S20、S21、S22、S23、S24)：任何转运路径不得穿越封锁区。",
+      "scheduler_effect": "路径规划器删除与火区相交的边。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_OPNAV_5100_19F",
+        "SRC_OPNAV_8000_16"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E3-SUPHIGH-PAUSE",
+      "category": "fire_response",
+      "rule_type": "hard",
+      "statement": "E3-高位保障区(S13、S14、S15、S16、S17、S18、S19、S20、S21、S22、S23、S24)：区域内执行中作业暂停。",
+      "scheduler_effect": "保留已完成进度并记录剩余工时。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_OPNAV_5100_19F",
+        "SRC_OPNAV_8000_16"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E3-SUPHIGH-KEEP",
+      "category": "fire_response",
+      "rule_type": "hard",
+      "statement": "E3-高位保障区(S13、S14、S15、S16、S17、S18、S19、S20、S21、S22、S23、S24)：区域外且路径安全的任务可保持原安排。",
+      "scheduler_effect": "避免全局无差别停工。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_OPNAV_5100_19F",
+        "SRC_OPNAV_8000_16"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E3-SUPHIGH-RECOVER",
+      "category": "fire_response",
+      "rule_type": "hard",
+      "statement": "E3-高位保障区(S13、S14、S15、S16、S17、S18、S19、S20、S21、S22、S23、S24)：灭火和区域安全复核完成后才能解除封锁。",
+      "scheduler_effect": "恢复节点和路径后触发滚动重规划。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_OPNAV_5100_19F",
+        "SRC_OPNAV_8000_16"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E3-FLIGHT-BLOCK",
+      "category": "fire_response",
+      "rule_type": "hard",
+      "statement": "E3-起降区(T01、T02、L01、L02)：火情有效期内封锁区域。",
+      "scheduler_effect": "设置zone_blocked=true并屏蔽区域节点。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_OPNAV_5100_19F",
+        "SRC_OPNAV_8000_16"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E3-FLIGHT-ROUTE",
+      "category": "fire_response",
+      "rule_type": "hard",
+      "statement": "E3-起降区(T01、T02、L01、L02)：任何转运路径不得穿越封锁区。",
+      "scheduler_effect": "路径规划器删除与火区相交的边。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_OPNAV_5100_19F",
+        "SRC_OPNAV_8000_16"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E3-FLIGHT-PAUSE",
+      "category": "fire_response",
+      "rule_type": "hard",
+      "statement": "E3-起降区(T01、T02、L01、L02)：区域内执行中作业暂停。",
+      "scheduler_effect": "保留已完成进度并记录剩余工时。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_OPNAV_5100_19F",
+        "SRC_OPNAV_8000_16"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E3-FLIGHT-KEEP",
+      "category": "fire_response",
+      "rule_type": "hard",
+      "statement": "E3-起降区(T01、T02、L01、L02)：区域外且路径安全的任务可保持原安排。",
+      "scheduler_effect": "避免全局无差别停工。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_OPNAV_5100_19F",
+        "SRC_OPNAV_8000_16"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-E3-FLIGHT-RECOVER",
+      "category": "fire_response",
+      "rule_type": "hard",
+      "statement": "E3-起降区(T01、T02、L01、L02)：灭火和区域安全复核完成后才能解除封锁。",
+      "scheduler_effect": "恢复节点和路径后触发滚动重规划。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER",
+        "SRC_OPNAV_5100_19F",
+        "SRC_OPNAV_8000_16"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-DECISION-SLACK",
+      "category": "priority_and_validation",
+      "rule_type": "soft",
+      "statement": "波次剩余裕量越小，软优先级越高。",
+      "scheduler_effect": "优先级模型使用归一化time_slack特征。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-DECISION-CRITICAL",
+      "category": "priority_and_validation",
+      "rule_type": "soft",
+      "statement": "剩余关键路径越长，软优先级越高。",
+      "scheduler_effect": "使用critical_path_remaining特征。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-DECISION-BLOCKING",
+      "category": "priority_and_validation",
+      "rule_type": "soft",
+      "statement": "阻塞后继任务越多，软优先级越高。",
+      "scheduler_effect": "使用blocking_successors特征。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-DECISION-SCARCITY",
+      "category": "priority_and_validation",
+      "rule_type": "soft",
+      "statement": "资源越稀缺，需结合释放资源收益判断优先级。",
+      "scheduler_effect": "不得仅按资源稀缺度单独排序。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-DECISION-CANDIDATE",
+      "category": "priority_and_validation",
+      "rule_type": "soft",
+      "statement": "可用候选阵位越少，任务越容易形成瓶颈。",
+      "scheduler_effect": "将candidate_station_count作为排序特征。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-DECISION-INTERRUPTED",
+      "category": "priority_and_validation",
+      "rule_type": "soft",
+      "statement": "被中断且剩余工时较短的任务可获得恢复优先级。",
+      "scheduler_effect": "仅在目标阵位和资源恢复后生效。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-DECISION-NO_NEW_TASK",
+      "category": "priority_and_validation",
+      "rule_type": "hard",
+      "statement": "模型不得输出输入集合之外的任务。",
+      "scheduler_effect": "虚构任务直接删除。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-DECISION-NO_DUPLICATE",
+      "category": "priority_and_validation",
+      "rule_type": "hard",
+      "statement": "每个候选任务必须且只能出现一次。",
+      "scheduler_effect": "重复项保留最高分记录。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-DECISION-SCORE_RANGE",
+      "category": "priority_and_validation",
+      "rule_type": "hard",
+      "statement": "priority_score必须位于0到1。",
+      "scheduler_effect": "越界分数裁剪并记录校验错误。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-DECISION-RANK_ORDER",
+      "category": "priority_and_validation",
+      "rule_type": "hard",
+      "statement": "ranking必须按priority_score降序。",
+      "scheduler_effect": "校验器重新排序并重编号rank。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-DECISION-HARD_FIRST",
+      "category": "priority_and_validation",
+      "rule_type": "hard",
+      "statement": "硬约束优先于语言模型优先级。",
+      "scheduler_effect": "先生成可行域，再调用模型排序。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    },
+    {
+      "knowledge_id": "KB-DECISION-RETRIEVAL",
+      "category": "priority_and_validation",
+      "rule_type": "hard",
+      "statement": "模型只接收与当前状态相关的知识和案例。",
+      "scheduler_effect": "按事件、任务、资源和阵位检索Top-K上下文。",
+      "source_ids": [
+        "SRC_PROJECT_PAPER"
+      ],
+      "confidence": "project_defined",
+      "record_origin": "simulation_derived"
+    }
+  ],
+  "generation_summary": {
+    "original_count": 25,
+    "final_count": 200,
+    "source_grounded_or_project_defined_base": 25,
+    "simulation_derived_count": 175,
+    "warning": "simulation_derived记录用于RAG和仿真实验，不应表述为公开规章原文。"
+  }
+}

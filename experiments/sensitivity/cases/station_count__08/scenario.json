@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0.0",
+  "name": "station_count__08",
+  "description": "OFAT sensitivity experiment generated from fixed defaults.",
+  "wave_data": "experiments/sensitivity/cases/station_count__08/boci.data",
+  "parameters": {
+    "wave_count": 8,
+    "tasks_per_aircraft": 6,
+    "aircraft_count": 20,
+    "station_count": 8
+  },
+  "sorties_per_wave": 5,
+  "task_type_order": [
+    "r1",
+    "r2",
+    "r4",
+    "r6",
+    "r3",
+    "r5"
+  ],
+  "enabled_stations": [
+    "S01",
+    "S03",
+    "S07",
+    "S09",
+    "S11",
+    "S15",
+    "S17",
+    "S22"
+  ],
+  "disabled_stations": [
+    "S02",
+    "S04",
+    "S05",
+    "S06",
+    "S08",
+    "S10",
+    "S12",
+    "S13",
+    "S14",
+    "S16",
+    "S18",
+    "S19",
+    "S20",
+    "S21",
+    "S23",
+    "S24"
+  ],
+  "station_capacity_overrides": {
+    "S01": {
+      "max_concurrent_aircraft": 1
+    },
+    "S03": {
+      "max_concurrent_aircraft": 1
+    },
+    "S07": {
+      "max_concurrent_aircraft": 1
+    },
+    "S09": {
+      "max_concurrent_aircraft": 1
+    },
+    "S11": {
+      "max_concurrent_aircraft": 1
+    },
+    "S15": {
+      "max_concurrent_aircraft": 1
+    },
+    "S17": {
+      "max_concurrent_aircraft": 1
+    },
+    "S22": {
+      "max_concurrent_aircraft": 1
+    }
+  },
+  "incidents": [],
+  "objective": "lexicographic_relative_makespan_then_total_waiting"
+}

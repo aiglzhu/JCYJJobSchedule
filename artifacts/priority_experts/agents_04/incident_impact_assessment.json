@@ -1,0 +1,677 @@
+[
+  {
+    "incident_id": "E1-ALIGN-001",
+    "event_type": "E1",
+    "interval_s": [
+      1200,
+      2400
+    ],
+    "affected_stations": [
+      "S07"
+    ],
+    "affected_resources": [
+      "crew",
+      "fuel_port"
+    ],
+    "affected_task_types": [
+      "r4"
+    ],
+    "affected_batches": [
+      {
+        "batch_id": 1,
+        "task_types": [
+          "r4"
+        ]
+      },
+      {
+        "batch_id": 2,
+        "task_types": [
+          "r4"
+        ]
+      },
+      {
+        "batch_id": 3,
+        "task_types": [
+          "r4"
+        ]
+      },
+      {
+        "batch_id": 4,
+        "task_types": [
+          "r4"
+        ]
+      },
+      {
+        "batch_id": 5,
+        "task_types": [
+          "r4"
+        ]
+      },
+      {
+        "batch_id": 6,
+        "task_types": [
+          "r4"
+        ]
+      },
+      {
+        "batch_id": 7,
+        "task_types": [
+          "r4"
+        ]
+      },
+      {
+        "batch_id": 8,
+        "task_types": [
+          "r4"
+        ]
+      },
+      {
+        "batch_id": 9,
+        "task_types": [
+          "r4"
+        ]
+      },
+      {
+        "batch_id": 10,
+        "task_types": [
+          "r4"
+        ]
+      },
+      {
+        "batch_id": 11,
+        "task_types": [
+          "r4"
+        ]
+      },
+      {
+        "batch_id": 12,
+        "task_types": [
+          "r4"
+        ]
+      },
+      {
+        "batch_id": 13,
+        "task_types": [
+          "r4"
+        ]
+      },
+      {
+        "batch_id": 14,
+        "task_types": [
+          "r4"
+        ]
+      },
+      {
+        "batch_id": 15,
+        "task_types": [
+          "r4"
+        ]
+      }
+    ],
+    "severity": 1.0,
+    "graph_updates": {
+      "station_available": false,
+      "remove_task_station_candidate_edges": true,
+      "preserve_coordinates_and_dependencies": true,
+      "restore_at_s": 2400
+    }
+  },
+  {
+    "incident_id": "E2-ALIGN-001",
+    "event_type": "E2",
+    "interval_s": [
+      3600,
+      4800
+    ],
+    "affected_stations": [
+      "S08",
+      "S09",
+      "S10",
+      "S11",
+      "S12"
+    ],
+    "affected_resources": [
+      "crew",
+      "fuel_port",
+      "hydraulic_unit",
+      "lubricant_unit"
+    ],
+    "affected_task_types": [
+      "r4",
+      "r5",
+      "r6"
+    ],
+    "affected_batches": [
+      {
+        "batch_id": 1,
+        "task_types": [
+          "r4",
+          "r6"
+        ]
+      },
+      {
+        "batch_id": 2,
+        "task_types": [
+          "r4",
+          "r6"
+        ]
+      },
+      {
+        "batch_id": 3,
+        "task_types": [
+          "r4",
+          "r6"
+        ]
+      },
+      {
+        "batch_id": 4,
+        "task_types": [
+          "r4",
+          "r6"
+        ]
+      },
+      {
+        "batch_id": 5,
+        "task_types": [
+          "r4",
+          "r6"
+        ]
+      },
+      {
+        "batch_id": 6,
+        "task_types": [
+          "r4",
+          "r6"
+        ]
+      },
+      {
+        "batch_id": 7,
+        "task_types": [
+          "r4",
+          "r6"
+        ]
+      },
+      {
+        "batch_id": 8,
+        "task_types": [
+          "r4",
+          "r6"
+        ]
+      },
+      {
+        "batch_id": 9,
+        "task_types": [
+          "r4",
+          "r6"
+        ]
+      },
+      {
+        "batch_id": 10,
+        "task_types": [
+          "r4",
+          "r6"
+        ]
+      },
+      {
+        "batch_id": 11,
+        "task_types": [
+          "r4",
+          "r6"
+        ]
+      },
+      {
+        "batch_id": 12,
+        "task_types": [
+          "r4",
+          "r6"
+        ]
+      },
+      {
+        "batch_id": 13,
+        "task_types": [
+          "r4",
+          "r6"
+        ]
+      },
+      {
+        "batch_id": 14,
+        "task_types": [
+          "r4",
+          "r6"
+        ]
+      },
+      {
+        "batch_id": 15,
+        "task_types": [
+          "r4",
+          "r6"
+        ]
+      },
+      {
+        "batch_id": 16,
+        "task_types": [
+          "r4",
+          "r6"
+        ]
+      },
+      {
+        "batch_id": 17,
+        "task_types": [
+          "r4",
+          "r6"
+        ]
+      },
+      {
+        "batch_id": 18,
+        "task_types": [
+          "r4",
+          "r6"
+        ]
+      },
+      {
+        "batch_id": 19,
+        "task_types": [
+          "r4",
+          "r6"
+        ]
+      },
+      {
+        "batch_id": 20,
+        "task_types": [
+          "r4",
+          "r6"
+        ]
+      },
+      {
+        "batch_id": 21,
+        "task_types": [
+          "r4",
+          "r6"
+        ]
+      },
+      {
+        "batch_id": 22,
+        "task_types": [
+          "r4",
+          "r6"
+        ]
+      },
+      {
+        "batch_id": 23,
+        "task_types": [
+          "r4",
+          "r6"
+        ]
+      },
+      {
+        "batch_id": 24,
+        "task_types": [
+          "r4",
+          "r6"
+        ]
+      },
+      {
+        "batch_id": 25,
+        "task_types": [
+          "r4",
+          "r6"
+        ]
+      },
+      {
+        "batch_id": 26,
+        "task_types": [
+          "r4",
+          "r6"
+        ]
+      },
+      {
+        "batch_id": 27,
+        "task_types": [
+          "r4",
+          "r6"
+        ]
+      },
+      {
+        "batch_id": 28,
+        "task_types": [
+          "r4",
+          "r6"
+        ]
+      },
+      {
+        "batch_id": 29,
+        "task_types": [
+          "r4",
+          "r6"
+        ]
+      },
+      {
+        "batch_id": 30,
+        "task_types": [
+          "r4",
+          "r6"
+        ]
+      }
+    ],
+    "severity": 2.0,
+    "graph_updates": {
+      "station_available": false,
+      "remove_task_station_candidate_edges": true,
+      "preserve_coordinates_and_dependencies": true,
+      "restore_at_s": 4800
+    }
+  },
+  {
+    "incident_id": "E3-ALIGN-001",
+    "event_type": "E3",
+    "interval_s": [
+      6300,
+      7500
+    ],
+    "affected_stations": [
+      "S02",
+      "S03",
+      "S04",
+      "S05",
+      "S06"
+    ],
+    "affected_resources": [
+      "avionics_loader",
+      "crew"
+    ],
+    "affected_task_types": [
+      "r1",
+      "r2",
+      "r3"
+    ],
+    "affected_batches": [
+      {
+        "batch_id": 1,
+        "task_types": [
+          "r1",
+          "r2"
+        ]
+      },
+      {
+        "batch_id": 2,
+        "task_types": [
+          "r1",
+          "r2"
+        ]
+      },
+      {
+        "batch_id": 3,
+        "task_types": [
+          "r1",
+          "r2"
+        ]
+      },
+      {
+        "batch_id": 4,
+        "task_types": [
+          "r1",
+          "r2"
+        ]
+      },
+      {
+        "batch_id": 5,
+        "task_types": [
+          "r1",
+          "r2"
+        ]
+      },
+      {
+        "batch_id": 6,
+        "task_types": [
+          "r1",
+          "r2"
+        ]
+      },
+      {
+        "batch_id": 7,
+        "task_types": [
+          "r1",
+          "r2"
+        ]
+      },
+      {
+        "batch_id": 8,
+        "task_types": [
+          "r1",
+          "r2"
+        ]
+      },
+      {
+        "batch_id": 9,
+        "task_types": [
+          "r1",
+          "r2"
+        ]
+      },
+      {
+        "batch_id": 10,
+        "task_types": [
+          "r1",
+          "r2"
+        ]
+      },
+      {
+        "batch_id": 11,
+        "task_types": [
+          "r1",
+          "r2"
+        ]
+      },
+      {
+        "batch_id": 12,
+        "task_types": [
+          "r1",
+          "r2"
+        ]
+      },
+      {
+        "batch_id": 13,
+        "task_types": [
+          "r1",
+          "r2"
+        ]
+      },
+      {
+        "batch_id": 14,
+        "task_types": [
+          "r1",
+          "r2"
+        ]
+      },
+      {
+        "batch_id": 15,
+        "task_types": [
+          "r1",
+          "r2"
+        ]
+      },
+      {
+        "batch_id": 16,
+        "task_types": [
+          "r1",
+          "r2"
+        ]
+      },
+      {
+        "batch_id": 17,
+        "task_types": [
+          "r1",
+          "r2"
+        ]
+      },
+      {
+        "batch_id": 18,
+        "task_types": [
+          "r1",
+          "r2"
+        ]
+      },
+      {
+        "batch_id": 19,
+        "task_types": [
+          "r1",
+          "r2"
+        ]
+      },
+      {
+        "batch_id": 20,
+        "task_types": [
+          "r1",
+          "r2"
+        ]
+      },
+      {
+        "batch_id": 21,
+        "task_types": [
+          "r1",
+          "r2"
+        ]
+      },
+      {
+        "batch_id": 22,
+        "task_types": [
+          "r1",
+          "r2"
+        ]
+      },
+      {
+        "batch_id": 23,
+        "task_types": [
+          "r1",
+          "r2"
+        ]
+      },
+      {
+        "batch_id": 24,
+        "task_types": [
+          "r1",
+          "r2"
+        ]
+      },
+      {
+        "batch_id": 25,
+        "task_types": [
+          "r1",
+          "r2"
+        ]
+      },
+      {
+        "batch_id": 26,
+        "task_types": [
+          "r1",
+          "r2"
+        ]
+      },
+      {
+        "batch_id": 27,
+        "task_types": [
+          "r1",
+          "r2"
+        ]
+      },
+      {
+        "batch_id": 28,
+        "task_types": [
+          "r1",
+          "r2"
+        ]
+      },
+      {
+        "batch_id": 29,
+        "task_types": [
+          "r1",
+          "r2"
+        ]
+      },
+      {
+        "batch_id": 30,
+        "task_types": [
+          "r1",
+          "r2"
+        ]
+      },
+      {
+        "batch_id": 31,
+        "task_types": [
+          "r1",
+          "r2"
+        ]
+      },
+      {
+        "batch_id": 32,
+        "task_types": [
+          "r1",
+          "r2"
+        ]
+      },
+      {
+        "batch_id": 33,
+        "task_types": [
+          "r1",
+          "r2"
+        ]
+      },
+      {
+        "batch_id": 34,
+        "task_types": [
+          "r1",
+          "r2"
+        ]
+      },
+      {
+        "batch_id": 35,
+        "task_types": [
+          "r1",
+          "r2"
+        ]
+      },
+      {
+        "batch_id": 36,
+        "task_types": [
+          "r1",
+          "r2"
+        ]
+      },
+      {
+        "batch_id": 37,
+        "task_types": [
+          "r1",
+          "r2"
+        ]
+      },
+      {
+        "batch_id": 38,
+        "task_types": [
+          "r1",
+          "r2"
+        ]
+      },
+      {
+        "batch_id": 39,
+        "task_types": [
+          "r1",
+          "r2"
+        ]
+      },
+      {
+        "batch_id": 40,
+        "task_types": [
+          "r1",
+          "r2"
+        ]
+      }
+    ],
+    "severity": 3.0,
+    "graph_updates": {
+      "station_available": false,
+      "remove_task_station_candidate_edges": true,
+      "preserve_coordinates_and_dependencies": true,
+      "restore_at_s": 7500
+    }
+  }
+]

@@ -1,0 +1,141 @@
+{
+  "schema_version": "1.0.0",
+  "config_name": "舰载机航空保障作业依赖规则",
+  "description": "记录10类保障作业及Case1有向无环依赖关系，用于任务生成、优先级排序和资源调度。",
+  "time_unit": "s",
+  "default_dependency_case_id": "case_1",
+  "selected_task_set_policy": "predecessor_closed",
+  "selected_task_set_policy_zh": "舰载机任务集合若包含某项作业，则必须同时包含默认依赖案例中该作业的全部祖先作业。",
+  "dependency_semantics": {
+    "graph_type": "directed_acyclic_graph",
+    "edge_meaning": "A->B表示作业A完成后，作业B才可能开始",
+    "start_rule": "all_predecessors_completed",
+    "start_rule_zh": "一个作业的全部直接前驱均完成后，该作业才进入可调度集合",
+    "same_level_policy": "parallel_allowed",
+    "same_level_policy_zh": "同一拓扑层级的作业不存在先后约束，在资源和安全约束允许时可并行执行",
+    "completion_rule": "任务仅在r10挂弹完成后视为整套保障作业完成"
+  },
+  "task_catalog": [
+    {
+      "task_id": "r1",
+      "index": 1,
+      "name_zh": "外部检查",
+      "code": "external_inspection"
+    },
+    {
+      "task_id": "r2",
+      "index": 2,
+      "name_zh": "飞行前检查",
+      "code": "preflight_inspection"
+    },
+    {
+      "task_id": "r3",
+      "index": 3,
+      "name_zh": "通电检查",
+      "code": "power_on_check"
+    },
+    {
+      "task_id": "r4",
+      "index": 4,
+      "name_zh": "燃油加注",
+      "code": "fueling"
+    },
+    {
+      "task_id": "r5",
+      "index": 5,
+      "name_zh": "润滑油补加",
+      "code": "lubricant_service"
+    },
+    {
+      "task_id": "r6",
+      "index": 6,
+      "name_zh": "液压油补加",
+      "code": "hydraulic_service"
+    },
+    {
+      "task_id": "r7",
+      "index": 7,
+      "name_zh": "供氧",
+      "code": "oxygen_service"
+    },
+    {
+      "task_id": "r8",
+      "index": 8,
+      "name_zh": "供氮",
+      "code": "nitrogen_service"
+    },
+    {
+      "task_id": "r9",
+      "index": 9,
+      "name_zh": "航电数据加载",
+      "code": "avionics_data_load"
+    },
+    {
+      "task_id": "r10",
+      "index": 10,
+      "name_zh": "挂弹",
+      "code": "weapon_loading"
+    }
+  ],
+  "dependency_cases": [
+    {
+      "case_id": "case_1",
+      "name_zh": "案例1保障作业依赖关系",
+      "entry_tasks": [
+        "r1"
+      ],
+      "terminal_tasks": [
+        "r10"
+      ],
+      "edges": [
+        ["r1", "r2"],
+        ["r1", "r4"],
+        ["r2", "r3"],
+        ["r3", "r9"],
+        ["r4", "r5"],
+        ["r4", "r6"],
+        ["r4", "r8"],
+        ["r5", "r7"],
+        ["r6", "r7"],
+        ["r7", "r9"],
+        ["r8", "r9"],
+        ["r9", "r10"]
+      ],
+      "predecessors": {
+        "r1": [],
+        "r2": ["r1"],
+        "r3": ["r2"],
+        "r4": ["r1"],
+        "r5": ["r4"],
+        "r6": ["r4"],
+        "r7": ["r5", "r6"],
+        "r8": ["r4"],
+        "r9": ["r3", "r7", "r8"],
+        "r10": ["r9"]
+      },
+      "successors": {
+        "r1": ["r2", "r4"],
+        "r2": ["r3"],
+        "r3": ["r9"],
+        "r4": ["r5", "r6", "r8"],
+        "r5": ["r7"],
+        "r6": ["r7"],
+        "r7": ["r9"],
+        "r8": ["r9"],
+        "r9": ["r10"],
+        "r10": []
+      },
+      "topological_levels": [
+        ["r1"],
+        ["r2", "r4"],
+        ["r3", "r5", "r6", "r8"],
+        ["r7"],
+        ["r9"],
+        ["r10"]
+      ],
+      "valid_topological_order_example": [
+        "r1", "r2", "r4", "r3", "r5", "r6", "r8", "r7", "r9", "r10"
+      ]
+    }
+  ]
+}

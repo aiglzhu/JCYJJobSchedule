@@ -1,0 +1,213 @@
+{
+  "schema_version": "1.0.0",
+  "config_name": "24个航空保障阵位能力与资源约束",
+  "description": "记录保障阵位支持的作业、共享资源容量和最大同时容纳舰载机数。",
+  "station_count": 24,
+  "references": {
+    "task_definition": "configs/aviation_support_task_dependencies.json",
+    "deck_geometry": "data/deck_layout.json",
+    "capability_source_of_truth": "本文件是S01-S24保障能力和资源约束的权威配置；deck_layout.json保存同步副本和阵位坐标。"
+  },
+  "constraint_semantics": {
+    "task_support_rule": "舰载机作业只能分配到supported_task_ids包含该作业的阵位。",
+    "spatial_capacity_rule": "任一时刻阵位内舰载机数量不得超过max_concurrent_aircraft。",
+    "resource_capacity_rule": "任一时刻，同一阵位全部活动作业对每类资源的需求总和不得超过resource_capacity中的对应容量。",
+    "resource_sharing_scope": "资源仅在所属阵位内部共享，不允许跨阵位借用。",
+    "feasibility_formula": "assigned_task in supported_task_ids AND active_aircraft_count <= max_concurrent_aircraft AND sum(active_task_resource_demand[resource]) <= resource_capacity[resource]",
+    "integer_rule": "舰载机数和资源数量均为非负整数。"
+  },
+  "resource_catalog": {
+    "crew": "保障人员",
+    "avionics_loader": "航电加载设备",
+    "fuel_port": "燃油接口",
+    "lubricant_unit": "润滑油设备",
+    "hydraulic_unit": "液压油设备",
+    "oxygen_port": "供氧接口",
+    "nitrogen_port": "供氮接口",
+    "ordnance_unit": "军械设备"
+  },
+  "task_resource_demand_per_aircraft": {
+    "r1": {"crew": 2},
+    "r2": {"crew": 2},
+    "r3": {"crew": 2},
+    "r4": {"fuel_port": 2, "crew": 2},
+    "r5": {"lubricant_unit": 1, "crew": 2},
+    "r6": {"hydraulic_unit": 1, "crew": 2},
+    "r7": {"oxygen_port": 1, "crew": 2},
+    "r8": {"nitrogen_port": 1, "crew": 2},
+    "r9": {"avionics_loader": 1, "crew": 2},
+    "r10": {"ordnance_unit": 1, "crew": 4}
+  },
+  "resource_demand_note": "单机资源需求与data/aviation_support_task.data保持一致，用于计算资源累计约束。",
+  "stations": [
+    {
+      "station_id": "v1",
+      "deck_node_id": "S01",
+      "supported_task_ids": ["r1", "r2"],
+      "resource_capacity": {"crew": 4},
+      "max_concurrent_aircraft": 2
+    },
+    {
+      "station_id": "v2",
+      "deck_node_id": "S02",
+      "supported_task_ids": ["r1", "r3"],
+      "resource_capacity": {"crew": 2},
+      "max_concurrent_aircraft": 1
+    },
+    {
+      "station_id": "v3",
+      "deck_node_id": "S03",
+      "supported_task_ids": ["r3", "r9"],
+      "resource_capacity": {"avionics_loader": 1, "crew": 2},
+      "max_concurrent_aircraft": 1
+    },
+    {
+      "station_id": "v4",
+      "deck_node_id": "S04",
+      "supported_task_ids": ["r1", "r3", "r9"],
+      "resource_capacity": {"avionics_loader": 1, "crew": 2},
+      "max_concurrent_aircraft": 1
+    },
+    {
+      "station_id": "v5",
+      "deck_node_id": "S05",
+      "supported_task_ids": ["r1", "r2"],
+      "resource_capacity": {"crew": 4},
+      "max_concurrent_aircraft": 2
+    },
+    {
+      "station_id": "v6",
+      "deck_node_id": "S06",
+      "supported_task_ids": ["r3", "r9"],
+      "resource_capacity": {"avionics_loader": 1, "crew": 2},
+      "max_concurrent_aircraft": 1
+    },
+    {
+      "station_id": "v7",
+      "deck_node_id": "S07",
+      "supported_task_ids": ["r4"],
+      "resource_capacity": {"fuel_port": 4, "crew": 4},
+      "max_concurrent_aircraft": 2
+    },
+    {
+      "station_id": "v8",
+      "deck_node_id": "S08",
+      "supported_task_ids": ["r4", "r5"],
+      "resource_capacity": {"fuel_port": 2, "lubricant_unit": 2, "crew": 4},
+      "max_concurrent_aircraft": 2
+    },
+    {
+      "station_id": "v9",
+      "deck_node_id": "S09",
+      "supported_task_ids": ["r5", "r6"],
+      "resource_capacity": {"lubricant_unit": 2, "hydraulic_unit": 2, "crew": 4},
+      "max_concurrent_aircraft": 2
+    },
+    {
+      "station_id": "v10",
+      "deck_node_id": "S10",
+      "supported_task_ids": ["r4", "r6"],
+      "resource_capacity": {"fuel_port": 4, "hydraulic_unit": 1, "crew": 4},
+      "max_concurrent_aircraft": 2
+    },
+    {
+      "station_id": "v11",
+      "deck_node_id": "S11",
+      "supported_task_ids": ["r4", "r5", "r6"],
+      "resource_capacity": {"fuel_port": 2, "lubricant_unit": 2, "hydraulic_unit": 2, "crew": 4},
+      "max_concurrent_aircraft": 2
+    },
+    {
+      "station_id": "v12",
+      "deck_node_id": "S12",
+      "supported_task_ids": ["r4"],
+      "resource_capacity": {"fuel_port": 4, "crew": 4},
+      "max_concurrent_aircraft": 2
+    },
+    {
+      "station_id": "v13",
+      "deck_node_id": "S13",
+      "supported_task_ids": ["r7"],
+      "resource_capacity": {"oxygen_port": 2, "crew": 4},
+      "max_concurrent_aircraft": 2
+    },
+    {
+      "station_id": "v14",
+      "deck_node_id": "S14",
+      "supported_task_ids": ["r8"],
+      "resource_capacity": {"nitrogen_port": 2, "crew": 4},
+      "max_concurrent_aircraft": 2
+    },
+    {
+      "station_id": "v15",
+      "deck_node_id": "S15",
+      "supported_task_ids": ["r7", "r8"],
+      "resource_capacity": {"oxygen_port": 2, "nitrogen_port": 2, "crew": 4},
+      "max_concurrent_aircraft": 2
+    },
+    {
+      "station_id": "v16",
+      "deck_node_id": "S16",
+      "supported_task_ids": ["r7", "r8"],
+      "resource_capacity": {"oxygen_port": 2, "nitrogen_port": 2, "crew": 4},
+      "max_concurrent_aircraft": 2
+    },
+    {
+      "station_id": "v17",
+      "deck_node_id": "S17",
+      "supported_task_ids": ["r10"],
+      "resource_capacity": {"ordnance_unit": 1, "crew": 4},
+      "max_concurrent_aircraft": 1
+    },
+    {
+      "station_id": "v18",
+      "deck_node_id": "S18",
+      "supported_task_ids": ["r10"],
+      "resource_capacity": {"ordnance_unit": 1, "crew": 4},
+      "max_concurrent_aircraft": 1
+    },
+    {
+      "station_id": "v19",
+      "deck_node_id": "S19",
+      "supported_task_ids": ["r10"],
+      "resource_capacity": {"ordnance_unit": 1, "crew": 4},
+      "max_concurrent_aircraft": 1
+    },
+    {
+      "station_id": "v20",
+      "deck_node_id": "S20",
+      "supported_task_ids": ["r10"],
+      "resource_capacity": {"ordnance_unit": 1, "crew": 4},
+      "max_concurrent_aircraft": 1
+    },
+    {
+      "station_id": "v21",
+      "deck_node_id": "S21",
+      "supported_task_ids": ["r10"],
+      "resource_capacity": {"ordnance_unit": 1, "crew": 4},
+      "max_concurrent_aircraft": 1
+    },
+    {
+      "station_id": "v22",
+      "deck_node_id": "S22",
+      "supported_task_ids": ["r1", "r3", "r9", "r2"],
+      "resource_capacity": {"avionics_loader": 1, "crew": 4},
+      "max_concurrent_aircraft": 2
+    },
+    {
+      "station_id": "v23",
+      "deck_node_id": "S23",
+      "supported_task_ids": ["r1", "r3", "r9", "r2"],
+      "resource_capacity": {"avionics_loader": 1, "crew": 4},
+      "max_concurrent_aircraft": 2
+    },
+    {
+      "station_id": "v24",
+      "deck_node_id": "S24",
+      "supported_task_ids": ["r1", "r3", "r9", "r2"],
+      "resource_capacity": {"avionics_loader": 2, "crew": 4},
+      "max_concurrent_aircraft": 2
+    }
+  ],
+  "source_image": "E:/TempFiles/codex-clipboard-b40faf28-3c76-4047-a614-129852782fe2.png"
+}
